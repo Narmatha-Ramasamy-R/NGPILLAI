@@ -1,0 +1,101 @@
+<form [formGroup]="valForm">
+<h4 class="text-secondary text-lg">Day Sheet</h4>
+<div class="flex justify-end">
+   
+   <button class="btn btn-primary btn-small h-[40px] mt-4" (click)="modal10?.open();">Add Expense</button>
+   <div class=" flex bg-success text-xl font-bold text-white   rounded  ml-20 mr-15" style="align-items: center; justify-content: center; width: 250px;height: 80px;">
+    <div>
+       <p class="text-center">Available Balance</p>
+       <p  class="text-center">200</p>
+    </div>
+   </div>
+</div>
+
+<div class="flex mt-4">
+    <div class="w-[100%]">
+        <table>
+            <thead style="background-color: #1899c0; position: sticky; top: 0px;">
+                <tr>
+                    <th class="bg-primary text-white border border-white">Date</th>
+                    <th class="bg-primary text-white border border-white">Type</th>
+                    <th class="bg-primary text-white border border-white">Description</th>
+                    <th class="bg-primary text-white border border-white">Pay To</th>
+                    <th class="bg-primary text-white border border-white">Pay By</th>
+                    <th class="bg-primary text-white border border-white">Credit Amount</th>
+                    <th class="bg-primary text-white border border-white">Debit Amount</th>
+                    <th class="bg-primary text-white border border-white">Closing Balance</th>
+                </tr>
+
+            </thead>
+            <tbody>
+                <tr *ngFor="let expense_table of expense_table">
+                    <!-- <td></td> -->
+                    <td>{{expense_table.created_date}}</td>
+                    <td>{{expense_table.exp_type}}</td>
+                    <td>{{expense_table.expense_name}}</td>
+                    <td>{{expense_table.expense_pay_to}}</td>
+                    <td>{{expense_table.expense_pay_by}}</td>
+                  
+                   
+                  
+                    <td class="text-success">{{expense_table.credit_amt}}</td>
+                    <td class="text-danger">{{expense_table.debit_amt}} </td>
+                    <td></td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<modal #modal10 class="modal-top animate animate-slide-in-down extra-large-modal">
+    <ng-template #modalHeader>
+        <h1 class="text-secondary text-lg ml-3 mt-3">Details</h1>
+    </ng-template>  
+    <ng-template #modalBody>
+      <div class="flex">
+        <div class="w-4/12 flex-col">
+            <label class="label_booking" for=""  class="required" [ngStyle]="{'color': valForm.controls['exp_type'].hasError('required') && (valForm.controls['exp_type'].dirty || valForm.controls['exp_type'].touched)? 'red' : '#191996'}">Expense Type</label>
+              <select class="form-select w-[90%] h-[33px]"  formControlName="exp_type" #f_expense_type (keyup.enter)="f_expense_name.focus()">
+              <option  value="credit">Credit</option>
+              <option value="debit"  >Debit</option>
+             </select>
+        </div>
+        <div class="w-4/12 flex-col">
+            <label  class="label_booking" for=""  class="required" [ngStyle]="{'color': valForm.controls['expense_name'].hasError('required') && (valForm.controls['expense_name'].dirty || valForm.controls['expense_name'].touched)? 'red' : '#191996'}">Expense Name </label>
+        <input type="text" class="form-input w-[90%] h-[33px]" formControlName="expense_name" #f_expense_name (keyup.enter)="f_payBy.focus()">
+
+        </div>
+        <div class="w-4/12 flex-col">
+            <label  class="label_booking" for="" class="required" [ngStyle]="{'color':valForm.controls['expense_pay_by'].hasError('required') && valForm.controls['expense_pay_by'].dirty || valForm.controls['expense_pay_by'].touched?'red':'#191996'}">Pay By </label>
+            <input type="text"  class="form-input w-[90%] h-[33px]" formControlName="expense_pay_by" #f_payBy (keyup.enter)="f_payTo.focus()">
+        </div>
+      </div>
+
+      <div class="flex mt-1.5">
+        <div class="w-4/12">
+            <label  class="label_booking" for=""  class="required" [ngStyle]="{'color':valForm.controls['expense_pay_to'].hasError('required') && valForm.controls['expense_pay_to'].dirty || valForm.controls['expense_pay_to'].touched?'red':'#191996'}">Pay To</label>
+            <input type="text"  class="form-input w-[90%] h-[33px]" formControlName="expense_pay_to" #f_payTo (keyup.enter)="f_remarks.focus()">
+        </div>
+        <div class="w-4/12">
+            <label  class="label_booking" for=""> Remarks </label>
+            <input type="text"  class="form-input w-[90%] h-[33px]" formControlName="remarks" #f_remarks (keyup.enter)="f_amount.focus()">
+        </div>
+        <div class="w-4/12">
+            <label  class="label_booking" for=""  class="required" [ngStyle]="{'color':valForm.controls['expense_amount'].hasError('required') && valForm.controls['expense_amount'].dirty || valForm.controls['expense_amount'].touched?'red':'#191996'} ">  Amount</label>
+            <input type="number"  class="form-input w-[90%] h-[33px]" formControlName="expense_amount" #f_amount (keyup.enter)="f_save.focus()"> 
+        </div>
+      </div>
+      <div class="flex justify-center mt-3">
+        <button class="btn btn-primary btn-small" (click)="insert_expense(this.valForm.value);" #f_save [disabled]="btn==1"><span class="animate-spin border-2 border-white border-l-transparent rounded-full w-3 h-3 ltr:mr-4 rtl:ml-4 inline-block align-middle" *ngIf="saveSpin"></span>Save</button>
+      </div>
+    </ng-template>
+    <!-- <ng-template #modalFooter>
+        <button type="button" (click)="modal10.close()" class="btn btn-outline-danger">Discard</button>
+        <button type="button" (click)="modal10.close()" class="btn btn-primary ltr:ml-4 rtl:mr-4">Save</button>
+    </ng-template> -->
+</modal>
+
+</form>
+
+

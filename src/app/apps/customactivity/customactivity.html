@@ -1,0 +1,308 @@
+
+<div class="row mb-2">
+  <div class="w-full text-center">
+    <h5 class="text-white rounded-lg font-bold animate-fade-down bg-blue-500 p-2">
+       CUSTOM ACTIVITY
+    </h5>
+  </div>
+</div>
+
+<div class="grid grid-cols-3 gap-2 mt-2">
+   
+    <div class="grid grid-rows-2 grid-cols-4 gap-2 col-span-2">
+      
+      <div class="col-span-1 p-4 bg-white rounded h-67  border border-gray-400">
+       
+          <form>
+            <div class="flex flex-col items-center ">
+              <label for="customer" class="font-semibold mb-1">Filter by Customer</label>
+              <select id="customer"  (change)="onSelectChange($event)"
+              class="w-3/4 p-2 border rounded focus:outline-none focus:ring form-select">
+              <option value=""></option>
+              <option *ngFor="let item of options"   
+              [value]="item.importer_iec_no">{{item.importer_name }}</option>
+              </select>
+            </div>
+          </form>
+          <div class="overflow-y-auto max-h-80 mt-3">
+            <table class="w-full border-collapse border text-center ">
+              <thead class="sticky top-0 z-10">
+                <tr>
+                  <th class="border p-2">SlNo</th>
+                  <th class="border p-2">Job No</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr  *ngFor="let row of listdata"
+                (click)="onRowClick(row)"
+                [class.bg-blue-200]="selectedRow === row.consignmentNumber">
+                  <td class="border border-gray-300 px-2 py-1">{{ row.serialNumber }}</td>
+                  <td class="border border-gray-300 px-2 py-1">{{ row.consignmentNumber }}</td>
+                 
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        
+      </div>
+    
+      <div class="col-span-3  bg-white rounded p-4 border border-gray-400">
+        <form [formGroup]="customForm">
+          <div class="flex flex-col space-y-4">
+            <div class="flex items-center">
+              <label for="jobno" class="w-1/3 ml-6 font-semibold">Job No</label>
+              <input type="text" id="jobno" (keydown.enter)="onEnter('operation')"
+              formControlName="consignmentId"   
+               class="w-1/2 p-2 border rounded focus:outline-none focus:ring" />
+            </div>
+            <div class="flex items-center">
+              <label for="datetime" class="w-1/3 ml-6 font-semibold">Operation Date and Time</label>
+              <input type="text" id="datetime" (keydown.enter)="onEnter('sts')"
+              [value]="currentDateTime" readonly formControlName="operationDate"
+              class="w-1/2 p-2 border rounded focus:outline-none focus:ring" />
+            </div>
+            <div class="flex items-center">
+              <label for="operation" class="w-1/3 ml-6 font-semibold">Operation Status</label>
+              <select id="operation" formControlName="operationStatus" (keydown.enter)="onEnter('save')"
+              class="w-1/2 p-2 border rounded focus:outline-none focus:ring form-select">
+              <option value=""></option>
+              <option *ngFor="let item of operation" >{{ item.operationStatus }}</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex justify-center gap-2 mt-4">
+            <button class="btn-sm text-white text-xs  rounded-md" 
+             (click)="onSave()" 
+             [ngClass]="{
+              'bg-green-500 ': !isDisabled, 
+              'bg-gray-400 cursor-not-allowed': isDisabled
+            }"  
+          >SAVE</button>
+            <button class="btn-sm text-white text-xs  rounded-md"
+            [ngClass]="{
+              'bg-blue-500 ': !isbuttonDisabled, 
+              'bg-gray-400 cursor-not-allowed': isbuttonDisabled
+            }" 
+            (click)="updateCustomActivity()"
+            >UPDATE</button>
+            <button class="btn-sm text-white text-xs  rounded-md"
+          
+            [ngClass]="{
+              'bg-red-500 ':!isbuttonDisabled, 
+              'bg-gray-400 cursor-not-allowed': isbuttonDisabled
+            }"
+           (click)="deleteCustom()"
+       
+          >DELETE</button>
+            <button class="bg-blue-500 text-white px-4 py-2 rounded text-xs" (click)="clear()"
+            >REFRESH</button>
+          </div>
+        </form>
+      </div>
+  
+      <div class="col-span-4 bg-white rounded border border-gray-400  p-4 h-60">
+        <div class="mt-2"> 
+     
+            <div class="overflow-y-auto max-h-40 bg-white">
+              <table class="w-full border-collapse border text-center">
+                <thead>
+                  <tr>
+                    <th class="border p-2">SlNo</th>
+                    <th class="border p-2">Job No</th>
+                    <th class="border p-2">Operation Location</th>
+                    <th class="border p-2">Operation Status</th>
+                    <th class="border p-2">Operation Date Time</th>
+                    <th class="border p-2">Remarks</th>
+                    <th class="border p-2">UserName</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                  <tr *ngFor="let method of tableData" 
+                  
+                   (click)="RowClick(method)" >
+                    <td class="border p-2">{{ method.serialNumber }}</td>
+                    <td class="border p-2">{{ method.consignmentId }}</td>
+                    <td class="border p-2">{{ method.userLocation }}</td>
+                    <td class="border p-2">{{ method.operationStatus }}</td>
+                    <td class="border p-2">{{ method.operationDate }}</td>
+                    <td class="border p-2">{{ method.remarks }}</td>
+                    <td class="border p-2">{{ method.userName }}</td>
+                    
+                  </tr>
+            </tbody>
+          </table>
+        </div>
+      
+    </div>
+   
+      </div>
+    </div>
+    
+    
+    <div class=" p-2 bg-white border border-gray-400 rounded h-67">
+      
+ 
+       
+     
+        <form [formGroup]="consignmentForm" class="space-y-4">
+          <div class="flex flex-col space-y-2">
+            <div class="flex">
+              <label class="flex-1 font-semibold ml-6 pr-2">Job.No</label>
+              <div class="w-4">:</div>
+              <div class="flex-1">
+                <input type="text" class="w-full bg-transparent border-none focus:outline-none text-red-500" 
+                formControlName="consignmentId" />
+              </div>
+            </div>
+            <div class="flex">
+              <label class="flex-1 font-semibold ml-6 pr-2">MAWB.No</label>
+              <div class="w-4">:</div>
+              <div class="flex-1">
+                <input type="text" class="w-full bg-transparent border-none focus:outline-none text-red-500" 
+                [readonly]="true" formControlName="wayBillNumber" />
+              </div>
+            </div>
+            <div class="flex">
+              <label class="flex-1 font-semibold ml-6 pr-2">Job_Ref.No</label>
+              <div class="w-4">:</div>
+              <div class="flex-1">
+                <input type="text" class="w-full bg-transparent border-none focus:outline-none text-red-500"
+                 [readonly]="true" formControlName="" />
+              </div>
+            </div>
+            <div class="flex">
+              <label class="flex-1 font-semibold ml-6 pr-2">Customer Name</label>
+              <div class="w-4">:</div>
+              <div class="flex-1">
+                <input type="text" class="w-full bg-transparent border-none focus:outline-none text-red-500" 
+                [readonly]="true" formControlName="importer_name" />
+              </div>
+            </div>
+            <div class="flex">
+              <label class="flex-1 font-semibold ml-6 pr-2">CustomerCode</label>
+              <div class="w-4">:</div>
+              <div class="flex-1">
+                <input type="text" class="w-full bg-transparent border-none focus:outline-none text-red-500"
+                 [readonly]="true"formControlName="importer_iec_no"
+                   />
+              </div>
+            </div>
+            <div class="flex">
+              <label class="flex-1 font-semibold ml-6 pr-2">CustomerState</label>
+              <div class="w-4">:</div>
+              <div class="flex-1">
+                <input type="text" class="w-full bg-transparent border-none focus:outline-none text-red-500" 
+                formControlName="deliveryStateName" [readonly]="true" />
+              </div>
+            </div>
+            
+            <div class="flex">
+              <label class="flex-1 font-semibold ml-6 pr-2">CustomerAddress</label>
+              <div class="w-4">:</div>
+              <div class="flex-1">
+                <input type="text" class="w-full bg-transparent border-none focus:outline-none text-red-500" 
+                formControlName="senderAddress" [readonly]="true" />
+              </div>
+            </div>
+            <div class="flex">
+              <label class="flex-1 font-semibold ml-6 pr-2">Transit Type</label>
+              <div class="w-4">:</div>
+              <div class="flex-1">
+                <input type="text" class="w-full bg-transparent border-none focus:outline-none text-red-500" 
+                formControlName="transitTypeName" [readonly]="true" />
+              </div>
+            </div>
+            <div class="flex">
+              <label class="flex-1 font-semibold ml-6 pr-2">ShipmentCompany
+              </label>
+              <div class="w-4">:</div>
+              <div class="flex-1">
+                <input type="text" class="w-full bg-transparent border-none focus:outline-none text-red-500" 
+                formControlName="shipmentCompanyName"  [readonly]="true" />
+              </div>
+            </div>
+            <div class="flex">
+              <label class="flex-1 font-semibold ml-6 pr-2">Orgin Country</label>
+              <div class="w-4">:</div>
+              <div class="flex-1">
+                <input type="text" class="w-full bg-transparent border-none focus:outline-none text-red-500" 
+                formControlName="countryName" [readonly]="true" />
+              </div>
+            </div>
+            <div class="flex">
+              <label class="flex-1 font-semibold ml-6 pr-2">Orgin Port</label>
+              <div class="w-4">:</div>
+              <div class="flex-1">
+                <input type="text" class="w-full bg-transparent border-none focus:outline-none text-red-500" 
+                formControlName="origin_portName" [readonly]="true" />
+              </div>
+            </div>
+            <div class="flex">
+              <label class="flex-1 font-semibold ml-6 pr-2">Clearance Port</label>
+              <div class="w-4">:</div>
+              <div class="flex-1">
+                <input type="text" class="w-full bg-transparent border-none focus:outline-none text-red-500" 
+                formControlName="destinationName" [readonly]="true" />
+              </div>
+            </div>
+            <div class="flex">
+              <label class="flex-1 font-semibold ml-6 pr-2">Arrival Date</label>
+              <div class="w-4">:</div>
+              <div class="flex-1">
+                <input type="text" class="w-full bg-transparent border-none focus:outline-none text-red-500" 
+                formControlName="expectedArrivalDateTime" [readonly]="true" />
+              </div>
+            </div>
+            <div class="flex">
+              <label class="flex-1 font-semibold ml-6 pr-2">HBL.No</label>
+              <div class="w-4">:</div>
+              <div class="flex-1">
+                <input type="text" class="w-full bg-transparent border-none focus:outline-none text-red-500" 
+                formControlName="hawb_no
+                " [readonly]="true" />
+              </div>
+            </div>
+          </div>
+        </form>
+        
+
+        
+       
+     
+    
+    </div>
+  </div>
+  
+  
+  
+  
+  
+  
+  
+  
+    <!-- <div class="mt-2"> 
+          <div class="bg-white border border-gray-400 rounded p-4 h-40">
+            <div class="overflow-y-auto h-full">
+              <table class="w-full border-collapse border text-center">
+                <thead>
+                  <tr>
+                    <th class="border p-2">SlNo</th>
+                    <th class="border p-2">Job No</th>
+                    <th class="border p-2">Operation Location</th>
+                    <th class="border p-2">Operation Status</th>
+                    <th class="border p-2">Operation Date Time</th>
+                    <th class="border p-2">Remarks</th>
+                    <th class="border p-2">UserName</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+             
+                </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    -->

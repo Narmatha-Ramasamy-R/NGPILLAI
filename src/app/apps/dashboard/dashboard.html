@@ -1,0 +1,409 @@
+
+<form [formGroup]="valForm">
+
+
+
+<div class="flex mt-3 flex-wrap">
+    <div class="w-full sm:w-full md:w-6/12 lg:w-3/12 flex-col mt-2 md:mt-0">
+        <label  class="label_booking" for="">From date</label>
+        <input type="date" formControlName="from_date" class="form-input w-[90%] h-[33px]" #f_fromDate (keyup.enter)="f_toDate.focus()" (change)="branch_getDashboard_Count();">
+
+
+    
+      
+    
+  </div>
+    <div class="w-full  sm:w-full md:w-6/12 lg:w-3/12 flex-col mt-2 md:mt-0">
+        <label  class="label_booking" for="">To date</label>
+        <input type="date" formControlName="to_date" class="form-input w-[90%] h-[33px]" #f_toDate (change)="branch_getDashboard_Count();">
+      
+     
+  </div>
+
+<div class="w-full  sm:w-full md:w-6/12 lg:w-3/12 flex-col mt-2  md:mt-2 lg:mt-0">
+  <label class="label_booking" for="">Destination Country
+</label>
+  <select 
+  class="form-select w-[90%] h-[33px]" formControlName="destination_country"(change)="branch_getDashboard_Count();">
+  <option selected  value="-1">All</option>
+  <option *ngFor="let country of country" value="{{country.country_code}}">{{country.country_name}}</option>
+</select>
+
+
+</div>
+<div class="w-full  sm:w-full md:w-6/12 lg:w-3/12 flex-col mt-2  md:mt-2 lg:mt-0">
+    <label  class="label_booking" for="">Origin Branch</label>
+    <select 
+       
+          class="form-select  w-[90%] h-[33px]" (change)="branch_getDashboard_Count();">
+          <option value="-1" selected>All</option>
+          <option></option>
+        </select>
+   
+ 
+</div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div>
+   
+    <div class="pt-5">
+        <div class="mb-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="panel h-full sm:col-span-2 lg:col-span-1">
+                <!-- statistics -->
+                <div class="mb-5 flex items-center justify-between dark:text-white-light">
+                    <h5 class="text-lg font-semibold">Statistics</h5>
+                    <!-- <div hlMenu class="dropdown">
+                        <button type="button" hlMenuButton>
+                            <icon-horizontal-dots class="text-black/70 hover:!text-primary dark:text-white/70" />
+                        </button>
+                        <ul *hlMenuItems @toggleAnimation class="ltr:right-0 rtl:left-0">
+                            <li>
+                                <a href="javascript:;" *hlMenuItem="let menuItem">This Week</a>
+                            </li>
+                            <li>
+                                <a href="javascript:;" *hlMenuItem="let menuItem">Last Week</a>
+                            </li>
+                            <li>
+                                <a href="javascript:;" *hlMenuItem="let menuItem">This Month</a>
+                            </li>
+                            <li>
+                                <a href="javascript:;" *hlMenuItem="let menuItem">Last Month</a>
+                            </li>
+                        </ul>
+                    </div> -->
+                </div>
+                <div class="grid gap-8 text-sm font-bold text-[#515365] sm:grid-cols-2">
+                    <div>
+                        <div>
+                            <div>Delivered</div>
+                            <div class="text-lg text-[#f8538d]">{{delivered}}</div>
+                        </div>
+                        <div class="overflow-hidden">
+                            <apx-chart
+                                [series]="totalVisit.series"
+                                [chart]="totalVisit.chart"
+                                [stroke]="totalVisit.stroke"
+                                [colors]="totalVisit.colors"
+                                [grid]="totalVisit.grid"
+                                [tooltip]="totalVisit.tooltip"
+                                class="rounded-lg bg-white dark:bg-black"
+                            >
+                                <!-- loader -->
+                                <div class="grid min-h-[58px] place-content-center bg-white-light/30 dark:bg-dark dark:bg-opacity-[0.08]">
+                                    <span
+                                        class="inline-flex h-5 w-5 animate-spin rounded-full border-2 border-black !border-l-transparent dark:border-white"
+                                    ></span>
+                                </div>
+                            </apx-chart>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div>
+                            <div>Un Delivered</div>
+                            <div class="text-lg text-[#f8538d]">{{un_delivered}}</div>
+                        </div>
+                        <div class="overflow-hidden">
+                            <apx-chart
+                                [series]="paidVisit.series"
+                                [chart]="paidVisit.chart"
+                                [stroke]="paidVisit.stroke"
+                                [colors]="paidVisit.colors"
+                                [grid]="paidVisit.grid"
+                                [tooltip]="paidVisit.tooltip"
+                                class="rounded-lg bg-white dark:bg-black"
+                            >
+                                <!-- loader -->
+                                <div class="grid min-h-[58px] place-content-center bg-white-light/30 dark:bg-dark dark:bg-opacity-[0.08]">
+                                    <span
+                                        class="inline-flex h-5 w-5 animate-spin rounded-full border-2 border-black !border-l-transparent dark:border-white"
+                                    ></span>
+                                </div>
+                            </apx-chart>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel h-full">
+                <div class="mb-5 flex items-center justify-between dark:text-white-light">
+                    <h5 class="text-lg font-semibold">Stock</h5>
+                    <!-- <div hlMenu class="dropdown">
+                        <button type="button" hlMenuButton>
+                            <icon-horizontal-dots class="text-black/70 hover:!text-primary dark:text-white/70" />
+                        </button>
+                        <ul *hlMenuItems @toggleAnimation class="ltr:right-0 rtl:left-0">
+                            <li>
+                                <a href="javascript:;" *hlMenuItem="let menuItem">This Week</a>
+                            </li>
+                            <li>
+                                <a href="javascript:;" *hlMenuItem="let menuItem">Last Week</a>
+                            </li>
+                            <li>
+                                <a href="javascript:;" *hlMenuItem="let menuItem">This Month</a>
+                            </li>
+                            <li>
+                                <a href="javascript:;" *hlMenuItem="let menuItem">Last Month</a>
+                            </li>
+                        </ul>
+                    </div> -->
+                </div>
+                <div class="my-10 text-3xl font-bold text-[#e95f2b]">
+                    <span class="ltr:mr-2 rtl:ml-2"> {{branchCount}}</span>
+                    <!-- <span class="text-sm text-black ltr:mr-1 rtl:ml-1 dark:text-white-light">this week </span> -->
+                    <icon-trending-up class="inline text-success" />
+                </div>
+                <div class="flex items-center justify-between">
+                    <div class="h-5 w-full overflow-hidden rounded-full bg-dark-light p-1 shadow-3xl dark:bg-dark-light/10 dark:shadow-none">
+                        <div
+                            class="relative h-full w-full rounded-full bg-gradient-to-r from-[#4361ee] to-[#805dca] before:absolute before:inset-y-0 before:m-auto before:h-2 before:w-2 before:rounded-full before:bg-white ltr:before:right-0.5 rtl:before:left-0.5"
+                            [style.width.%]="branchCount"
+
+                        ></div>
+                    </div>
+                    <span class="ltr:ml-5 rtl:mr-5 dark:text-white-light">{{branchCount}}</span>
+                </div>
+            </div>
+
+            <div
+                class="panel grid h-full grid-cols-1 content-between overflow-hidden before:absolute before:-right-44 before:bottom-0 before:top-0 before:m-auto before:h-96 before:w-96 before:rounded-full before:bg-[#1937cc]"
+                style="background: linear-gradient(0deg, #00c6fb -227%, #005bea) !important"
+            >
+                <div class="z-[7] mb-16 flex items-start justify-between text-white-light">
+                    <h5 class="text-lg font-semibold">Total Balance</h5>
+
+                    <div class="relative whitespace-nowrap text-xl">
+                        $ 41,741.42
+                        <!-- <span class="mt-1 table rounded bg-[#4361ee] p-1 text-xs text-[#d3d3d3] ltr:ml-auto rtl:mr-auto">+ 2453</span> -->
+                    </div>
+                </div>
+                <div class="z-10 flex items-center justify-between">
+                    <div class="flex items-center justify-between">
+                        <a
+                            href="javascript:;"
+                            class="place-content-center rounded p-1 text-white-light shadow-[0_0_2px_0_#bfc9d4] hover:bg-[#1937cc] ltr:mr-2 rtl:ml-2"
+                        >
+                            <icon-plus />
+                        </a>
+                        <a href="javascript:;" class="grid place-content-center rounded p-1 text-white-light shadow-[0_0_2px_0_#bfc9d4] hover:bg-[#1937cc]">
+                            <icon-credit-card />
+                        </a>
+                    </div>
+                   
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-6 grid gap-6 lg:grid-cols-3">
+            <div class="panel h-full p-0 lg:col-span-2">
+                <div class="mb-5 flex items-start justify-between border-b border-[#e0e6ed] p-5 dark:border-[#1b2e4b] dark:text-white-light">
+                    <h5 class="text-lg font-semibold">Unique Visitors</h5>
+                    <div hlMenu class="dropdown">
+                        <button type="button" hlMenuButton>
+                            <icon-horizontal-dots class="text-black/70 hover:!text-primary dark:text-white/70" />
+                        </button>
+                        <ul *hlMenuItems @toggleAnimation class="ltr:right-0 rtl:left-0">
+                            <li>
+                                <a href="javascript:;" *hlMenuItem="let menuItem">View</a>
+                            </li>
+                            <li>
+                                <a href="javascript:;" *hlMenuItem="let menuItem">Update</a>
+                            </li>
+                            <li>
+                                <a href="javascript:;" *hlMenuItem="let menuItem">Download</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- [dropShadow]="uniqueVisitor.dropShadow" -->
+                <div class="overflow-hidden">
+                    <apx-chart
+                        [series]="uniqueVisitor.series"
+                        [chart]="uniqueVisitor.chart"
+                        [dataLabels]="uniqueVisitor.dataLabels"
+                        [stroke]="uniqueVisitor.stroke"
+                        [colors]="uniqueVisitor.colors"
+                        [plotOptions]="uniqueVisitor.plotOptions"
+                        [legend]="uniqueVisitor.legend"
+                        [grid]="uniqueVisitor.grid"
+                        [xaxis]="uniqueVisitor.xaxis"
+                        [yaxis]="uniqueVisitor.yaxis"
+                        [fill]="uniqueVisitor.fill"
+                        [tooltip]="uniqueVisitor.tooltip"
+                        class="rounded-lg bg-white dark:bg-black"
+                    >
+                        <!-- loader -->
+                        <div class="grid min-h-[360px] place-content-center bg-white-light/30 dark:bg-dark dark:bg-opacity-[0.08]">
+                            <span class="inline-flex h-5 w-5 animate-spin rounded-full border-2 border-black !border-l-transparent dark:border-white"></span>
+                        </div>
+                    </apx-chart>
+                </div>
+            </div>
+
+            <div class="panel h-full">
+                <div class="mx-5 mb-5 flex items-start justify-between border-b border-[#e0e6ed] p-5 pt-0 dark:border-[#1b2e4b] dark:text-white-light">
+                    <h5 class="text-lg font-semibold">Activity Log</h5>
+                    <div hlMenu class="dropdown">
+                        <button type="button" hlMenuButton>
+                            <icon-horizontal-dots class="text-black/70 hover:!text-primary dark:text-white/70" />
+                        </button>
+                        <ul *hlMenuItems @toggleAnimation class="ltr:right-0 rtl:left-0">
+                            <li>
+                                <a href="javascript:;" *hlMenuItem="let menuItem">View All</a>
+                            </li>
+                            <li>
+                                <a href="javascript:;" *hlMenuItem="let menuItem">Mark as Read</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <ng-scrollbar class="relative !h-[360px] ltr:-mr-3 ltr:pr-3 rtl:-ml-3 rtl:pl-3">
+                    <div class="space-y-7">
+                        <!-- <div class="flex">
+                            <div
+                                class="relative z-10 shrink-0 before:absolute before:left-4 before:top-10 before:h-[calc(100%-24px)] before:w-[2px] before:bg-white-dark/30 ltr:mr-2 rtl:ml-2"
+                            >
+                                <div class="flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-white shadow shadow-secondary">
+                                    {{branchCount}}
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold dark:text-white-light">
+                                   Branch 
+                                </h5>
+                                <p class="text-xs text-white-dark">   {{branchCount}}</p>
+                            </div>
+                        </div> -->
+                        <div class="flex">
+                            <div
+                                class="relative z-10 shrink-0 before:absolute before:left-4 before:top-10 before:h-[calc(100%-24px)] before:w-[2px] before:bg-white-dark/30 ltr:mr-2 rtl:ml-2"
+                            >
+                                <div class="flex h-8 w-8 items-center justify-center rounded-full bg-success text-white shadow-success">
+                                    {{To_branchCount}}
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold dark:text-white-light">
+                                    To Branch
+                                </h5>
+                                <!-- <p class="text-xs text-white-dark">{{To_branchCount}}</p> -->
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div
+                                class="relative z-10 shrink-0 before:absolute before:left-4 before:top-10 before:h-[calc(100%-24px)] before:w-[2px] before:bg-white-dark/30 ltr:mr-2 rtl:ml-2"
+                            >
+                                <div class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white">
+                                    {{to_warehouse}}
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold dark:text-white-light">To Warehouse</h5>
+                                <!-- <p class="text-xs text-white-dark">{{to_warehouse}}</p> -->
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div
+                                class="relative z-10 shrink-0 before:absolute before:left-4 before:top-10 before:h-[calc(100%-24px)] before:w-[2px] before:bg-white-dark/30 ltr:mr-2 rtl:ml-2"
+                            >
+                                <div class="flex h-8 w-8 items-center justify-center rounded-full bg-danger text-white">
+                                    {{airlines}}
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold dark:text-white-light">
+                                    Airlines
+                                </h5>
+                                <!-- <p class="text-xs text-white-dark">{{airlines}}</p> -->
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div
+                                class="relative z-10 shrink-0 before:absolute before:left-4 before:top-10 before:h-[calc(100%-24px)] before:w-[2px] before:bg-white-dark/30 ltr:mr-2 rtl:ml-2"
+                            >
+                                <div class="flex h-8 w-8 items-center justify-center rounded-full bg-warning text-white">
+                                    {{destination_port}}
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold dark:text-white-light">Destination Port
+                                    </h5>
+                                <!-- <p class="text-xs text-white-dark">{{destination_port}}</p> -->
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="shrink-0 ltr:mr-2 rtl:ml-2">
+                                <div class="flex h-8 w-8 items-center justify-center rounded-full bg-dark text-white">
+                                    {{destination_warehouse}}
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold dark:text-white-light">Destination Warehouse
+                                </h5>
+                                <!-- <p class="text-xs text-white-dark">{{destination_warehouse}}</p> -->
+                            </div>
+                        </div>
+
+                        <div class="flex">
+                            <div class="shrink-0 ltr:mr-2 rtl:ml-2">
+                                <div class="flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-white shadow shadow-secondary">
+                                    {{forward_delivery_warehouse}}
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold dark:text-white-light">Forward Delivery Warehouse
+
+                                </h5>
+                                <!-- <p class="text-xs text-white-dark">{{forward_delivery_warehouse}}</p> -->
+                            </div>
+                        </div>
+
+
+                        <div class="flex">
+                            <div class="shrink-0 ltr:mr-2 rtl:ml-2">
+                                <div class="flex h-8 w-8 items-center justify-center rounded-full bg-success text-white shadow-success">
+                                    {{Delivery_warehouse}}
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold dark:text-white-light">Delivery Warehouse
+
+                                </h5>
+                                <!-- <p class="text-xs text-white-dark">{{Delivery_warehouse}}</p> -->
+                            </div>
+                        </div>
+
+
+                    </div>
+                </ng-scrollbar>
+            </div>
+        </div>
+
+       
+
+    </div>
+</div>
+
+</form>
+
+
+
+

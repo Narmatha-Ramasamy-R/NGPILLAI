@@ -1,0 +1,297 @@
+<div class="container mx-auto px-4">
+
+    <div class="mb-3">
+      <div class="text-center">
+        <h5 class="text-white bg-blue-600 rounded p-2 font-bold">BE/SB UPDATION</h5>
+      </div>
+    </div>
+  
+    <div class="grid grid-cols-12 gap-4">
+    
+      <div class="animate-fadeInLeft col-span-3">
+        <div class="bg-white border border-gray-400 rounded h-[30rem] p-4 shadow-md">
+     
+          <p class="text-center mt-2 text-red-600 font-bold text-sm">NON BOE JOB</p>
+      
+       
+          <div class="flex justify-center">
+            <input type="text" 
+            [(ngModel)]="searchText"
+            (input)="filterTable()"
+            class="form-input mt-3 w-3/4"
+             id="fundStatus" 
+             placeholder="JOB NO">
+          </div>
+      
+        
+          <div class="overflow-y-auto max-h-[20rem] mt-4">
+            <table class="w-full border-collapse border text-center">
+              <thead class="sticky top-0 z-10">
+                <tr  
+                         class="cursor-pointer hover:bg-gray-200">
+                  <th class="border border-gray-300 p-2">SlNo</th>
+                  <th class="border border-gray-300 p-2">Job No</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let row of filteredData"
+                (click)="onRowClick(row)"
+                [class.bg-blue-200]="selectedRow === row.consignmentNumber"
+                 class="hover:bg-gray-50">
+                  <td class="border border-gray-300 px-4 py-2">{{ row.serialNumber }}</td>
+                  <td class="border border-gray-300 px-4 py-2">{{ row.consignmentNumber }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+   
+      <div class="animate-fadeInUp col-span-6">
+        <form [formGroup]="Formmethod">
+          <div class="bg-white border border-gray-400 rounded h-[30rem]">
+            <div class="p-4">
+              <div class="flex items-center justify-center mb-4">
+                <label for="customer" class="w-1/4 font-bold">BE/SB No</label>
+                <input type="text" class="form-input w-1/2" id="fundStatus" formControlName="boe_no">
+              </div>
+              <div class="flex items-center justify-center mb-4">
+                <label for="customer" class="w-1/4 font-bold">BE/SB Date</label>
+                <input type="date" class="form-input w-1/2" [value]="currentDate" formControlName="boe_date">
+              </div>
+              <div class="flex items-center justify-center mb-4">
+                <label for="assableValue" class="w-1/4 font-bold">Assable Value</label>
+                <input type="text" class="form-input w-1/2" formControlName="assableValue" id="assableValue">
+              </div>
+              <div class="flex items-center justify-center mb-4">
+                <label for="dutyAmt" class="w-1/4 font-bold">Duty Amount</label>
+                <input type="text" class="form-input w-1/2" id="dutyAmt" formControlName="dutyAmt">
+              </div>
+              <div class="flex justify-center space-x-2 mb-4">
+                <button class="btn btn-primary btn-sm">UPLOAD</button>
+                <button class="btn btn-success btn-sm">DOWNLOAD BOE COPY</button>
+              </div>
+              <div class="flex justify-center space-x-2">
+                <button class="btn-sm text-white text-xs  rounded-md"
+                [ngClass]="{
+                  'bg-blue-500 hover:bg-blue-700':!isDisabled, 
+                  'bg-gray-400 cursor-not-allowed':isDisabled
+                }" (click)="onSave()">SAVE</button>
+                <button class="btn-sm text-white text-xs  rounded-md" [ngClass]="{
+                  'bg-blue-500 hover:bg-blue-700': !isButtonDisabled, 
+                  'bg-gray-400 cursor-not-allowed': isButtonDisabled
+                }" (click)="updateboe()">UPDATE</button>
+                <button class="btn-sm text-white text-xs  rounded-md"
+                [ngClass]="{
+                  'bg-red-500 hover:bg-blue-700': !isButtonDisabled, 
+                  'bg-gray-400 cursor-not-allowed': isButtonDisabled
+                }" (click)="deleteRow()">DELETE</button>
+                <button class="btn btn-success btn-sm"
+                (click)="clear()">REFRESH</button>
+                <button class="btn btn-primary btn-sm"  (click)="openModal()">VIEW JOB DETAILS</button>
+              </div>
+              <table class="table-auto w-full mt-4">
+                <thead class="bg-gray-800 sticky top-0 z-10">
+                  <tr>
+                    <th class="px-4 py-2">Job No</th>
+                    <th class="px-4 py-2">BOE No</th>
+                    <th class="px-4 py-2">Bill Of Entry Date</th>
+                    <th class="px-4 py-2">Assable Value</th>
+                    <th class="px-4 py-2">Duty Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let data of tabledata;"  class="cursor-pointer hover:bg-gray-200">
+                    <td class="border border-gray-300 px-2 py-1">{{data.consignmentId }}</td>
+                    <td class="border border-gray-300 px-2 py-1">{{data.boe_no}}</td>
+                    <td class="border border-gray-300 px-2 py-1">{{data.boe_date}}</td>
+                    <td class="border border-gray-300 px-2 py-1">{{data.assableValue }}</td>
+                    <td class="border border-gray-300 px-2 py-1">{{data.dutyAmt }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </form>
+      </div>
+  
+      <!-- APPROVAL JOB -->
+      <div class="animate-fadeInLeft col-span-3">
+        <div class="bg-white border border-gray-400 rounded h-[30rem] p-4 shadow-md">
+          <!-- Card Title -->
+          <p class="text-center mt-2 text-red-600 font-bold text-sm">BOE JOB</p>
+      
+       
+       
+          <div class="overflow-y-auto max-h-[20rem] mt-4">
+            <table class="w-full border-collapse border text-center">
+              <thead>
+                <tr class="bg-gray-100 sticky top-0 z-10">
+                  <th class="border border-gray-300 p-2">SlNo</th>
+                  <th class="border border-gray-300 p-2">Job No</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let row of table2Data" class="hover:bg-gray-50" 
+                [class.bg-blue-200]="selectedRow === row.consignmentNumber"
+                  (click)="onClick(row)">
+                  <td class="border border-gray-300 px-4 py-2">{{ row.serialNumber }}</td>
+                  <td class="border border-gray-300 px-4 py-2">{{ row.consignmentNumber }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  
+    <!-- JOB TRACKING DETAILS -->
+    <div class="mt-4 animate-fadeInRight">
+      <div class="bg-white border border-gray-400 rounded">
+        <p class="text-center mt-2 text-red-600 font-bold text-sm">JOB TRACKING DETAILS</p>
+        <div class="p-4">
+          <table class="table-auto w-full">
+            <thead class="bg-gray-600 sticky top-0 z-10">
+              <tr>
+                <th class="px-4 py-2">Operation Location</th>
+                <th class="px-4 py-2">Operation Date</th>
+                <th class="px-4 py-2">Operation Sts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of trackdata; "  class="cursor-pointer hover:bg-gray-200">
+                <td class="border border-gray-300 px-2 py-1">{{ row.userLocation }}</td>
+                <td class="border border-gray-300 px-2 py-1">{{ row.operationDate }}</td>
+                <td class="border border-gray-300 px-2 py-1">{{ row.operationStatus }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+
+
+
+
+
+  <!--popup-->
+  <div 
+  *ngIf="isModalOpen" 
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+  aria-labelledby="exampleModalLabel"
+  aria-hidden="true"
+  (click)="closeModal()" 
+>
+  <div class="bg-white rounded-lg shadow-lg max-w-5xl w-full">
+    <div class="flex justify-between items-center p-3 border-b bg-primary">
+      <h5 class="text-xs text-white font-bold ">JOB DETAILS</h5>
+     
+    </div>
+    <div class="modal-body sr">
+    
+      <form [formGroup]="Formdata">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 p-5">
+          <!-- Column 1 -->
+          <div>
+            <div class="mb-6 flex items-center">
+              <label for="jobNo" class="text-sm font-medium text-gray-700 w-1/3">IEC_CODE:</label>
+              <input
+                type="text"
+                id="jobNo"
+                formControlName="importer_iec_no"
+                
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              />
+            </div>
+            <div class="mb-6 flex items-center">
+              <label for="accessableValue" class="text-sm font-medium text-gray-700 w-1/3">Acc_Value :</label>
+              <input
+                type="text"
+                id="accessableValue"
+                formControlName="accessableValue"
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              />
+            </div>
+            <div class="mb-6 flex items-center">
+              <label for="importerName" class="text-sm font-medium text-gray-700 w-1/3">CusHouseCode  :</label>
+              <input
+                type="text"
+                id="importerName"
+                formControlName="cusHouseCode"
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              />
+            </div>
+            
+          </div>
+
+          <!-- Column 2 -->
+          <div>
+            <div class="mb-6 flex items-center">
+              <label for="importer_name" class="text-sm font-medium text-gray-700 w-1/3">Importer Name :</label>
+              <input type="text"
+                id="importer_name"
+                formControlName="importer_name"
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              >
+            </div>
+            <div class="mb-6 flex items-center">
+              <label for="cusHouseName" class="text-sm font-medium text-gray-700 w-1/3">Forwarder :</label>
+              <input
+                type="text"
+                id="cusHouseName"
+                formControlName="cusHouseName"
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              />
+            </div>
+            <div class="mb-6 flex items-center">
+              <label for="serviceType" class="text-sm font-medium text-gray-700 w-1/3">Servicetype :</label>
+              <input
+                type="text"
+                id="serviceType"
+                formControlName="serviceType"
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              />
+            </div>
+          </div>
+
+          <!-- Column 3 -->
+          <div>
+            <div class="mb-6 flex items-center">
+              <label for="branchId" class="text-sm font-medium text-gray-700 w-1/3">Branch_S.No :</label>
+              <input
+                type="text"
+                id="branchId"
+                formControlName="branchId"
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              />
+            </div>
+            <div class="mb-6 flex items-center">
+              <label for="originPort" class="text-sm font-medium text-gray-700 w-1/3">Branch :</label>
+              <input
+                type="text"
+                id="originPort"
+                formControlName="branchName"
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              />
+            </div>
+            
+          </div>
+        </div>
+      </form>
+      <!-- </form> -->
+    </div>
+    
+  </div>
+</div>

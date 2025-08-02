@@ -1,0 +1,1136 @@
+﻿<!--    -->
+
+
+<div class="z-40 shadow-sm" [ngClass]="{ 'dark text-white-dark': store.semidark && store.menu === 'horizontal'}">
+    <div class="relative flex w-full items-center bg-white px-5 py-1 dark:bg-[#0e1726]">
+        <div class="horizontal-logo flex items-center justify-between ltr:mr-2 rtl:ml-2 lg:hidden">
+            <a routerLink="/" class="main-logo flex shrink-0 items-center">
+                <h3 class="text-red-600">NGP CHA</h3>
+                <!-- <img class="inline ltr:-ml-1 mr-5 rtl:-mr-1" style="width: 70px;" src="assets/images/bm.png" alt="" /> -->
+                <!-- <span class="hidden align-middle text-2xl font-semibold transition-all duration-300 ltr:ml-1.5 rtl:mr-1.5 dark:text-white-light md:inline">
+                    BM CARGO
+                </span> -->
+            </a>
+
+            <a
+                href="javascript:;"
+                class="collapse-icon flex flex-none rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary ltr:ml-2 rtl:mr-2 dark:bg-dark/40 dark:text-[#d0d2d6] dark:hover:bg-dark/60 dark:hover:text-primary lg:hidden"
+                (click)="storeData.dispatch({type: 'toggleSidebar'})"
+            >
+                <icon-menu class="h-5 w-5" />
+            </a>
+        </div>
+        <!-- <div class="hidden ltr:mr-2 rtl:ml-2 sm:block">
+            <ul class="flex items-center space-x-2 rtl:space-x-reverse dark:text-[#d0d2d6]">
+                <li>
+                    <a
+                        routerLink="/apps/calendar"
+                        class="block rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:hover:bg-dark/60"
+                    >
+                        <icon-calendar />
+                    </a>
+                </li>
+                <li>
+                    <a
+                        routerLink="/apps/todolist"
+                        class="block rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:hover:bg-dark/60"
+                    >
+                        <icon-edit />
+                    </a>
+                </li>
+                <li>
+                    <a
+                        routerLink="/apps/chat"
+                        class="block rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:hover:bg-dark/60"
+                    >
+                        <icon-chat-notification />
+                    </a>
+                </li>
+            </ul>
+        </div> -->
+        <div
+            class="flex items-center space-x-1.5 ltr:ml-auto rtl:mr-auto rtl:space-x-reverse dark:text-[#d0d2d6] sm:flex-1 ltr:sm:ml-0 sm:rtl:mr-0 lg:space-x-2"
+        >
+            <div class="sm:ltr:mr-auto sm:rtl:ml-auto">
+                <form
+                    class="absolute inset-x-0 top-1/2 z-10 mx-4 hidden -translate-y-1/2 sm:relative sm:top-0 sm:mx-0 sm:block sm:translate-y-0"
+                    [ngClass]="{ '!block': search }"
+                    (submit.prevent)="search = false"
+                >
+                    <div class="relative">
+                        <!-- <input
+                            type="text"
+                            class="peer form-input bg-gray-100 placeholder:tracking-widest ltr:pl-9 ltr:pr-9 rtl:pl-9 rtl:pr-9 sm:bg-transparent ltr:sm:pr-4 rtl:sm:pl-4"
+                            placeholder="Search..." (keyup.enter)="TrackingData()" [formControl]="TrackingInputData"
+                        /> -->
+                        <!-- <button type="button" class="absolute inset-0 h-9 w-9 appearance-none peer-focus:text-primary ltr:right-auto rtl:left-auto">
+                            <icon-search class="mx-auto" />
+                        </button>
+                        <button
+                            type="button"
+                            class="absolute top-1/2 block -translate-y-1/2 hover:opacity-80 ltr:right-2 rtl:left-2 sm:hidden"
+                            (click)="search = false"
+                        >
+                            <icon-x-circle />
+                        </button> -->
+                    </div>
+                </form>
+
+                <button
+                    type="button"
+                    class="search_btn rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 dark:bg-dark/40 dark:hover:bg-dark/60 sm:hidden"
+                    (click)="search = !search"
+                >
+                    <icon-search class="mx-auto h-4.5 w-4.5 dark:text-[#d0d2d6]" />
+                </button>
+            </div>
+            <div>
+                <a
+                    href="javascript:;"
+                    *ngIf="store.theme === 'light'"
+                    class="flex items-center rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:hover:bg-dark/60"
+                    (click)="storeData.dispatch({type: 'toggleTheme', payload:'dark'})"
+                >
+                    <icon-sun />
+                </a>
+                <a
+                    href="javascript:;"
+                    *ngIf="store.theme === 'dark'"
+                    class="flex items-center rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:hover:bg-dark/60"
+                    (click)="storeData.dispatch({type: 'toggleTheme', payload:'system'})"
+                >
+                    <icon-moon />
+                </a>
+                <a
+                    href="javascript:;"
+                    *ngIf="store.theme === 'system'"
+                    class="flex items-center rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:hover:bg-dark/60"
+                    (click)="storeData.dispatch({type: 'toggleTheme', payload:'light'})"
+                >
+                    <icon-laptop />
+                </a>
+            </div>
+
+            <!-- <div class="dropdown shrink-0">
+                <div hlMenu>
+                    <button
+                        type="button"
+                        hlMenuButton
+                        class="block rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:hover:bg-dark/60"
+                    >
+                        <img [src]="'/assets/images/flags/'+ store.locale.toUpperCase() + '.svg'" alt="flag" class="h-5 w-5 rounded-full object-cover" />
+                    </button>
+                    <ul
+                        *hlMenuItems
+                        @toggleAnimation
+                        class="top-11 grid w-[280px] grid-cols-2 gap-2 !px-2 font-semibold text-dark ltr:-right-14 rtl:-left-14 dark:text-white-dark dark:text-white-light/90 sm:ltr:-right-2 sm:rtl:-left-2"
+                    >
+                        <li *ngFor="let item of store.languageList;">
+                            <button
+                                *hlMenuItem="let menuItem"
+                                type="button"
+                                class="w-full hover:text-primary"
+                                [ngClass]="{ 'bg-primary/10 text-primary': translate.currentLang === item.code }"
+                                (click)="changeLanguage(item)"
+                            >
+                                <img class="h-5 w-5 rounded-full object-cover" [src]="'/assets/images/flags/'+ item.code.toUpperCase() + '.svg'" alt="" />
+                                <span class="ltr:ml-3 rtl:mr-3">{{ item.name }}</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="dropdown shrink-0">
+                <div hlMenu>
+                    <button
+                        type="button"
+                        hlMenuButton
+                        class="block rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:hover:bg-dark/60"
+                    >
+                        <icon-mail-dot />
+                    </button>
+                    <ul
+                        *hlMenuItems
+                        @toggleAnimation
+                        class="top-11 w-[300px] !py-0 text-xs text-dark ltr:-right-16 rtl:-left-16 dark:text-white-dark sm:w-[375px] sm:ltr:-right-2 sm:rtl:-left-2"
+                    >
+                        <li class="mb-5">
+                            <div class="relative overflow-hidden rounded-t-md !p-5 text-white">
+                                <div class="absolute inset-0 h-full w-full bg-[url('/assets/images/menu-heade.jpg')] bg-cover bg-center bg-no-repeat"></div>
+                                <h4 class="relative z-10 text-lg font-semibold">Messages</h4>
+                            </div>
+                        </li>
+                        <li *ngFor="let msg of messages">
+                            <div class="flex items-center px-5 py-3">
+                                <div [innerHTML]="msg.image"></div>
+                                <span class="px-3 dark:text-gray-500">
+                                    <div class="text-sm font-semibold dark:text-white-light/90">{{msg.title}}</div>
+                                    <div>{{msg.message}}</div>
+                                </span>
+                                <span
+                                    class="whitespace-pre rounded bg-white-dark/20 px-1 font-semibold text-dark/60 ltr:ml-auto ltr:mr-2 rtl:ml-2 rtl:mr-auto dark:text-white-dark"
+                                    >{{msg.time}}</span
+                                >
+                                <button type="button" class="text-neutral-300 hover:text-danger" (click)="$event.stopPropagation();removeMessage(msg.id)">
+                                    <icon-x-circle />
+                                </button>
+                            </div>
+                        </li>
+                        <li *ngIf="messages.length" class="mt-5 border-t border-white-light text-center dark:border-white/10">
+                            <div
+                                class="group flex cursor-pointer items-center justify-center px-5 py-4 font-semibold text-primary dark:text-gray-400"
+                                *hlMenuItem="let menuItem"
+                            >
+                                <span class="group-hover:underline ltr:mr-1 rtl:ml-1">VIEW ALL ACTIVITIES</span>
+
+                                <icon-arrow-left class="transition duration-300 group-hover:translate-x-1 ltr:ml-1 rtl:mr-1" />
+                            </div>
+                        </li>
+                        <li *ngIf="!messages.length" class="mb-5">
+                            <div class="!grid min-h-[200px] place-content-center text-lg hover:!bg-transparent">
+                                <div class="mx-auto mb-4 rounded-full text-primary ring-4 ring-primary/30">
+                                    <icon-info-circle [fill]="true" class="h-10 w-10" />
+                                </div>
+                                No data available.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div> -->
+
+            <div class="dropdown shrink-0">
+                <div hlMenu>
+                    <button
+                        type="button"
+                        hlMenuButton
+                        class="relative block rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:hover:bg-dark/60"
+                    >
+                        <icon-bell-bing />
+
+                        <span class="absolute top-0 flex h-3 w-3 ltr:right-0 rtl:left-0">
+                            <span
+                                class="absolute -top-[3px] inline-flex h-full w-full animate-ping rounded-full bg-success/50 opacity-75 ltr:-left-[3px] rtl:-right-[3px]"
+                            ></span>
+                            <span class="relative inline-flex h-[6px] w-[6px] rounded-full bg-success"></span>
+                        </span>
+                    </button>
+                    <ul
+                        *hlMenuItems
+                        @toggleAnimation
+                        class="top-11 w-[300px] divide-y !py-0 text-dark ltr:-right-2 rtl:-left-2 dark:divide-white/10 dark:text-white-dark sm:w-[350px]"
+                    >
+                        <li>
+                            <div class="flex items-center justify-between px-4 py-2 font-semibold">
+                                <h4 class="text-lg">Notification</h4>
+                                <span *ngIf="notifications.length" class="badge bg-primary/80">{{notifications.length + 'New'}}</span>
+                            </div>
+                        </li>
+                        <li *ngFor="let notification of notifications" class="dark:text-white-light/90">
+                            <div class="group flex items-center px-4 py-2">
+                                <div class="grid place-content-center rounded">
+                                    <div class="relative h-12 w-12">
+                                        <img class="h-12 w-12 rounded-full object-cover" [src]="'assets/images/' + notification.profile" alt="" />
+                                        <span class="absolute bottom-0 right-[6px] block h-2 w-2 rounded-full bg-success"></span>
+                                    </div>
+                                </div>
+                                <div class="flex flex-auto ltr:pl-3 rtl:pr-3">
+                                    <div class="ltr:pr-3 rtl:pl-3">
+                                        <h6 [innerHTML]="notification.message"></h6>
+                                        <span class="block text-xs font-normal dark:text-gray-500">{{notification.time}}</span>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        class="text-neutral-300 opacity-0 hover:text-danger group-hover:opacity-100 ltr:ml-auto rtl:mr-auto"
+                                        (click)="$event.stopPropagation();removeNotification(notification.id)"
+                                    >
+                                        <icon-x-circle />
+                                    </button>
+                                </div>
+                            </div>
+                        </li>
+                        <li *ngIf="notifications.length">
+                            <div class="p-4">
+                                <button type="button" class="btn btn-primary btn-small block w-full" *hlMenuItem="let menuItem">Read All Notifications</button>
+                            </div>
+                        </li>
+                        <li *ngIf="!notifications.length">
+                            <div class="!grid min-h-[200px] place-content-center text-lg hover:!bg-transparent">
+                                <div class="mx-auto mb-4 rounded-full text-primary ring-4 ring-primary/30">
+                                    <icon-info-circle [fill]="true" class="h-10 w-10" />
+                                </div>
+                                No data available.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="dropdown shrink-0">
+                <div hlMenu class="!block">
+                    <button type="button" hlMenuButton class="group relative block">
+                        <span class="flex justify-center items-center w-10 h-10 text-center rounded-full object-cover bg-primary text-xl text-white"> {{userdetails.v_origin_prefix}}</span>
+                    </button>
+                    <ul
+                        *hlMenuItems
+                        @toggleAnimation
+                        class="top-11 w-[230px] !py-0 font-semibold text-dark ltr:right-0 rtl:left-0 dark:text-white-dark dark:text-white-light/90"
+                    >
+                        <li>
+                            <div class="flex items-center px-4 py-4">
+                                <div class="flex-none">
+                                    <span class="flex justify-center items-center w-10 h-10 text-center rounded-full object-cover bg-primary text-xl text-white">{{userdetails.v_origin_prefix}}</span>
+                                </div>
+                                <div class="truncate ltr:pl-4 rtl:pr-4">
+                                    <h4 class="text-base">
+                                       {{userdetails.v_user_name}}<span class="rounded bg-primary-light px-1 text-xs text-danger ltr:ml-2 rtl:ml-2">NGP CHA</span>
+                                    </h4>
+                                    <a class="text-black/60 hover:text-primary dark:text-dark-light/60 dark:hover:text-white" href="javascript:;"
+                                        ></a
+                                    >
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <a routerLink="/users/profile" *hlMenuItem="let menuItem" class="dark:hover:text-white">
+                                <icon-user class="h-4.5 w-4.5 shrink-0 ltr:mr-2 rtl:ml-2" />
+
+                                Profile
+                            </a>
+                        </li>
+                        <li>
+                            <a routerLink="/apps/mailbox" *hlMenuItem="let menuItem" class="dark:hover:text-white">
+                                <icon-mail class="h-4.5 w-4.5 shrink-0 ltr:mr-2 rtl:ml-2" />
+
+                                Inbox
+                            </a>
+                        </li>
+                        <li>
+                            <a routerLink="/auth/boxed-lockscreen" *hlMenuItem="let menuItem" class="dark:hover:text-white">
+                                <icon-lock-dots class="h-4.5 w-4.5 shrink-0 ltr:mr-2 rtl:ml-2" />
+
+                                Lock Screen
+                            </a>
+                        </li>
+                        <li class="border-t border-white-light dark:border-white-light/10">
+                            <a (click)="signout()" *hlMenuItem="let menuItem" class="!py-3 text-danger">
+                                <icon-logout class="h-4.5 w-4.5 shrink-0 rotate-90 ltr:mr-2 rtl:ml-2" />
+
+                                Sign Out
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- horizontal menu -->
+    <ul
+        class="horizontal-menu hidden border-t border-[#ebedf2] bg-white px-6 py-0 font-semibold text-black rtl:space-x-reverse dark:border-[#191e3a] dark:bg-[#0e1726] dark:text-white-dark lg:space-x-0.5 xl:space-x-5"
+    >
+    <li class="menu nav-item relative">
+        <a routerLink="/apps/dashboard/dashboard" class="nav-link" routerLinkActive="active">
+            <div class="flex items-center">
+                <icon-menu-dashboard class="shrink-0" />
+                <span class="px-2">Dashboard</span>
+            </div>
+        </a>
+    </li>
+        <!-- <li class="menu nav-item relative">
+            <a routerLink="/analytics" class="nav-link">
+                <div class="flex items-center">
+                    <icon-menu-dashboard class="shrink-0" />
+
+                    <span class="px-2">Dashboard</span>
+                </div>
+               
+            </a>
+           
+        </li> -->
+        <li class="menu nav-item relative">
+            <a href="javascript:;" class="nav-link">
+                <div class="flex items-center">
+                    <icon-menu-apps class="shrink-0" />
+
+                    <span class="px-2">Booking</span>
+                </div>
+                <div class="right_arrow">
+                    <icon-caret-down />
+                </div>
+            </a>
+            <ul class="sub-menu">
+                <li>
+                    <a routerLink="/apps/invoice/add" routerLinkActive="active">New Booking</a>
+                </li>
+                <li>
+                    <a routerLink="/apps/invoice/preview" routerLinkActive="active">View & Modify</a>
+                </li>
+            </ul>
+        </li>
+        <li class="menu nav-item relative">
+            <a href="javascript:;" class="nav-link">
+                <div class="flex items-center">
+                    <icon-menu-components class="shrink-0" />
+                    <span class="px-2">Forwarding</span>
+                </div>
+                <div class="right_arrow">
+                    <icon-caret-down />
+                </div>
+            </a>
+            <ul class="sub-menu">
+                <li>
+                    <a routerLink="/Operation/ToBranch" routerLinkActive="active">To Branch</a>
+                </li>
+                <li>
+                    <a routerLink="/Operation/ToWarehouse" routerLinkActive="active">To Warehouse</a>
+                </li>
+            </ul>
+        </li>
+        <li class="menu nav-item relative">
+            <a href="javascript:;" class="nav-link">
+                <div class="flex items-center">
+                    <icon-menu-elements class="shrink-0" />
+                    <span class="px-2">Receiving</span>
+                </div>
+                <div class="right_arrow">
+                    <icon-caret-down />
+                </div>
+            </a>
+            <ul class="sub-menu">
+                <li>
+                    <a routerLink="/Operation/FromBranch" routerLinkActive="active">From Branch</a>
+                </li>
+                <li>
+                    <a routerLink="/Operation/FromWarehouse" routerLinkActive="active">From Warehouse</a>
+                </li>
+                <li>
+                    <a routerLink="/Operation/FromAgent" routerLinkActive="active">From Agent</a>
+                </li>
+            </ul>
+        </li>
+        <li class="menu nav-item relative">
+            <a routerLink="/Operation/Dispatch" class="nav-link" routerLinkActive="active">
+                <div class="flex items-center">
+                    <icon-menu-datatables class="shrink-0" />
+                    <span class="px-2">Dispatch</span>
+                </div>
+            </a>
+        </li>
+        <li class="menu nav-item relative">
+            <a href="javascript:;" class="nav-link">
+                <div class="flex items-center">
+                    <icon-menu-forms class="shrink-0" />
+                    <span class="px-2">Reports</span>
+                </div>
+                <div class="right_arrow">
+                    <icon-caret-down />
+                </div>
+            </a>
+            <ul class="sub-menu">
+                <li>
+                    <a routerLink="/forms/basic" routerLinkActive="active">Daily Sales</a>
+                </li>
+                <li>
+                    <a routerLink="/forms/input-group" routerLinkActive="active">Pending Stock</a>
+                </li>
+                <li>
+                    <a routerLink="/forms/layouts" routerLinkActive="active">Stock Summary</a>
+                </li>
+                <li>
+                    <a routerLink="/Layouts/DispatchReport" routerLinkActive="active">Dispatch Report</a>
+                </li>
+            </ul>
+        </li>
+        <li class="menu nav-item relative">
+            <a href="javascript:;" class="nav-link">
+                <div class="flex items-center">
+                    <icon-notes class="shrink-0" />
+                    <span class="px-2">Allocation</span>
+                </div>
+                <div class="right_arrow">
+                    <icon-caret-down />
+                </div>
+            </a>
+            <ul class="sub-menu">
+                <li>
+                    <a routerLink="/HAWB/hawbAllocation" routerLinkActive="active">Branch AWb Allocation</a>
+                </li>
+                <li>
+                    <a routerLink="/Agent/AgentAllocation" routerLinkActive="active">Branch Agent Allocation</a>
+                </li>
+               
+            </ul>
+        </li>
+        <li class="menu nav-item relative">
+            <a href="javascript:;" class="nav-link">
+                <div class="flex items-center">
+                    <icon-notes class="shrink-0" />
+
+                    <span class="px-2">Order Details</span>
+                </div>
+                <div class="right_arrow">
+                    <icon-caret-down />
+                </div>
+            </a>
+            <ul class="sub-menu">
+                <li>
+                    <a routerLink="/apps/order details/orderList" routerLinkActive="active">Order List</a>
+                </li>
+                <li>
+                    <a routerLink="/apps/order details/orderAssignment" routerLinkActive="active">Order Assigned</a>
+                </li>
+                <li>
+                    <a routerLink="/apps/order details/orderAllocation" routerLinkActive="active">Order Allocation</a>
+                </li>
+                <li>
+                    <a routerLink="/apps/order details/orderConformation" routerLinkActive="active">Order Confirmation</a>
+                </li>
+            </ul>
+        </li>
+        <li class="menu nav-item relative">
+            <a routerLink="/apps/day sheet/daySheet" class="nav-link" routerLinkActive="active">
+                <div class="flex items-center">
+                    <icon-menu-datatables class="shrink-0" />
+                    <span class="px-2">Day Sheet</span>
+                </div>
+            </a>
+        </li>
+        <!-- <li class="menu nav-item relative">
+            <a href="javascript:;" class="nav-link">
+                <div class="flex items-center">
+                    <icon-notes class="shrink-0" />
+                    <span class="px-2">Utilities</span>
+                </div>
+                <div class="right_arrow">
+                    <icon-caret-down />
+                </div>
+            </a>
+            <ul class="sub-menu">
+                <li>
+                    <a routerLink="/Utilities/tracking" routerLinkActive="active">Tracking</a>
+                </li>
+               
+            </ul>
+        </li> -->
+        <!-- <li class="menu nav-item relative">
+            <a href="javascript:;" class="nav-link">
+                <div class="flex items-center">
+                    <icon-menu-pages class="shrink-0" />
+                    <span class="px-2">{{ 'pages' | translate }}</span>
+                </div>
+                <div class="right_arrow">
+                    <icon-caret-down />
+                </div>
+            </a>
+            <ul class="sub-menu">
+                <li class="relative">
+                    <a href="javascript:;"
+                        >{{ 'users' | translate }}
+                        <div class="-rotate-90 ltr:ml-auto rtl:mr-auto rtl:rotate-90">
+                            <icon-caret-down />
+                        </div>
+                    </a>
+                    <ul
+                        class="absolute top-0 z-[10] hidden min-w-[180px] rounded bg-white p-0 py-2 text-dark shadow ltr:left-[95%] rtl:right-[95%] dark:bg-[#1b2e4b] dark:text-white-dark"
+                    >
+                        <li>
+                            <a routerLink="/users/profile" routerLinkActive="active">{{ 'profile' | translate }}</a>
+                        </li>
+                        <li>
+                            <a routerLink="/users/user-account-settings" routerLinkActive="active">{{ 'account_settings' | translate }}</a>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <a routerLink="/pages/knowledge-base" routerLinkActive="active">{{ 'knowledge_base' | translate }}</a>
+                </li>
+                <li>
+                    <a routerLink="/pages/contact-us-boxed" target="_blank" routerLinkActive="active">{{ 'contact_us_boxed' | translate }}</a>
+                </li>
+                <li>
+                    <a routerLink="/pages/contact-us-cover" target="_blank" routerLinkActive="active">{{ 'contact_us_cover' | translate }}</a>
+                </li>
+                <li>
+                    <a routerLink="/pages/faq" routerLinkActive="active">{{ 'faq' | translate }}</a>
+                </li>
+                <li>
+                    <a routerLink="/pages/coming-soon-boxed" target="_blank" routerLinkActive="active">{{ 'coming_soon_boxed' | translate }}</a>
+                </li>
+                <li>
+                    <a routerLink="/pages/coming-soon-cover" target="_blank" routerLinkActive="active">{{ 'coming_soon_cover' | translate }}</a>
+                </li>
+                <li>
+                    <a routerLink="/pages/maintenence" target="_blank" routerLinkActive="active">{{ 'maintenence' | translate }}</a>
+                </li>
+                <li class="relative">
+                    <a href="javascript:;"
+                        >{{ 'error' | translate }}
+                        <div class="-rotate-90 ltr:ml-auto rtl:mr-auto rtl:rotate-90">
+                            <icon-caret-down />
+                        </div>
+                    </a>
+                    <ul
+                        class="absolute top-0 z-[10] hidden min-w-[180px] rounded bg-white p-0 py-2 text-dark shadow ltr:left-[95%] rtl:right-[95%] dark:bg-[#1b2e4b] dark:text-white-dark"
+                    >
+                        <li>
+                            <a routerLink="/pages/error404" target="_blank" routerLinkActive="active">{{ '404' | translate }}</a>
+                        </li>
+                        <li>
+                            <a routerLink="/pages/error500" target="_blank" routerLinkActive="active">{{ '500' | translate }}</a>
+                        </li>
+                        <li>
+                            <a routerLink="/pages/error503" target="_blank" routerLinkActive="active">{{ '503' | translate }}</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="relative">
+                    <a href="javascript:;"
+                        >{{ 'login' | translate }}
+                        <div class="-rotate-90 ltr:ml-auto rtl:mr-auto rtl:rotate-90">
+                            <icon-caret-down />
+                        </div>
+                    </a>
+                    <ul
+                        class="absolute top-0 z-[10] hidden min-w-[180px] rounded bg-white p-0 py-2 text-dark shadow ltr:left-[95%] rtl:right-[95%] dark:bg-[#1b2e4b] dark:text-white-dark"
+                    >
+                        <li>
+                            <a routerLink="/auth/cover-login" target="_blank" routerLinkActive="active">{{ 'login_cover' | translate }}</a>
+                        </li>
+                        <li>
+                            <a routerLink="/auth/boxed-signin" target="_blank" routerLinkActive="active">{{ 'login_boxed' | translate }}</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="relative">
+                    <a href="javascript:;"
+                        >{{ 'register' | translate }}
+                        <div class="-rotate-90 ltr:ml-auto rtl:mr-auto rtl:rotate-90">
+                            <icon-caret-down />
+                        </div>
+                    </a>
+                    <ul
+                        class="absolute top-0 z-[10] hidden min-w-[180px] rounded bg-white p-0 py-2 text-dark shadow ltr:left-[95%] rtl:right-[95%] dark:bg-[#1b2e4b] dark:text-white-dark"
+                    >
+                        <li>
+                            <a routerLink="/auth/cover-register" target="_blank" routerLinkActive="active">{{ 'register_cover' | translate }}</a>
+                        </li>
+                        <li>
+                            <a routerLink="/auth/boxed-signup" target="_blank" routerLinkActive="active">{{ 'register_boxed' | translate }}</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="relative">
+                    <a href="javascript:;"
+                        >{{ 'password_recovery' | translate }}
+                        <div class="-rotate-90 ltr:ml-auto rtl:mr-auto rtl:rotate-90">
+                            <icon-caret-down />
+                        </div>
+                    </a>
+                    <ul
+                        class="absolute top-0 z-[10] hidden min-w-[180px] rounded bg-white p-0 py-2 text-dark shadow ltr:left-[95%] rtl:right-[95%] dark:bg-[#1b2e4b] dark:text-white-dark"
+                    >
+                        <li>
+                            <a routerLink="/auth/cover-password-reset" target="_blank" routerLinkActive="active">{{ 'recover_id_cover' | translate }}</a>
+                        </li>
+                        <li>
+                            <a routerLink="/auth/boxed-password-reset" target="_blank" routerLinkActive="active">{{ 'recover_id_boxed' | translate }}</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="relative">
+                    <a href="javascript:;"
+                        >{{ 'lockscreen' | translate }}
+                        <div class="-rotate-90 ltr:ml-auto rtl:mr-auto rtl:rotate-90">
+                            <icon-caret-down />
+                        </div>
+                    </a>
+                    <ul
+                        class="absolute top-0 z-[10] hidden min-w-[180px] rounded bg-white p-0 py-2 text-dark shadow ltr:left-[95%] rtl:right-[95%] dark:bg-[#1b2e4b] dark:text-white-dark"
+                    >
+                        <li>
+                            <a routerLink="/auth/cover-lockscreen" target="_blank" routerLinkActive="active">{{ 'unlock_cover' | translate }}</a>
+                        </li>
+                        <li>
+                            <a routerLink="/auth/boxed-lockscreen" target="_blank" routerLinkActive="active">{{ 'unlock_boxed' | translate }}</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </li> -->
+        <!-- <li class="menu nav-item relative">
+            <a href="javascript:;" class="nav-link">
+                <div class="flex items-center">
+                    <icon-menu-more class="shrink-0" />
+
+                    <span class="px-2">{{ 'more' | translate }}</span>
+                </div>
+                <div class="right_arrow">
+                    <icon-caret-down />
+                </div>
+            </a>
+            <ul class="sub-menu">
+                <li>
+                    <a routerLink="/dragndrop" routerLinkActive="active">{{ 'drag_and_drop' | translate }}</a>
+                </li>
+                <li>
+                    <a routerLink="/charts" routerLinkActive="active">{{ 'charts' | translate }}</a>
+                </li>
+                <li>
+                    <a routerLink="/font-icons" routerLinkActive="active">{{ 'font_icons' | translate }}</a>
+                </li>
+                <li>
+                    <a routerLink="/widgets" routerLinkActive="active">{{ 'widgets' | translate }}</a>
+                </li>
+                <li>
+                    <a href="https://vristo.sbthemes.com" target="_blank" routerLinkActive="active">{{ 'documentation' | translate }}</a>
+                </li>
+            </ul>
+        </li> -->
+    </ul>
+</div>
+
+
+
+
+
+
+<modal #TrackingModel class="modal-top animate animate-slide-in-down extra-large-modal">
+    <ng-template #modalHeader>  </ng-template>
+    <ng-template #modalBody>
+       <div class="flex "> 
+            <div class="w-full">
+                <style>
+                    *{
+                        font-family: 'Times New Roman', Times, serif;
+                    }
+                    td{
+                       
+                        padding: 1% 0%;
+                    }
+                    table{
+                        width: 100%;
+                    }
+                    td,th{
+                      padding-left: 10px;
+                      padding-right: 10px;
+                      padding-top:2px ;
+                      padding-bottom: 2px;
+                    }
+                
+                    button{
+                        font-size: 10px;
+                    }
+                    /* td,th{
+                       border: 1px solid grey;
+                    } */
+                    @media (max-width:2560px        ) and (min-width:1025px){
+                
+                    .check{
+                        display: flex;
+                        justify-content: center;
+                    }
+                } 
+                    @media (max-width:1024px) and (min-width:769px){
+                
+                    .check{
+                        display: flex;
+                        justify-content: left;
+                    }
+                    
+                    }
+                    @media (max-width:768px) and (min-width:0px){
+                
+                /* .check{
+                 margin-left: -20px;
+                } */
+                svg{
+                    margin-left: -5px;
+                }
+                
+                }
+                </style>
+                <form [formGroup]="valForm">
+                  <div class="flex flex-wrap">
+                    <div class="w-full sm:w-3/12 md:w-3/12 lg:w-3/12 mb-4 md:mb-0">
+                        <label for="" class="text-xs text-red-600">INVOICE NO</label>
+                        <input type="text" formControlName="invoice_no" class="form-input sm:w-[80%] lg:w-[60%] xl:w-[80%] h-6" (keyup.enter)="insertData()" (change)="submitForm(valForm.value);" (keydown.enter)="submitForm(valForm.value);">
+                    </div>
+                    <div class="w-full sm:w-3/12 md:w-3/12 lg:w-3/12 mb-4 md:mb-0">
+                        <label for="" class="text-xs text-[#141ab2]">STATUS</label>
+                        <input type="text" formControlName="Invoice_status" class="form-input sm:w-[80%] lg:w-[60%] xl:w-[80%] h-6" [readonly]="true">
+                    </div>
+                    <div class="w-full sm:w-3/12 md:w-3/12 lg:w-3/12 mb-4 md:mb-0">
+                        <label for="" class="text-xs  text-[#141ab2]">DELIVERY AREA</label>
+                        <input type="text" formControlName="Delivery_Area" class="form-input sm:w-[80%] lg:w-[60%] xl:w-[80%] h-6" [readonly]="true">
+                    </div>
+                    <div class="w-full sm:w-3/12 md:w-3/12 lg:w-3/12">
+                        <div class="flex justify-center md:justify-start">
+                            <a class="flex items-center rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-secondary dark:bg-dark/40 dark:hover:bg-dark/60 mr-3 text-primary ">
+                                <icon-open-book />
+                            </a>
+                            <a class="flex items-center rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-secondary dark:bg-dark/40 dark:hover:bg-dark/60 mr-3  text-primary">
+                                <icon-pencil-paper />
+                            </a>
+                            <a class="flex items-center rounded-full  bg-white-light/40  p-2 hover:bg-white-light/90 hover:text-secondary dark:bg-dark/40 dark:hover:bg-dark/60  text-primary">
+                                <icon-eye />
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex mt-3 flex-wrap">
+                   <div class="sm:w-8/12 w-full">
+                    <div class="flex flex-wrap">
+                        <div class="sm:w-6/12 w-full">
+                            <div class="flex pr-5">
+                                <div class="w-full panel">
+                                    <table>
+                                        <tr>
+                                            <td class="text-xs">Invoice No</td>
+                                            <td class="text-red-600 text-xs">{{invoiceTracking.Invoice_no}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-xs">Invoice Date</td>
+                                            <td class="text-xs text-red-600">{{invoiceTracking.Invoice_date}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-xs">Origin Country</td>
+                                            <td class="text-xs text-red-600">{{invoiceTracking.Country}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-xs">Destination</td>
+                                            <td class="text-xs text-red-600">{{invoiceTracking.Destination}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-xs">Total Corton</td>
+                                            <td class="text-xs text-red-600">{{invoiceTracking.Total_Ctn}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-xs">Total Weight</td>
+                                            <td class="text-xs text-red-600">{{invoiceTracking.Total_Wgt}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-xs">Mode</td>
+                                            <td class="text-xs text-red-600">{{invoiceTracking.transit_type_name}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-xs">Airlines</td>
+                                            <td class="text-xs text-red-600">{{ship_company_name}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-xs">ClearanceLoc</td>
+                                            <td class="text-xs text-red-600">{{Clerance_Location}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-xs">Cm No</td>
+                                            <td class="text-xs text-red-600">{{consignment_no}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-xs">Mawb</td>
+                                            <td class="text-xs text-red-600">{{MAWB_No}}</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sm:w-6/12 w-full sm:mt-0 mt-3">
+                            <div class="flex mr-3 pr-5">
+                                <div class="w-full panel ">
+                                    <table>
+                                    <tr>
+                                        <td class="text-xs">Sender Name</td>
+                                        <td class="text-xs text-red-600">{{sender_name}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-xs">Sender Mobile</td>
+                                        <td class="text-xs text-red-600">{{sender_mobile}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-xs">Receiver Name</td>
+                                        <td class="text-xs text-red-600">{{receiver_name}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-xs">Receiver Mobile</td>
+                                        <td class="text-xs text-red-600">{{recevier_no}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-xs">Receiver State </td>
+                                        <td class="text-xs text-red-600">{{Delivery_State}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-xs">Receiver Address</td>
+                                        
+                                       
+                                    </tr>
+                                   
+                                   <!-- <tr >
+                                       <td class="text-xs text-red-600">{{receiver_address}}</td>
+                                   </tr> -->
+                
+                                   <!-- <p></p> -->
+                                </table>
+                                <div class="flex text-red-600">
+                                    {{receiver_address}}
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="flex  mt-3">
+                        <div class="w-11/12 panel text-center">
+                               <button class="border border-[#37bc9b] text-[#37bc9b] px-4 py-1 text-xs hover:text-primary hover:border-primary">COMPLAINTS</button>&nbsp;&nbsp;
+                               <button class="border border-[#37bc9b] text-[#37bc9b] px-4 py-1 text-xs hover:text-primary hover:border-primary">CHAT</button>&nbsp;&nbsp;
+                               <button class="border border-[#37bc9b] text-[#37bc9b] px-4 py-1 text-xs hover:text-primary hover:border-primary">HISTORY</button>&nbsp;&nbsp;
+                               <button class="border border-[#37bc9b] text-[#37bc9b] px-4 py-1 text-xs hover:text-primary hover:border-primary">REMARKS</button>&nbsp;&nbsp;
+                               <button class="border border-[#37bc9b] text-[#37bc9b] px-4 py-1 text-xs hover:text-primary hover:border-primary">ITEM VIEW</button>&nbsp;&nbsp;
+                        </div>
+                    </div> -->
+                    <div class="flex flex-wrap mt-3">
+                        <div class="lg:w-6/12 md:w-5/12  w-full max-w-[100%] overflow-auto max-h-[22vh] whitespace-nowrap">
+                          <table class="">
+                            <thead style="position: sticky;top: 0px;" class="py-0 font-semibold">
+                               <tr class="bg-primary1 ">
+                                <th class="border border-white text-xs">Ctn_No</th>
+                                <th  class="border border-white  text-xs">Weight</th>
+                                <th  class="border border-white  text-xs">Docket_No</th>
+                                <th  class="border border-white  text-xs">Transit_Date</th>
+                                <th  class="border border-white  text-xs">Scan_Time</th>
+                                <th  class="border border-white  text-xs">Source_name</th>
+                                <th  class="border border-white  text-xs">Destination</th>
+                                <th  class="border border-white  text-xs">Crnt_Location</th>
+                                <th  class="border border-white  text-xs">Status</th>
+                               </tr>
+                            </thead>
+                            <tbody>
+                                <tr  *ngFor="let ctnCrntStatusTracking of
+                                ctnCrntStatusTracking, let i=index" (click)="carton_summary(ctnCrntStatusTracking.invoice_no,ctnCrntStatusTracking.Ctn_No)">
+                                    <td class="text-xs">{{ctnCrntStatusTracking.Ctn_No}}</td>
+                                    <td class="text-xs">{{ctnCrntStatusTracking.weight}}</td>
+                                    <td class="text-xs">{{ctnCrntStatusTracking.docket_no}}</td>
+                                    <td class="text-xs">{{ctnCrntStatusTracking.Transit_Date}}</td>
+                                    <td class="text-xs">{{ctnCrntStatusTracking.Scan_Time}}</td>
+                                    <td class="text-xs">{{ctnCrntStatusTracking.Origin}}</td>
+                                    <td class="text-xs">{{ctnCrntStatusTracking.Origin}}</td>
+                                    <td class="text-xs">{{ctnCrntStatusTracking.Current_Location}}</td>
+                                    <td class="text-xs">{{ctnCrntStatusTracking.Ctn_Status}}</td>
+                                </tr>
+                
+                                
+                
+                
+                            </tbody>
+                          </table>
+                        </div>
+                        <div class="lg:w-6/12 md:w-7/12 w-full lg:px-5 sm:mt-0 mt-3">
+                            <div class="flex">
+                                <label for="" class="w-1/12"></label>
+                                <label class="w-2/12 mt-0 text-xs text-green-600 font-bold"></label>
+                                <label class="w-2/12 mt-0 text-xs text-green-600 font-bold" >Transit</label>
+                                <label class="w-2/12 mt-0 text-xs text-green-600 font-bold" >Received</label>
+                                <label class="w-2/12 mt-0 text-xs text-green-600 font-bold">Booked</label>
+                                <label class="w-2/12 mt-0 text-xs text-green-600 font-bold" >Delivered</label>
+                              </div>
+                              <div class="flex">
+                                <label for="" class="w-1/12"></label>
+                                <label class="w-2/12 mt-2 text-xs  text-green-600 font-bold">Carton</label>
+                                <input class="w-2/12 mt-2 border border-grey-600 text-black text-sm h-5"  formControlName="carton_transit" type="text" value=""  [readonly]="true" >
+                                <input class="w-2/12 mt-2 border border-grey-600 text-black text-sm h-5" formControlName="carton_received" type="text" value=""  [readonly]="true" >
+                                <input class="w-2/12 mt-2  border border-grey-600 text-black text-sm h-5" formControlName="carton_booked" type="text" value=""  [readonly]="true" >
+                                <input class="w-2/12 mt-2  border border-grey-600 text-black text-sm h-5" formControlName="carton_delivered" type="text" value=""  [readonly]="true" >
+                               
+                              </div>
+                              <div class="flex">
+                                <label for="" class="w-1/12"></label>
+                                <label class="w-2/12 mt-2 text-xs  text-green-600 font-bold" >Weight</label>
+                                <input class="w-2/12 mt-2 border border-grey-600 text-black text-sm h-5" formControlName="weight_transit"   type="text" value=""  [readonly]="true" >
+                                <input class="w-2/12 mt-2 border border-grey-600 text-black text-sm h-5" formControlName="weight_received" type="text" value=""  [readonly]="true" >
+                                <input class="w-2/12 mt-2 border border-grey-600 text-black text-sm h-5" formControlName="weight_booked" type="text" value=""  [readonly]="true" >
+                                <input class="w-2/12 mt-2 border border-grey-600 text-black text-sm h-5" formControlName="weight_delivered" type="text" value=""  [readonly]="true" >
+                               
+                              </div>
+                              <div class="flex">
+                                <label for="" class="w-1/12"></label>
+                                <label class="w-2/12 mt-2 text-xs  text-green-600 font-bold">Date</label>
+                                <input class="w-2/12 mt-2 border border-grey-600 text-black text-sm h-5" formControlName="date_transit" value=""  [readonly]="true" >
+                                <input class="w-2/12 mt-2 border border-grey-600 text-black text-sm h-5"  formControlName="date_received" value=""  [readonly]="true" >
+                                <input class="w-2/12 mt-2 border border-grey-600 text-black text-sm h-5" formControlName="date_booked" value=""  [readonly]="true" >
+                                <input class="w-2/12 mt-2 border border-grey-600 text-black text-sm h-5" formControlName="date_delivered"  value=""  [readonly]="true" >
+                              </div>
+                        </div>
+                    </div>
+                    <div class="flex mt-3 sm:mb-0 mb-3">
+                        <div class="w-full max-w-[100%] overflow-auto max-h-[20vh] whitespace-nowrap">
+                            <table class="">
+                              <thead style="position: sticky;top: 0px;" class="py-0 font-semibold">
+                                 <tr class="bg-primary1 ">
+                                    <th  class="border border-white text-xs">Ctn_No</th>
+                                    <th  class="border border-white text-xs">Source</th>
+                                    <th  class="border border-white text-xs">Destination</th>
+                                    <th  class="border border-white text-xs">Transit_Date</th>
+                                    <th  class="border border-white text-xs">Scan_Time</th>
+                                    <th  class="border border-white text-xs">Weight</th>
+                                    <th  class="border border-white text-xs">Pkg_Condition</th>
+                                    <th  class="border border-white text-xs">Scan_By</th>
+                                    <th  class="border border-white text-xs">Manifest_No</th>
+                                    <th  class="border border-white text-xs">Status</th>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                                  <tr *ngFor="let cartonTracking of cartonTracking, let
+                                  i=index">
+                                      <td class="text-xs">{{cartonTracking.Origin}}</td>
+                                      <td class="text-xs">{{cartonTracking.Destination}}</td>
+                                      <td class="text-xs">{{cartonTracking.Transit_Date}}</td>
+                                      <td class="text-xs">{{cartonTracking.ScanTime}}</td>
+                                      <td class="text-xs">{{cartonTracking.carton_weight}}</td>
+                                      <td class="text-xs">{{cartonTracking.packing_condition}}</td>
+                                      <td class="text-xs">{{cartonTracking.Scan_By}}</td>
+                                      <td class="text-xs">{{cartonTracking.ptp_mf_no}}</td>
+                                      <td class="text-xs">{{cartonTracking.tracking_status}}</td>
+                                  </tr>
+                  
+                                
+                  
+                  
+                              </tbody>
+                            </table>
+                          </div>
+                    </div>
+                   </div>
+                
+                    <div class="sm:w-4/12 w-full">
+                        <div class="flex">
+                            <!-- <h2 class="  text-xl font-bold" style="text-align: center!important;"><span>Tracking Details </span></h2> -->
+                            <!-- <h2>Tracking Details </h2> -->
+                          <div class="w-full ">
+                             <h2 class=" bg-primary text-center text-white text-l font-bold ">Tracking Details </h2>
+                          </div>
+                        </div>
+                        <div class="flex mt-3">
+                            <div class="w-full panel">
+                                 
+                                 <!-- ajay -->
+                                    <!-- <div class="container">
+                                    <ng-container *ngFor="let item of data; let last = last" >
+                                      <div class="flex flex-col lg:flex-row">
+                                  
+                                        <div class="lg:w-1/4 flex items-center justify-center">
+                                          <span class="w-6 h-6 flex items-center justify-center rounded-full border-2 border-orange p-1">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"> <path d="M112 0C85.5 0 64 21.5 64 48V96H16c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 272c8.8 0 16 7.2 16 16s-7.2 16-16 16H64 48c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 240c8.8 0 16 7.2 16 16s-7.2 16-16 16H64 16c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 208c8.8 0 16 7.2 16 16s-7.2 16-16 16H64V416c0 53 43 96 96 96s96-43 96-96H384c0 53 43 96 96 96s96-43 96-96h32c17.7 0 32-14.3 32-32s-14.3-32-32-32V288 256 237.3c0-17-6.7-33.3-18.7-45.3L512 114.7c-12-12-28.3-18.7-45.3-18.7H416V48c0-26.5-21.5-48-48-48H112zM544 237.3V256H416V160h50.7L544 237.3zM160 368a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm272 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0z"/></svg>
+                                          </span>
+                                         
+                                         
+                                          <span class="h-12 w-0 border-l-2 border-solid border-blue-500 hidden lg:block mt-1"></span>
+                
+                                          
+                                        </div>
+                                      
+                
+                                  
+                                        <div class="lg:w-3/4 mt-4 lg:mt-0 text-center lg:text-right">
+                                             <div class="container">
+                                                Invoice_Booking
+                                             </div>
+                
+                                        </div>
+                                      </div>
+                                    </ng-container>
+                                  </div>   -->
+                
+                                  <ng-container  *ngFor="let cartonTracking of cartonTracking;let last = last;let i=index" >
+                                    <div class="flex flex-row">
+                                      <!-- <div class="w-3/12 mt-1 text-center">{{ item.transit_date }}</div> -->
+                                
+                                      <div class="w-3/12">
+                                        <div class="flex flex-col w-[100%] text-center items-center ">
+                                          <span class="flex flex-row h-[2.5rem] w-[2.5rem] border-2 border-solid border-[#df2227] rounded-full items-center check" >
+                                            <span class=" md:mx-1 ml-4">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"  width="16" height="16"> <path d="M112 0C85.5 0 64 21.5 64 48V96H16c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 272c8.8 0 16 7.2 16 16s-7.2 16-16 16H64 48c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 240c8.8 0 16 7.2 16 16s-7.2 16-16 16H64 16c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 208c8.8 0 16 7.2 16 16s-7.2 16-16 16H64V416c0 53 43 96 96 96s96-43 96-96H384c0 53 43 96 96 96s96-43 96-96h32c17.7 0 32-14.3 32-32s-14.3-32-32-32V288 256 237.3c0-17-6.7-33.3-18.7-45.3L512 114.7c-12-12-28.3-18.7-45.3-18.7H416V48c0-26.5-21.5-48-48-48H112zM544 237.3V256H416V160h50.7L544 237.3zM160 368a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm272 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0z"/></svg>
+                                          
+                                            </span>
+                                         
+                                          </span>
+                                         
+                                          <span class="h-[5rem] w-[2px] border-l-2 border-dotted border-blue-500 inline-block mx-4" *ngIf="!last"></span>
+                                        </div>
+                                      </div>
+                                
+                                      <div class="w-9/12 mt-1 justify-end text-sm">
+                                        <div class="shadow rounded">
+                                            <p class="bg-secondary text-white text-center font-bold " style="font-size: 12px;" > {{cartonTracking.operation_name}}</p>
+                                            <p style="font-size: 12px;" class="ml-3">{{cartonTracking.Origin}} -
+                                                {{cartonTracking.Destination}}</p>
+                                            <p style="font-size: 12px;" class="ml-3">Date :{{cartonTracking.Transit_Date}}
+                                                {{cartonTracking.ScanTime}}</p>
+                                                <p class="ml-3">
+                                                    <span style="font-size: 12px;">CTN :</span > <span class="inline-block bg-primary text-white text-xs  px-1 rounded-full " style="font-size: 10px;"> {{cartonTracking.carton_no}}</span>&nbsp;&nbsp;
+                                                    <span style="font-size: 12px;" >Wt:</span> <span  class="inline-block bg-primary text-white text-xs px-1 rounded-full " style="font-size: 10px;"> {{cartonTracking.carton_weight}}</span>
+                                                </p>
+                                           
+                                        </div>
+                                      </div>
+                                
+                                      
+                                    </div>
+                                  </ng-container>
+                                
+                                  <!-- <div class="flex flex-row">
+                                    <div class="w-full">
+                                      <div class="panel">
+                                       
+                      
+                                        
+                                          <ul [ngClass]="timelineAlt? 'timeline' : 'timeline-alt'">
+                                            <li></li>
+                                           
+                      
+                                            <li *ngFor="let cartonTracking of cartonTracking">
+                                              <div class="timeline-badge primary">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"  width="16" height="16"> <path d="M112 0C85.5 0 64 21.5 64 48V96H16c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 272c8.8 0 16 7.2 16 16s-7.2 16-16 16H64 48c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 240c8.8 0 16 7.2 16 16s-7.2 16-16 16H64 16c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 208c8.8 0 16 7.2 16 16s-7.2 16-16 16H64V416c0 53 43 96 96 96s96-43 96-96H384c0 53 43 96 96 96s96-43 96-96h32c17.7 0 32-14.3 32-32s-14.3-32-32-32V288 256 237.3c0-17-6.7-33.3-18.7-45.3L512 114.7c-12-12-28.3-18.7-45.3-18.7H416V48c0-26.5-21.5-48-48-48H112zM544 237.3V256H416V160h50.7L544 237.3zM160 368a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm272 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0z"/></svg>
+                                              </div>
+                                              <div class="timeline-card">
+                                                <div class="popover right">
+                                                  <h4 class="popover-header" style="background-color:
+                                                    #2c987c;color: white;">{{cartonTracking.operation_name}}</h4>
+                                                 
+                                                  <div class="popover-body">
+                                                    <p> <small>{{cartonTracking.Origin}} -
+                                                        {{cartonTracking.Destination}}</small>
+                                                    </p>
+                                                    <p> <small>Date </small><small>:
+                                                        {{cartonTracking.Transit_Date}}
+                                                        {{cartonTracking.ScanTime}}</small>
+                                                      <p> <small>CTN </small> : <small class="badge badge-secondary">
+                                                          {{cartonTracking.carton_no}} </small>
+                                                         <small> Wt </small> : <small class="badge badge-secondary">
+                                                            {{cartonTracking.carton_weight}}</small>
+                                                        </p>
+                                                      </div>
+                                                    </div>
+                                                  </div>
+                                                </li>
+                                              
+                                              </ul>
+                                             
+                      
+                                            
+                                          </div>
+                                        </div>
+                                      </div> -->
+                                  
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </form>
+                
+                
+                
+            </div>
+       </div>
+    </ng-template>
+    <ng-template #modalFooter>
+        <!-- <button type="button" class="btn btn-primary">Export</button> -->
+        </ng-template>
+</modal>

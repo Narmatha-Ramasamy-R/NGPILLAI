@@ -1,0 +1,3871 @@
+<div class="flex items-center p-1 space-x-2 border border-gray-300 w-full justify-start overflow-x-auto scrollbar-thin scrollbar-thumb-blue-500 scrollbar-track-gray-300">
+  <a
+    class="px-3 py-1 rounded-md text-gray-700 hover:text-white hover:bg-blue-500 text-center flex-shrink-0 text-sm"
+    [ngClass]="{'bg-blue-500 text-white': currentPage === 'page1'}"
+    (click)="setActivePage('page1')"
+  >
+    CUSTODIAN_PAYMENT
+  </a>
+  <a
+    class="px-3 py-1 rounded-md text-gray-700 hover:text-white hover:bg-blue-500 text-center flex-shrink-0 text-sm"
+    [ngClass]="{'bg-blue-500 text-white': currentPage === 'page2'}"
+    (click)="setActivePage('page2')"
+  >
+    CUST_PAYMENT
+  </a>
+  <a
+    class="px-3 py-1 rounded-md text-gray-700 hover:text-white hover:bg-blue-500 text-center flex-shrink-0 text-sm"
+    [ngClass]="{'bg-blue-500 text-white': currentPage === 'page3'}"
+    (click)="setActivePage('page3')"
+  >
+    ALLIDE_AGENCY_PAYMENT
+  </a>
+  <a
+    class="px-3 py-1 rounded-md text-gray-700 hover:text-white hover:bg-blue-500 text-center flex-shrink-0 text-sm"
+    [ngClass]="{'bg-blue-500 text-white': currentPage === 'page4'}"
+    (click)="setActivePage('page4')"
+  >
+    AIR/SHIP_PAYMENT
+  </a>
+  <a
+    class="px-3 py-1 rounded-md text-gray-700 hover:text-white hover:bg-blue-500 text-center flex-shrink-0 text-sm"
+    [ngClass]="{'bg-blue-500 text-white': currentPage === 'page5'}"
+    (click)="setActivePage('page5')"
+  >
+    DOCHARGES
+  </a>
+  <a
+    class="px-3 py-1 rounded-md text-gray-700 hover:text-white hover:bg-blue-500 text-center flex-shrink-0 text-sm"
+    [ngClass]="{'bg-blue-500 text-white': currentPage === 'page6'}"
+    (click)="setActivePage('page6')"
+  >
+    TRANSPORT_PAYMENT
+  </a>
+  <a
+    class="px-3 py-1 rounded-md text-gray-700 hover:text-white hover:bg-blue-500 text-center flex-shrink-0 text-sm"
+    [ngClass]="{'bg-blue-500 text-white': currentPage === 'page7'}"
+    (click)="setActivePage('page7')"
+  >
+    OTHER_PAYMENT
+  </a>
+</div>
+
+  
+  
+  
+  
+  
+  
+  
+  <!-- Dynamic Content -->
+  <div class="p-1 mt-2 ">
+    
+      <div *ngIf="currentPage === 'page1'">
+        <div class="grid grid-cols-12 gap-2 mt-2">
+          
+          <div class="col-span-3 mb-4 animate-fade-in-left">
+            <div class="bg-white border border-gray-400 rounded">
+              <div class="p-2">
+                <h6 class="text-red-500 text-center font-bold mt-2">NON CUSTODIAN JOB</h6>
+                <table class="table-auto w-full text-left mt-4">
+                  <thead class="bg-gray-800">
+                    <tr>
+                      <th class="px-4 py-2">S.NO</th>
+                      <th class="px-4 py-2">JOB NO</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td colspan="2" class="text-center text-gray-500 px-4 py-2">No Data Available</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        
+          <!-- MAIN FORM SECTION -->
+          <div class="col-span-6 bg-white rounded-lg p-4 animate-fade-in-up border border-gray-400">
+            <form [formGroup]="Formshow">
+              <div class="space-y-4">
+                  <!-- Row 1 -->
+                  <h4 class="text-red-500 text-center font-bold mt-2">CUSTODIAN CHARGES</h4>
+                      <!-- First Row -->
+                      <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                        <!-- Importer Label -->
+                        <label for="importer" class="col-span-2 text-sm font-medium whitespace-nowrap">Importer</label>
+                        
+                        <!-- Importer Select Field -->
+                        <div class="col-span-3">
+                          <select
+                            id="fundStatus"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="importer"
+                            #importer
+                            (keydown.enter)="onEnter('jobno')"
+                          >
+                            <option value="" selected></option>
+                            <option>Option 1</option>
+                            <option>Option 2</option>
+                          </select>
+                        </div>
+                        
+                        <!-- Job Label -->
+                        <label for="job" class="col-span-1 text-sm font-medium whitespace-nowrap">Job</label>
+                        
+                        <!-- Job Input Field -->
+                        <input
+                          type="number"
+                          id="job"
+                          class="col-span-4 border rounded px-2 py-1 text-sm"
+                          formControlName="job"
+                          #job
+                          (keydown.enter)="onEnter('importer')"
+                        />
+                        
+                        <!-- Search Button -->
+                        <div class="col-span-2 flex justify-end">
+                          <button
+                            class="bg-blue-500 btn-sm text-white  font-bold rounded w-full "
+                            formControlName="search"
+                            #search
+                            (keydown.enter)="onEnter('sts')"
+                          >
+                            SEARCH
+                          </button>
+                        </div>
+                      </div>
+                      
+                    
+                      <!-- Second Row -->
+                      <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                        <label for="billname" class="col-span-2 text-sm font-medium text-red-500">Bill Name</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="bill"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="billname"
+                            #billname
+                            (keydown.enter)="onEnter('payment')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                       
+                        </div>
+                    
+                        <label for="payment" class="col-span-2 text-sm font-medium text-red-500">Payment Type</label>
+                        <div class="col-span-4 relative">
+                          <select
+                            id="payment"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="payment"
+                            #payment
+                            (keydown.enter)="onEnter('no')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                          
+                        </div>
+                      </div>
+                    
+                     
+                      <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                        <label for="voucher" class="col-span-2 text-sm font-medium">Voucher No</label>
+                        <input
+                          type="text"
+                          id="voucher"
+                          class="col-span-4 border rounded px-2 py-1 text-sm"
+                          formControlName="no"
+                          #no
+                          (keydown.enter)="onEnter('billpaid')"
+                        />
+                        
+                        <label for="billpaid" class="col-span-2 text-sm font-medium text-red-500">Bill Paid By</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="paid"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="billpaid"
+                            #billpaid
+                            (keydown.enter)="onEnter('type')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                      </div>
+                      
+                        <!-- Voucher Type and Bill Paid Date -->
+                        <div class="grid grid-cols-12 gap-4 items-center">
+                          <label for="type" class="col-span-2 text-sm font-medium text-red-500
+                           whitespace-nowrap ">Voucher Type</label>
+                          <div class="col-span-4 ">
+                            <select
+                              id="type"
+                              class="w-full border rounded px-2 py-1 text-sm form-select"
+                              formControlName="type"
+                              #type
+                              (keydown.enter)="onEnter('voucher')"
+                            >
+                              <option value="" selected></option>
+                              <option></option>
+                              <option></option>
+                            </select>
+                           
+                          </div>
+                      
+                          <label for="billpaid" class="col-span-2 text-sm font-medium whitespace-nowrap">Voucher Date</label>
+                          <div class="col-span-4">
+                            <input
+                              type="date"
+                              id="billpaid"
+                              class="w-full border rounded px-2 py-1 text-sm"
+                              formControlName="voucher"
+                              #voucher
+                              (keydown.enter)="onEnter('paid')"
+                            />
+                          </div>
+                        </div>
+                      
+                        <!-- Bill Paid To and Printed Type -->
+                        <div class="grid grid-cols-12 gap-4 items-center">
+                          <label for="to" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Bill Paid To</label>
+                          <div class="col-span-4 ">
+                            <select
+                              id="to"
+                              class="w-full border rounded px-2 py-1 text-sm form-select"
+                              formControlName="paid"
+                              #paid
+                              (keydown.enter)="onEnter('print')"
+                            >
+                              <option value="" selected></option>
+                              <option></option>
+                              <option></option>
+                            </select>
+                           
+                          </div>
+                      
+                          <label for="print" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Printed Type</label>
+                          <div class="col-span-4 ">
+                            <select
+                              id="print"
+                              class="w-full border rounded px-2 py-1 text-sm form-select"
+                              formControlName="print"
+                              #print
+                              (keydown.enter)="onEnter('amount')"
+                            >
+                              <option value="" selected></option>
+                              <option></option>
+                              <option></option>
+                            </select>
+                           
+                          </div>
+                        </div>
+                      
+                        <!-- Bill Amount and Remarks -->
+                        <div class="grid grid-cols-12 gap-4 items-center">
+                          <label for="amount" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap">Bill Amount</label>
+                          <div class="col-span-4">
+                            <input
+                              type="text"
+                              id="amount"
+                              class="w-full border rounded px-2 py-1 text-sm"
+                              formControlName="amount"
+                              #amount
+                              (keydown.enter)="onEnter('remarks')"
+                            />
+                          </div>
+                      
+                          <label for="remarks" class="col-span-2 text-sm font-medium whitespace-nowrap">Remarks</label>
+                          <div class="col-span-4">
+                            <input
+                              type="text"
+                              id="remarks"
+                              class="w-full border rounded px-2 py-1 text-sm"
+                              formControlName="remarks"
+                              #remarks
+                              (keydown.enter)="onEnter('gst')"
+                            />
+                          </div>
+                        </div>
+                      
+                      
+                       
+                    
+                      
+                      <!-- Buttons Section -->
+                      <div class="flex justify-center space-x-3 mt-6">
+                        <button class="btn btn-success btn-sm  rounded" #update (keydown.enter)="onEnter('delete')">SAVE</button>
+                        <button class="btn btn-info btn-sm   rounded" #update (keydown.enter)="onEnter('delete')">UPDATE</button>
+                        <button class="btn btn-danger btn-sm     rounded" #delete (keydown.enter)="onEnter('refresh')">DELETE</button>
+                        <button class="btn btn-primary btn-sm    rounded" #refresh (keydown.enter)="onEnter('entry')">REFRESH</button>
+                       
+                      </div>
+    
+    
+                     
+    </div>
+                    
+            </form>
+          </div>
+        
+        
+          <!-- APPROVAL JOB -->
+          <div class="col-span-3 mb-4 animate-fade-in-right">
+            <div class="bg-white border border-gray-400 rounded">
+              <div class="p-2">
+                <h6 class="text-red-500 text-center font-bold mt-2">CUSTODIAN JOB</h6>
+                <table class="table-auto w-full text-left mt-4">
+                  <thead class="bg-gray-800">
+                    <tr>
+                      <th class="px-4 py-2">DESCRIPTION</th>
+                      <th class="px-4 py-2">AMOUNT</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td colspan="2" class="text-center text-gray-500 px-4 py-2">No Data Available</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-span-12 bg-white mt-2 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+          <h6 class="text-red-600 text-center font-bold mb-4">CUSTODIAN BILLING DETAILS</h6>
+        <!-- Card Body -->
+        <div class="p-2">
+          <table class="w-full border-collapse border border-gray-300">
+              <thead class="bg-gray-800">
+              <tr>
+                <th class="border border-gray-300 px-2 py-1">Job No</th>
+                <th class="border border-gray-300 px-2 py-1">Paid by</th>
+                <th class="border border-gray-300 px-2 py-1">Paid To</th>
+                <th class="border border-gray-300 px-2 py-1">Paid Date</th>
+                <th class="border border-gray-300 px-2 py-1">PaymentType</th>
+                <th class="border border-gray-300 px-2 py-1">VoucherType</th>
+                <th class="border border-gray-300 px-2 py-1">PrintedType</th>
+                <th class="border border-gray-300 px-2 py-1">BillType</th>
+                <th class="border border-gray-300 px-2 py-1">BillName</th>
+                <th class="border border-gray-300 px-2 py-1">Amount</th>
+                <th class="border border-gray-300 px-2 py-1">Remarks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="10" class="text-center text-gray-400 py-4">No Data Available</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="col-span-12 bg-white mt-2 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+        <h6 class="text-red-600 text-center font-bold mb-4">JOB ENTRY DETAILS</h6>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+      
+          <div class="ml-5">
+            <div class="mb-4">
+              <label for="jobNo" class="block text-sm font-medium text-gray-700">Job No :</label>
+             
+            </div>
+            <div class="mb-4">
+              <label for="mblNo" class="block text-sm font-medium text-gray-700">MAWB.No:</label>
+             
+            </div>
+            <div class="mb-4">
+              <label for="importerName" class="block text-sm font-medium text-gray-700">Importer Name :</label>
+             
+            </div>
+            <div class="mb-4">
+              <label for="importerCode" class="block text-sm font-medium text-gray-700">Importer Code :</label>
+             
+            </div>
+            <div class="mb-4">
+              <label for="importerState" class="block text-sm font-medium text-gray-700">Importer State :</label>
+             
+            </div>
+          </div>
+      
+          <!-- Column 2 -->
+          <div>
+            <div class="mb-4">
+              <label for="importerAddress" class="block text-sm font-medium text-gray-700">Importer Address :</label>
+            
+            </div>
+            <div class="mb-4">
+              <label for="transitType" class="block text-sm font-medium text-gray-700">Transit Type :</label>
+             
+            </div>
+            <div class="mb-4">
+              <label for="shipmentCompany" class="block text-sm font-medium text-gray-700">AirLines Name :</label>
+              
+            </div>
+          </div>
+      
+          <!-- Column 3 -->
+          <div>
+            <div class="mb-4">
+              <label for="originCountry" class="block text-sm font-medium text-gray-700">Origin Country :</label>
+             
+            </div>
+            <div class="mb-4">
+              <label for="originPort" class="block text-sm font-medium text-gray-700">Origin Port :</label>
+  
+            </div>
+            <div class="mb-4">
+              <label for="clearancePort" class="block text-sm font-medium text-gray-700">Clearance Port :</label>
+              
+            </div>
+            <div class="mb-4">
+              <label for="arrivalDate" class="block text-sm font-medium text-gray-700">Arrival Date :</label>
+              
+            </div>
+            <div class="mb-4">
+              <label for="hblNo" class="block text-sm font-medium text-gray-700">HAWB.No :</label>
+             
+            </div>
+          </div>
+        </div>
+    </div>
+      </div>
+      
+   
+      <div *ngIf="currentPage === 'page2'">
+        <div class="grid grid-cols-12 gap-2 mt-2">
+          
+          <div class="col-span-3 mb-4 animate-fade-in-left">
+            <div class="bg-white border border-gray-400 rounded">
+              <div class="p-2">
+                <h6 class="text-red-500 text-center font-bold mt-2">NON CUSTOMS JOB</h6>
+                <table class="table-auto w-full text-left mt-4">
+                  <thead class="bg-gray-800">
+                    <tr>
+                      <th class="px-4 py-2">S.NO</th>
+                      <th class="px-4 py-2">JOB NO</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td colspan="2" class="text-center text-gray-500 px-4 py-2">No Data Available</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        
+          <!-- MAIN FORM SECTION -->
+          <div class="col-span-6 bg-white rounded-lg p-4 animate-fade-in-up border border-gray-400">
+            <form [formGroup]="Formshow">
+              <div class="space-y-4">
+                  <!-- Row 1 -->
+                  <h4 class="text-red-500 text-center font-bold mt-2">CUSTOMS CHARGES</h4>
+                      <!-- First Row -->
+                      <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                        <!-- Importer Label -->
+                        <label for="importer" class="col-span-2 text-sm font-medium whitespace-nowrap">Importer</label>
+                        
+                        <!-- Importer Select Field -->
+                        <div class="col-span-3">
+                          <select
+                            id="fundStatus"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="importer"
+                            #importer
+                            (keydown.enter)="onEnter('jobno')"
+                          >
+                            <option value="" selected></option>
+                            <option>Option 1</option>
+                            <option>Option 2</option>
+                          </select>
+                        </div>
+                        
+                        <!-- Job Label -->
+                        <label for="job" class="col-span-1 text-sm font-medium whitespace-nowrap">Job</label>
+                        
+                        <!-- Job Input Field -->
+                        <input
+                          type="number"
+                          id="job"
+                          class="col-span-4 border rounded px-2 py-1 text-sm"
+                          formControlName="job"
+                          #job
+                          (keydown.enter)="onEnter('importer')"
+                        />
+                        
+                        <!-- Search Button -->
+                        <div class="col-span-2 flex justify-end">
+                          <button
+                            class="bg-blue-500 btn-sm text-white  font-bold rounded w-full "
+                            formControlName="search"
+                            #search
+                            (keydown.enter)="onEnter('sts')"
+                          >
+                            SEARCH
+                          </button>
+                        </div>
+                      </div>
+                      
+                    
+                      <!-- Second Row -->
+                      <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                        <label for="billname" class="col-span-2 text-sm font-medium text-red-500">Bill Name</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="bill"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="billname"
+                            #billname
+                            (keydown.enter)="onEnter('payment')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                       
+                        </div>
+                    
+                        <label for="payment" class="col-span-2 text-sm font-medium text-red-500">Payment Type</label>
+                        <div class="col-span-4 relative">
+                          <select
+                            id="payment"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="payment"
+                            #payment
+                            (keydown.enter)="onEnter('no')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                          
+                        </div>
+                      </div>
+                    
+                     
+                      <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                        <label for="voucher" class="col-span-2 text-sm font-medium">Voucher No</label>
+                        <input
+                          type="text"
+                          id="voucher"
+                          class="col-span-4 border rounded px-2 py-1 text-sm"
+                          formControlName="no"
+                          #no
+                          (keydown.enter)="onEnter('billpaid')"
+                        />
+                        
+                        <label for="billpaid" class="col-span-2 text-sm font-medium text-red-500">Bill Paid By</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="paid"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="billpaid"
+                            #billpaid
+                            (keydown.enter)="onEnter('type')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                      </div>
+                      
+                        <!-- Voucher Type and Bill Paid Date -->
+                        <div class="grid grid-cols-12 gap-4 items-center">
+                          <label for="type" class="col-span-2 text-sm font-medium text-red-500
+                           whitespace-nowrap ">Voucher Type</label>
+                          <div class="col-span-4 ">
+                            <select
+                              id="type"
+                              class="w-full border rounded px-2 py-1 text-sm form-select"
+                              formControlName="type"
+                              #type
+                              (keydown.enter)="onEnter('voucher')"
+                            >
+                              <option value="" selected></option>
+                              <option></option>
+                              <option></option>
+                            </select>
+                           
+                          </div>
+                      
+                          <label for="billpaid" class="col-span-2 text-sm font-medium whitespace-nowrap">Voucher Date</label>
+                          <div class="col-span-4">
+                            <input
+                              type="date"
+                              id="billpaid"
+                              class="w-full border rounded px-2 py-1 text-sm"
+                              formControlName="voucher"
+                              #voucher
+                              (keydown.enter)="onEnter('paid')"
+                            />
+                          </div>
+                        </div>
+                      
+                        <!-- Bill Paid To and Printed Type -->
+                        <div class="grid grid-cols-12 gap-4 items-center">
+                          <label for="to" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Bill Paid To</label>
+                          <div class="col-span-4 ">
+                            <select
+                              id="to"
+                              class="w-full border rounded px-2 py-1 text-sm form-select"
+                              formControlName="paid"
+                              #paid
+                              (keydown.enter)="onEnter('print')"
+                            >
+                              <option value="" selected></option>
+                              <option></option>
+                              <option></option>
+                            </select>
+                           
+                          </div>
+                      
+                          <label for="print" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Printed Type</label>
+                          <div class="col-span-4 ">
+                            <select
+                              id="print"
+                              class="w-full border rounded px-2 py-1 text-sm form-select"
+                              formControlName="print"
+                              #print
+                              (keydown.enter)="onEnter('amount')"
+                            >
+                              <option value="" selected></option>
+                              <option></option>
+                              <option></option>
+                            </select>
+                           
+                          </div>
+                        </div>
+                      
+                        <!-- Bill Amount and Remarks -->
+                        <div class="grid grid-cols-12 gap-4 items-center">
+                          <label for="amount" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap">Bill Amount</label>
+                          <div class="col-span-4">
+                            <input
+                              type="text"
+                              id="amount"
+                              class="w-full border rounded px-2 py-1 text-sm"
+                              formControlName="amount"
+                              #amount
+                              (keydown.enter)="onEnter('remarks')"
+                            />
+                          </div>
+                      
+                          <label for="remarks" class="col-span-2 text-sm font-medium whitespace-nowrap">Remarks</label>
+                          <div class="col-span-4">
+                            <input
+                              type="text"
+                              id="remarks"
+                              class="w-full border rounded px-2 py-1 text-sm"
+                              formControlName="remarks"
+                              #remarks
+                              (keydown.enter)="onEnter('gst')"
+                            />
+                          </div>
+                        </div>
+                      
+                      
+                       
+                    
+                      
+                      <!-- Buttons Section -->
+                      <div class="flex justify-center space-x-3 mt-6">
+                        <button class="btn btn-success btn-sm  rounded" #update (keydown.enter)="onEnter('delete')">SAVE</button>
+                        <button class="btn btn-info btn-sm   rounded" #update (keydown.enter)="onEnter('delete')">UPDATE</button>
+                        <button class="btn btn-danger btn-sm     rounded" #delete (keydown.enter)="onEnter('refresh')">DELETE</button>
+                        <button class="btn btn-primary btn-sm    rounded" #refresh (keydown.enter)="onEnter('entry')">REFRESH</button>
+                       
+                      </div>
+    
+    
+                     
+    </div>
+                    
+            </form>
+          </div>
+        
+        
+          <!-- APPROVAL JOB -->
+          <div class="col-span-3 mb-4 animate-fade-in-right">
+            <div class="bg-white border border-gray-400 rounded">
+              <div class="p-2">
+                <h6 class="text-red-500 text-center font-bold mt-2">CUSTOMS JOB</h6>
+                <table class="table-auto w-full text-left mt-4">
+                  <thead class="bg-gray-800">
+                    <tr>
+                      <th class="px-4 py-2">DESCRIPTION</th>
+                      <th class="px-4 py-2">AMOUNT</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td colspan="2" class="text-center text-gray-500 px-4 py-2">No Data Available</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-span-12 bg-white mt-2 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+          <h6 class="text-red-600 text-center font-bold mb-4">CUSTOMS BILLING DETAILS</h6>
+        <!-- Card Body -->
+        <div class="p-2">
+          <table class="w-full border-collapse border border-gray-300">
+              <thead class="bg-gray-800">
+              <tr>
+                <th class="border border-gray-300 px-2 py-1">Job No</th>
+                <th class="border border-gray-300 px-2 py-1">Paid by</th>
+                <th class="border border-gray-300 px-2 py-1">Paid To</th>
+                <th class="border border-gray-300 px-2 py-1">Paid Date</th>
+                <th class="border border-gray-300 px-2 py-1">PaymentType</th>
+                <th class="border border-gray-300 px-2 py-1">VoucherType</th>
+                <th class="border border-gray-300 px-2 py-1">PrintedType</th>
+                <th class="border border-gray-300 px-2 py-1">BillType</th>
+                <th class="border border-gray-300 px-2 py-1">BillName</th>
+                <th class="border border-gray-300 px-2 py-1">Amount</th>
+                <th class="border border-gray-300 px-2 py-1">Remarks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="10" class="text-center text-gray-400 py-4">No Data Available</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="col-span-12 bg-white mt-2 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+        <h6 class="text-red-600 text-center font-bold mb-4">JOB ENTRY DETAILS</h6>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+      
+          <div class="ml-5">
+            <div class="mb-4">
+              <label for="jobNo" class="block text-sm font-medium text-gray-700">Job No :</label>
+             
+            </div>
+            <div class="mb-4">
+              <label for="mblNo" class="block text-sm font-medium text-gray-700">MAWB.No:</label>
+             
+            </div>
+            <div class="mb-4">
+              <label for="importerName" class="block text-sm font-medium text-gray-700">Importer Name :</label>
+             
+            </div>
+            <div class="mb-4">
+              <label for="importerCode" class="block text-sm font-medium text-gray-700">Importer Code :</label>
+             
+            </div>
+            <div class="mb-4">
+              <label for="importerState" class="block text-sm font-medium text-gray-700">Importer State :</label>
+             
+            </div>
+          </div>
+      
+          <!-- Column 2 -->
+          <div>
+            <div class="mb-4">
+              <label for="importerAddress" class="block text-sm font-medium text-gray-700">Importer Address :</label>
+            
+            </div>
+            <div class="mb-4">
+              <label for="transitType" class="block text-sm font-medium text-gray-700">Transit Type :</label>
+             
+            </div>
+            <div class="mb-4">
+              <label for="shipmentCompany" class="block text-sm font-medium text-gray-700">AirLines Name :</label>
+              
+            </div>
+          </div>
+      
+          <!-- Column 3 -->
+          <div>
+            <div class="mb-4">
+              <label for="originCountry" class="block text-sm font-medium text-gray-700">Origin Country :</label>
+             
+            </div>
+            <div class="mb-4">
+              <label for="originPort" class="block text-sm font-medium text-gray-700">Origin Port :</label>
+  
+            </div>
+            <div class="mb-4">
+              <label for="clearancePort" class="block text-sm font-medium text-gray-700">Clearance Port :</label>
+              
+            </div>
+            <div class="mb-4">
+              <label for="arrivalDate" class="block text-sm font-medium text-gray-700">Arrival Date :</label>
+              
+            </div>
+            <div class="mb-4">
+              <label for="hblNo" class="block text-sm font-medium text-gray-700">HAWB.No :</label>
+             
+            </div>
+          </div>
+        </div>
+    </div>
+      </div>
+      <div *ngIf="currentPage === 'page3'" class="flex flex-col items-center justify-center bg-white mt-1 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+       
+        <h6 class="mb-4 text-lg font-semibold text-red-600">ALLIDE AGENCY PAYMENT </h6>
+        <div class="flex space-x-4">
+          <button
+            class="btn-sm bg-blue-500 text-white rounded-md hover:bg-blue-600"
+            (click)="navigateToPage('page8')"
+          >
+             THIRD PARTY PAYMENT
+          </button>
+          <button
+            class="btn-sm bg-blue-500 text-white rounded-md hover:bg-blue-600"
+            (click)="navigateToPage('page9')"
+          >
+           DOCUMENTATION PAYMENT
+          </button>
+        </div>
+      </div>
+     
+        
+      <div *ngIf="currentPage === 'page4'" class="flex flex-col items-center justify-center bg-white mt-1 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+       
+        <h6 class="mb-4 text-lg font-semibold text-red-600">AIRLINE/SHIPPINGLINE PAYMENT </h6>
+        <div class="flex space-x-4">
+          <button
+            class="btn-sm bg-blue-500 text-white rounded-md hover:bg-blue-600"
+            (click)="navigateToPage('page10')"
+          >
+            AIRLINE PAYMENT
+          </button>
+          <button
+            class="btn-sm bg-blue-500 text-white rounded-md hover:bg-blue-600"
+            (click)="navigateToPage('page11')"
+          >
+           SHIPPINGLINE PAYMENT
+          </button>
+        </div>
+      </div>
+    <div *ngIf="currentPage === 'page5'">
+      <div class="grid grid-cols-12 gap-2 mt-2">
+        
+        <div class="col-span-3 mb-4 animate-fade-in-left">
+          <div class="bg-white border border-gray-400 rounded">
+            <div class="p-2">
+              <h6 class="text-red-500 text-center font-bold mt-2">NON DO CHARGE JOB</h6>
+              <table class="table-auto w-full text-left mt-4">
+                <thead class="bg-gray-800">
+                  <tr>
+                    <th class="px-4 py-2">S.NO</th>
+                    <th class="px-4 py-2">JOB NO</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="2" class="text-center text-gray-500 px-4 py-2">No Data Available</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      
+        <!-- MAIN FORM SECTION -->
+        <div class="col-span-6 bg-white rounded-lg p-4 animate-fade-in-up border border-gray-400">
+          <form [formGroup]="Formshow">
+            <div class="space-y-4">
+                <!-- Row 1 -->
+                <h4 class="text-red-500 text-center font-bold mt-2">DO CHARGES</h4>
+                    <!-- First Row -->
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <!-- Importer Label -->
+                      <label for="importer" class="col-span-2 text-sm font-medium whitespace-nowrap">Importer</label>
+                      
+                      <!-- Importer Select Field -->
+                      <div class="col-span-3">
+                        <select
+                          id="fundStatus"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="importer"
+                          #importer
+                          (keydown.enter)="onEnter('jobno')"
+                        >
+                          <option value="" selected></option>
+                          <option>Option 1</option>
+                          <option>Option 2</option>
+                        </select>
+                      </div>
+                      
+                      <!-- Job Label -->
+                      <label for="job" class="col-span-1 text-sm font-medium whitespace-nowrap">Job</label>
+                      
+                      <!-- Job Input Field -->
+                      <input
+                        type="number"
+                        id="job"
+                        class="col-span-4 border rounded px-2 py-1 text-sm"
+                        formControlName="job"
+                        #job
+                        (keydown.enter)="onEnter('importer')"
+                      />
+                      
+                      <!-- Search Button -->
+                      <div class="col-span-2 flex justify-end">
+                        <button
+                          class="bg-blue-500 btn-sm text-white  font-bold rounded w-full "
+                          formControlName="search"
+                          #search
+                          (keydown.enter)="onEnter('sts')"
+                        >
+                          SEARCH
+                        </button>
+                      </div>
+                    </div>
+                    
+                  
+                    <!-- Second Row -->
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <label for="billname" class="col-span-2 text-sm font-medium text-red-500">Bill Name</label>
+                      <div class="col-span-4 ">
+                        <select
+                          id="bill"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="billname"
+                          #billname
+                          (keydown.enter)="onEnter('payment')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                     
+                      </div>
+                  
+                      <label for="payment" class="col-span-2 text-sm font-medium text-red-500">Payment Type</label>
+                      <div class="col-span-4 relative">
+                        <select
+                          id="payment"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="payment"
+                          #payment
+                          (keydown.enter)="onEnter('no')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                        
+                      </div>
+                    </div>
+                  
+                   
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <label for="voucher" class="col-span-2 text-sm font-medium">Voucher No</label>
+                      <input
+                        type="text"
+                        id="voucher"
+                        class="col-span-4 border rounded px-2 py-1 text-sm"
+                        formControlName="no"
+                        #no
+                        (keydown.enter)="onEnter('billpaid')"
+                      />
+                      
+                      <label for="billpaid" class="col-span-2 text-sm font-medium text-red-500">Bill Paid By</label>
+                      <div class="col-span-4 ">
+                        <select
+                          id="paid"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="billpaid"
+                          #billpaid
+                          (keydown.enter)="onEnter('type')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                       
+                      </div>
+                    </div>
+                    
+                      <!-- Voucher Type and Bill Paid Date -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="type" class="col-span-2 text-sm font-medium text-red-500
+                         whitespace-nowrap ">Voucher Type</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="type"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="type"
+                            #type
+                            (keydown.enter)="onEnter('voucher')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                    
+                        <label for="billpaid" class="col-span-2 text-sm font-medium whitespace-nowrap">Voucher Date</label>
+                        <div class="col-span-4">
+                          <input
+                            type="date"
+                            id="billpaid"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="voucher"
+                            #voucher
+                            (keydown.enter)="onEnter('paid')"
+                          />
+                        </div>
+                      </div>
+                    
+                      <!-- Bill Paid To and Printed Type -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="to" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Bill Paid To</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="to"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="paid"
+                            #paid
+                            (keydown.enter)="onEnter('print')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                    
+                        <label for="print" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Printed Type</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="print"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="print"
+                            #print
+                            (keydown.enter)="onEnter('amount')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                      </div>
+                    
+                      <!-- Bill Amount and Remarks -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="amount" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap">Bill Amount</label>
+                        <div class="col-span-4">
+                          <input
+                            type="text"
+                            id="amount"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="amount"
+                            #amount
+                            (keydown.enter)="onEnter('remarks')"
+                          />
+                        </div>
+                    
+                        <label for="remarks" class="col-span-2 text-sm font-medium whitespace-nowrap">Remarks</label>
+                        <div class="col-span-4">
+                          <input
+                            type="text"
+                            id="remarks"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="remarks"
+                            #remarks
+                            (keydown.enter)="onEnter('gst')"
+                          />
+                        </div>
+                      </div>
+                    
+                    
+                     
+                  
+                    
+                    <!-- Buttons Section -->
+                    <div class="flex justify-center space-x-3 mt-6">
+                      <button class="btn btn-success btn-sm  rounded" #update (keydown.enter)="onEnter('delete')">SAVE</button>
+                      <button class="btn btn-info btn-sm   rounded" #update (keydown.enter)="onEnter('delete')">UPDATE</button>
+                      <button class="btn btn-danger btn-sm     rounded" #delete (keydown.enter)="onEnter('refresh')">DELETE</button>
+                      <button class="btn btn-primary btn-sm    rounded" #refresh (keydown.enter)="onEnter('entry')">REFRESH</button>
+                     
+                    </div>
+  
+  
+                   
+  </div>
+                  
+          </form>
+        </div>
+      
+      
+        <!-- APPROVAL JOB -->
+        <div class="col-span-3 mb-4 animate-fade-in-right">
+          <div class="bg-white border border-gray-400 rounded">
+            <div class="p-2">
+              <h6 class="text-red-500 text-center font-bold mt-2">DO CHARGE JOB</h6>
+              <table class="table-auto w-full text-left mt-4">
+                <thead class="bg-gray-800">
+                  <tr>
+                    <th class="px-4 py-2">DESCRIPTION</th>
+                    <th class="px-4 py-2">AMOUNT</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="2" class="text-center text-gray-500 px-4 py-2">No Data Available</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-span-12 bg-white mt-2 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+        <h6 class="text-red-600 text-center font-bold mb-4">DO CHARGE BILLING </h6>
+      <!-- Card Body -->
+      <div class="p-2">
+        <table class="w-full border-collapse border border-gray-300">
+            <thead class="bg-gray-800">
+            <tr>
+              <th class="border border-gray-300 px-2 py-1">Job No</th>
+              <th class="border border-gray-300 px-2 py-1">Paid by</th>
+              <th class="border border-gray-300 px-2 py-1">Paid To</th>
+              <th class="border border-gray-300 px-2 py-1">Paid Date</th>
+              <th class="border border-gray-300 px-2 py-1">PaymentType</th>
+              <th class="border border-gray-300 px-2 py-1">VoucherType</th>
+              <th class="border border-gray-300 px-2 py-1">PrintedType</th>
+              <th class="border border-gray-300 px-2 py-1">BillType</th>
+              <th class="border border-gray-300 px-2 py-1">BillName</th>
+              <th class="border border-gray-300 px-2 py-1">Amount</th>
+              <th class="border border-gray-300 px-2 py-1">Remarks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="10" class="text-center text-gray-400 py-4">No Data Available</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-span-12 bg-white mt-2 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+      <h6 class="text-red-600 text-center font-bold mb-4">JOB ENTRY DETAILS</h6>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+    
+        <div class="ml-5">
+          <div class="mb-4">
+            <label for="jobNo" class="block text-sm font-medium text-gray-700">Job No :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="mblNo" class="block text-sm font-medium text-gray-700">MAWB.No:</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerName" class="block text-sm font-medium text-gray-700">Importer Name :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerCode" class="block text-sm font-medium text-gray-700">Importer Code :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerState" class="block text-sm font-medium text-gray-700">Importer State :</label>
+           
+          </div>
+        </div>
+    
+        <!-- Column 2 -->
+        <div>
+          <div class="mb-4">
+            <label for="importerAddress" class="block text-sm font-medium text-gray-700">Importer Address :</label>
+          
+          </div>
+          <div class="mb-4">
+            <label for="transitType" class="block text-sm font-medium text-gray-700">Transit Type :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="shipmentCompany" class="block text-sm font-medium text-gray-700">AirLines Name :</label>
+            
+          </div>
+        </div>
+    
+        <!-- Column 3 -->
+        <div>
+          <div class="mb-4">
+            <label for="originCountry" class="block text-sm font-medium text-gray-700">Origin Country :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="originPort" class="block text-sm font-medium text-gray-700">Origin Port :</label>
+
+          </div>
+          <div class="mb-4">
+            <label for="clearancePort" class="block text-sm font-medium text-gray-700">Clearance Port :</label>
+            
+          </div>
+          <div class="mb-4">
+            <label for="arrivalDate" class="block text-sm font-medium text-gray-700">Arrival Date :</label>
+            
+          </div>
+          <div class="mb-4">
+            <label for="hblNo" class="block text-sm font-medium text-gray-700">HAWB.No :</label>
+           
+          </div>
+        </div>
+      </div>
+  </div>
+    </div>
+    <div *ngIf="currentPage === 'page6'">
+      <div class="grid grid-cols-12 gap-2 mt-2">
+        
+        <div class="col-span-3 mb-4 animate-fade-in-left">
+          <div class="bg-white border border-gray-400 rounded">
+            <div class="p-2">
+              <h6 class="text-red-500 text-center font-bold mt-2">NON TRANSPORT JOB</h6>
+              <table class="table-auto w-full text-left mt-4">
+                <thead class="bg-gray-800">
+                  <tr>
+                    <th class="px-4 py-2">S.NO</th>
+                    <th class="px-4 py-2">JOB NO</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="2" class="text-center text-gray-500 px-4 py-2">No Data Available</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      
+        <!-- MAIN FORM SECTION -->
+        <div class="col-span-6 bg-white rounded-lg p-4 animate-fade-in-up border border-gray-400">
+          <form [formGroup]="Formshow">
+            <div class="space-y-4">
+                <!-- Row 1 -->
+                <h4 class="text-red-500 text-center font-bold mt-2">TRANSPORTER CHARGES</h4>
+                    <!-- First Row -->
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <!-- Importer Label -->
+                      <label for="importer" class="col-span-2 text-sm font-medium whitespace-nowrap">Importer</label>
+                      
+                      <!-- Importer Select Field -->
+                      <div class="col-span-3">
+                        <select
+                          id="fundStatus"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="importer"
+                          #importer
+                          (keydown.enter)="onEnter('jobno')"
+                        >
+                          <option value="" selected></option>
+                          <option>Option 1</option>
+                          <option>Option 2</option>
+                        </select>
+                      </div>
+                      
+                      <!-- Job Label -->
+                      <label for="job" class="col-span-1 text-sm font-medium whitespace-nowrap">Job</label>
+                      
+                      <!-- Job Input Field -->
+                      <input
+                        type="number"
+                        id="job"
+                        class="col-span-4 border rounded px-2 py-1 text-sm"
+                        formControlName="job"
+                        #job
+                        (keydown.enter)="onEnter('importer')"
+                      />
+                      
+                      <!-- Search Button -->
+                      <div class="col-span-2 flex justify-end">
+                        <button
+                          class="bg-blue-500 btn-sm text-white  font-bold rounded w-full "
+                          formControlName="search"
+                          #search
+                          (keydown.enter)="onEnter('sts')"
+                        >
+                          SEARCH
+                        </button>
+                      </div>
+                    </div>
+                    
+                  
+                    <!-- Second Row -->
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <label for="billname" class="col-span-2 text-sm font-medium text-red-500">Bill Name</label>
+                      <div class="col-span-4 ">
+                        <select
+                          id="bill"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="billname"
+                          #billname
+                          (keydown.enter)="onEnter('payment')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                     
+                      </div>
+                  
+                      <label for="payment" class="col-span-2 text-sm font-medium text-red-500">Payment Type</label>
+                      <div class="col-span-4 relative">
+                        <select
+                          id="payment"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="payment"
+                          #payment
+                          (keydown.enter)="onEnter('no')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                        
+                      </div>
+                    </div>
+                  
+                   
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <label for="voucher" class="col-span-2 text-sm font-medium">Voucher No</label>
+                      <input
+                        type="text"
+                        id="voucher"
+                        class="col-span-4 border rounded px-2 py-1 text-sm"
+                        formControlName="no"
+                        #no
+                        (keydown.enter)="onEnter('billpaid')"
+                      />
+                      
+                      <label for="billpaid" class="col-span-2 text-sm font-medium text-red-500">Bill Paid By</label>
+                      <div class="col-span-4 ">
+                        <select
+                          id="paid"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="billpaid"
+                          #billpaid
+                          (keydown.enter)="onEnter('type')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                       
+                      </div>
+                    </div>
+                    
+                      <!-- Voucher Type and Bill Paid Date -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="type" class="col-span-2 text-sm font-medium text-red-500
+                         whitespace-nowrap ">Voucher Type</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="type"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="type"
+                            #type
+                            (keydown.enter)="onEnter('voucher')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                    
+                        <label for="billpaid" class="col-span-2 text-sm font-medium whitespace-nowrap">Voucher Date</label>
+                        <div class="col-span-4">
+                          <input
+                            type="date"
+                            id="billpaid"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="voucher"
+                            #voucher
+                            (keydown.enter)="onEnter('paid')"
+                          />
+                        </div>
+                      </div>
+                    
+                      <!-- Bill Paid To and Printed Type -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="to" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Bill Paid To</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="to"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="paid"
+                            #paid
+                            (keydown.enter)="onEnter('print')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                    
+                        <label for="print" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Printed Type</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="print"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="print"
+                            #print
+                            (keydown.enter)="onEnter('amount')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                      </div>
+                    
+                      <!-- Bill Amount and Remarks -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="amount" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap">Bill Amount</label>
+                        <div class="col-span-4">
+                          <input
+                            type="text"
+                            id="amount"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="amount"
+                            #amount
+                            (keydown.enter)="onEnter('remarks')"
+                          />
+                        </div>
+                    
+                        <label for="remarks" class="col-span-2 text-sm font-medium whitespace-nowrap">Remarks</label>
+                        <div class="col-span-4">
+                          <input
+                            type="text"
+                            id="remarks"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="remarks"
+                            #remarks
+                            (keydown.enter)="onEnter('gst')"
+                          />
+                        </div>
+                      </div>
+                    
+                    
+                     
+                  
+                    
+                    <!-- Buttons Section -->
+                    <div class="flex justify-center space-x-3 mt-6">
+                      <button class="btn btn-success btn-sm  rounded" #update (keydown.enter)="onEnter('delete')">SAVE</button>
+                      <button class="btn btn-info btn-sm   rounded" #update (keydown.enter)="onEnter('delete')">UPDATE</button>
+                      <button class="btn btn-danger btn-sm     rounded" #delete (keydown.enter)="onEnter('refresh')">DELETE</button>
+                      <button class="btn btn-primary btn-sm    rounded" #refresh (keydown.enter)="onEnter('entry')">REFRESH</button>
+                     
+                    </div>
+  
+  
+                   
+  </div>
+                  
+          </form>
+        </div>
+      
+      
+        <!-- APPROVAL JOB -->
+        <div class="col-span-3 mb-4 animate-fade-in-right">
+          <div class="bg-white border border-gray-400 rounded">
+            <div class="p-2">
+              <h6 class="text-red-500 text-center font-bold mt-2">TRANSPORT JOB</h6>
+              <table class="table-auto w-full text-left mt-4">
+                <thead class="bg-gray-800">
+                  <tr>
+                    <th class="px-4 py-2">DESCRIPTION</th>
+                    <th class="px-4 py-2">AMOUNT</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="2" class="text-center text-gray-500 px-4 py-2">No Data Available</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-span-12 bg-white mt-2 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+        <h6 class="text-red-600 text-center font-bold mb-4">TRANSPORTER BILLING DETAILS</h6>
+      <!-- Card Body -->
+      <div class="p-2">
+        <table class="w-full border-collapse border border-gray-300">
+            <thead class="bg-gray-800">
+            <tr>
+              <th class="border border-gray-300 px-2 py-1">Job No</th>
+              <th class="border border-gray-300 px-2 py-1">Paid by</th>
+              <th class="border border-gray-300 px-2 py-1">Paid To</th>
+              <th class="border border-gray-300 px-2 py-1">Paid Date</th>
+              <th class="border border-gray-300 px-2 py-1">PaymentType</th>
+              <th class="border border-gray-300 px-2 py-1">VoucherType</th>
+              <th class="border border-gray-300 px-2 py-1">PrintedType</th>
+              <th class="border border-gray-300 px-2 py-1">BillType</th>
+              <th class="border border-gray-300 px-2 py-1">BillName</th>
+              <th class="border border-gray-300 px-2 py-1">Amount</th>
+              <th class="border border-gray-300 px-2 py-1">Remarks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="10" class="text-center text-gray-400 py-4">No Data Available</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-span-12 bg-white mt-2 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+      <h6 class="text-red-600 text-center font-bold mb-4">JOB ENTRY DETAILS</h6>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+    
+        <div class="ml-5">
+          <div class="mb-4">
+            <label for="jobNo" class="block text-sm font-medium text-gray-700">Job No :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="mblNo" class="block text-sm font-medium text-gray-700">MAWB.No:</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerName" class="block text-sm font-medium text-gray-700">Importer Name :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerCode" class="block text-sm font-medium text-gray-700">Importer Code :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerState" class="block text-sm font-medium text-gray-700">Importer State :</label>
+           
+          </div>
+        </div>
+    
+        <!-- Column 2 -->
+        <div>
+          <div class="mb-4">
+            <label for="importerAddress" class="block text-sm font-medium text-gray-700">Importer Address :</label>
+          
+          </div>
+          <div class="mb-4">
+            <label for="transitType" class="block text-sm font-medium text-gray-700">Transit Type :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="shipmentCompany" class="block text-sm font-medium text-gray-700">AirLines Name :</label>
+            
+          </div>
+        </div>
+    
+        <!-- Column 3 -->
+        <div>
+          <div class="mb-4">
+            <label for="originCountry" class="block text-sm font-medium text-gray-700">Origin Country :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="originPort" class="block text-sm font-medium text-gray-700">Origin Port :</label>
+
+          </div>
+          <div class="mb-4">
+            <label for="clearancePort" class="block text-sm font-medium text-gray-700">Clearance Port :</label>
+            
+          </div>
+          <div class="mb-4">
+            <label for="arrivalDate" class="block text-sm font-medium text-gray-700">Arrival Date :</label>
+            
+          </div>
+          <div class="mb-4">
+            <label for="hblNo" class="block text-sm font-medium text-gray-700">HAWB.No :</label>
+           
+          </div>
+        </div>
+      </div>
+  </div>
+    </div>
+     
+    <div *ngIf="currentPage === 'page7'" class="flex flex-col items-center justify-center bg-white mt-1 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+       
+      <h6 class="mb-4 text-lg font-semibold text-red-600">OTHER PAYMENT</h6>
+      <div class="flex space-x-4">
+        <button
+          class="btn-sm bg-blue-500 text-white rounded-md hover:bg-blue-600"
+          (click)="navigateToPage('page12')"
+        >
+          GOVTT STAFF PAYMENT
+        </button>
+        <button
+          class="btn-sm bg-blue-500 text-white rounded-md hover:bg-blue-600"
+          (click)="navigateToPage('page13')"
+        >
+         SERVICE PROVIDER PAYMENT
+        </button>
+      </div>
+    </div>
+    <div *ngIf="currentPage === 'page8'">
+      <div class="grid grid-cols-12 gap-2 mt-2">
+        
+        <div class="col-span-3 mb-4 animate-fade-in-left">
+          <div class="bg-white border border-gray-400 rounded">
+            <div class="p-2">
+              <h6 class="text-red-500 text-center font-bold mt-2">NON THIRDPARTY JOB</h6>
+              <table class="table-auto w-full text-left mt-4">
+                <thead class="bg-gray-800">
+                  <tr>
+                    <th class="px-4 py-2">S.NO</th>
+                    <th class="px-4 py-2">JOB NO</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="2" class="text-center text-gray-500 px-4 py-2">No Data Available</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      
+        <!-- MAIN FORM SECTION -->
+        <div class="col-span-6 bg-white rounded-lg p-4 animate-fade-in-up border border-gray-400">
+          <form [formGroup]="Formshow">
+            <div class="space-y-4">
+                <!-- Row 1 -->
+                <h4 class="text-red-500 text-center font-bold mt-2">THIRD PARTY CHARGES</h4>
+                    <!-- First Row -->
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <!-- Importer Label -->
+                      <label for="importer" class="col-span-2 text-sm font-medium whitespace-nowrap">Importer</label>
+                      
+                      <!-- Importer Select Field -->
+                      <div class="col-span-3">
+                        <select
+                          id="fundStatus"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="importer"
+                          #importer
+                          (keydown.enter)="onEnter('jobno')"
+                        >
+                          <option value="" selected></option>
+                          <option>Option 1</option>
+                          <option>Option 2</option>
+                        </select>
+                      </div>
+                      
+                      <!-- Job Label -->
+                      <label for="job" class="col-span-1 text-sm font-medium whitespace-nowrap">Job</label>
+                      
+                      <!-- Job Input Field -->
+                      <input
+                        type="number"
+                        id="job"
+                        class="col-span-4 border rounded px-2 py-1 text-sm"
+                        formControlName="job"
+                        #job
+                        (keydown.enter)="onEnter('importer')"
+                      />
+                      
+                      <!-- Search Button -->
+                      <div class="col-span-2 flex justify-end">
+                        <button
+                          class="bg-blue-500 btn-sm text-white  font-bold rounded w-full "
+                          formControlName="search"
+                          #search
+                          (keydown.enter)="onEnter('sts')"
+                        >
+                          SEARCH
+                        </button>
+                      </div>
+                    </div>
+                    
+                  
+                    <!-- Second Row -->
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <label for="billname" class="col-span-2 text-sm font-medium text-red-500">Bill Name</label>
+                      <div class="col-span-4 ">
+                        <select
+                          id="bill"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="billname"
+                          #billname
+                          (keydown.enter)="onEnter('payment')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                     
+                      </div>
+                  
+                      <label for="payment" class="col-span-2 text-sm font-medium text-red-500">Payment Type</label>
+                      <div class="col-span-4 relative">
+                        <select
+                          id="payment"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="payment"
+                          #payment
+                          (keydown.enter)="onEnter('no')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                        
+                      </div>
+                    </div>
+                  
+                   
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <label for="voucher" class="col-span-2 text-sm font-medium">Voucher No</label>
+                      <input
+                        type="text"
+                        id="voucher"
+                        class="col-span-4 border rounded px-2 py-1 text-sm"
+                        formControlName="no"
+                        #no
+                        (keydown.enter)="onEnter('billpaid')"
+                      />
+                      
+                      <label for="billpaid" class="col-span-2 text-sm font-medium text-red-500">Bill Paid By</label>
+                      <div class="col-span-4 ">
+                        <select
+                          id="paid"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="billpaid"
+                          #billpaid
+                          (keydown.enter)="onEnter('type')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                       
+                      </div>
+                    </div>
+                    
+                      <!-- Voucher Type and Bill Paid Date -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="type" class="col-span-2 text-sm font-medium text-red-500
+                         whitespace-nowrap ">Voucher Type</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="type"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="type"
+                            #type
+                            (keydown.enter)="onEnter('voucher')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                    
+                        <label for="billpaid" class="col-span-2 text-sm font-medium whitespace-nowrap">Voucher Date</label>
+                        <div class="col-span-4">
+                          <input
+                            type="date"
+                            id="billpaid"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="voucher"
+                            #voucher
+                            (keydown.enter)="onEnter('paid')"
+                          />
+                        </div>
+                      </div>
+                    
+                      <!-- Bill Paid To and Printed Type -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="to" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Bill Paid To</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="to"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="paid"
+                            #paid
+                            (keydown.enter)="onEnter('print')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                    
+                        <label for="print" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Printed Type</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="print"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="print"
+                            #print
+                            (keydown.enter)="onEnter('amount')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                      </div>
+                    
+                      <!-- Bill Amount and Remarks -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="amount" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap">Bill Amount</label>
+                        <div class="col-span-4">
+                          <input
+                            type="text"
+                            id="amount"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="amount"
+                            #amount
+                            (keydown.enter)="onEnter('remarks')"
+                          />
+                        </div>
+                    
+                        <label for="remarks" class="col-span-2 text-sm font-medium whitespace-nowrap">Remarks</label>
+                        <div class="col-span-4">
+                          <input
+                            type="text"
+                            id="remarks"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="remarks"
+                            #remarks
+                            (keydown.enter)="onEnter('gst')"
+                          />
+                        </div>
+                      </div>
+                    
+                    
+                     
+                  
+                    
+                    <!-- Buttons Section -->
+                    <div class="flex justify-center space-x-3 mt-6">
+                      <button class="btn btn-success btn-sm  rounded" #update (keydown.enter)="onEnter('delete')">SAVE</button>
+                      <button class="btn btn-info btn-sm   rounded" #update (keydown.enter)="onEnter('delete')">UPDATE</button>
+                      <button class="btn btn-danger btn-sm     rounded" #delete (keydown.enter)="onEnter('refresh')">DELETE</button>
+                      <button class="btn btn-primary btn-sm    rounded" #refresh (keydown.enter)="onEnter('entry')">REFRESH</button>
+                     
+                    </div>
+  
+  
+                   
+  </div>
+                  
+          </form>
+        </div>
+      
+      
+        <!-- APPROVAL JOB -->
+        <div class="col-span-3 mb-4 animate-fade-in-right">
+          <div class="bg-white border border-gray-400 rounded">
+            <div class="p-2">
+              <h6 class="text-red-500 text-center font-bold mt-2">THIRDPARTY JOB</h6>
+              <table class="table-auto w-full text-left mt-4">
+                <thead class="bg-gray-800">
+                  <tr>
+                    <th class="px-4 py-2">DESCRIPTION</th>
+                    <th class="px-4 py-2">AMOUNT</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="2" class="text-center text-gray-500 px-4 py-2">No Data Available</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-span-12 bg-white mt-2 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+        <h6 class="text-red-600 text-center font-bold mb-4">THIRDPARTY BILLING DETAILS</h6>
+      <!-- Card Body -->
+      <div class="p-2">
+        <table class="w-full border-collapse border border-gray-300">
+            <thead class="bg-gray-800">
+            <tr>
+              <th class="border border-gray-300 px-2 py-1">Job No</th>
+              <th class="border border-gray-300 px-2 py-1">Paid by</th>
+              <th class="border border-gray-300 px-2 py-1">Paid To</th>
+              <th class="border border-gray-300 px-2 py-1">Paid Date</th>
+              <th class="border border-gray-300 px-2 py-1">PaymentType</th>
+              <th class="border border-gray-300 px-2 py-1">VoucherType</th>
+              <th class="border border-gray-300 px-2 py-1">PrintedType</th>
+              <th class="border border-gray-300 px-2 py-1">BillType</th>
+              <th class="border border-gray-300 px-2 py-1">BillName</th>
+              <th class="border border-gray-300 px-2 py-1">Amount</th>
+              <th class="border border-gray-300 px-2 py-1">Remarks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="10" class="text-center text-gray-400 py-4">No Data Available</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-span-12 bg-white mt-2 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+      <h6 class="text-red-600 text-center font-bold mb-4">JOB ENTRY DETAILS</h6>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+    
+        <div class="ml-5">
+          <div class="mb-4">
+            <label for="jobNo" class="block text-sm font-medium text-gray-700">Job No :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="mblNo" class="block text-sm font-medium text-gray-700">MAWB.No:</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerName" class="block text-sm font-medium text-gray-700">Importer Name :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerCode" class="block text-sm font-medium text-gray-700">Importer Code :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerState" class="block text-sm font-medium text-gray-700">Importer State :</label>
+           
+          </div>
+        </div>
+    
+        <!-- Column 2 -->
+        <div>
+          <div class="mb-4">
+            <label for="importerAddress" class="block text-sm font-medium text-gray-700">Importer Address :</label>
+          
+          </div>
+          <div class="mb-4">
+            <label for="transitType" class="block text-sm font-medium text-gray-700">Transit Type :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="shipmentCompany" class="block text-sm font-medium text-gray-700">AirLines Name :</label>
+            
+          </div>
+        </div>
+    
+        <!-- Column 3 -->
+        <div>
+          <div class="mb-4">
+            <label for="originCountry" class="block text-sm font-medium text-gray-700">Origin Country :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="originPort" class="block text-sm font-medium text-gray-700">Origin Port :</label>
+
+          </div>
+          <div class="mb-4">
+            <label for="clearancePort" class="block text-sm font-medium text-gray-700">Clearance Port :</label>
+            
+          </div>
+          <div class="mb-4">
+            <label for="arrivalDate" class="block text-sm font-medium text-gray-700">Arrival Date :</label>
+            
+          </div>
+          <div class="mb-4">
+            <label for="hblNo" class="block text-sm font-medium text-gray-700">HAWB.No :</label>
+           
+          </div>
+        </div>
+      </div>
+  </div>
+    </div>
+    <div *ngIf="currentPage === 'page9'">
+      <div class="grid grid-cols-12 gap-2 mt-2">
+        
+        <div class="col-span-3 mb-4 animate-fade-in-left">
+          <div class="bg-white border border-gray-400 rounded">
+            <div class="p-2">
+              <h6 class="text-red-500 text-center font-bold mt-2">NON DOCUMENTATION JOB</h6>
+              <table class="table-auto w-full text-left mt-4">
+                <thead class="bg-gray-800">
+                  <tr>
+                    <th class="px-4 py-2">S.NO</th>
+                    <th class="px-4 py-2">JOB NO</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="2" class="text-center text-gray-500 px-4 py-2">No Data Available</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      
+        <!-- MAIN FORM SECTION -->
+        <div class="col-span-6 bg-white rounded-lg p-4 animate-fade-in-up border border-gray-400">
+          <form [formGroup]="Formshow">
+            <div class="space-y-4">
+                <!-- Row 1 -->
+                <h4 class="text-red-500 text-center font-bold mt-2">DOCUMENTATION CHARGES</h4>
+                    <!-- First Row -->
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <!-- Importer Label -->
+                      <label for="importer" class="col-span-2 text-sm font-medium whitespace-nowrap">Importer</label>
+                      
+                      <!-- Importer Select Field -->
+                      <div class="col-span-3">
+                        <select
+                          id="fundStatus"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="importer"
+                          #importer
+                          (keydown.enter)="onEnter('jobno')"
+                        >
+                          <option value="" selected></option>
+                          <option>Option 1</option>
+                          <option>Option 2</option>
+                        </select>
+                      </div>
+                      
+                      <!-- Job Label -->
+                      <label for="job" class="col-span-1 text-sm font-medium whitespace-nowrap">Job</label>
+                      
+                      <!-- Job Input Field -->
+                      <input
+                        type="number"
+                        id="job"
+                        class="col-span-4 border rounded px-2 py-1 text-sm"
+                        formControlName="job"
+                        #job
+                        (keydown.enter)="onEnter('importer')"
+                      />
+                      
+                      <!-- Search Button -->
+                      <div class="col-span-2 flex justify-end">
+                        <button
+                          class="bg-blue-500 btn-sm text-white  font-bold rounded w-full "
+                          formControlName="search"
+                          #search
+                          (keydown.enter)="onEnter('sts')"
+                        >
+                          SEARCH
+                        </button>
+                      </div>
+                    </div>
+                    
+                  
+                    <!-- Second Row -->
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <label for="billname" class="col-span-2 text-sm font-medium text-red-500">Bill Name</label>
+                      <div class="col-span-4 ">
+                        <select
+                          id="bill"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="billname"
+                          #billname
+                          (keydown.enter)="onEnter('payment')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                     
+                      </div>
+                  
+                      <label for="payment" class="col-span-2 text-sm font-medium text-red-500">Payment Type</label>
+                      <div class="col-span-4 relative">
+                        <select
+                          id="payment"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="payment"
+                          #payment
+                          (keydown.enter)="onEnter('no')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                        
+                      </div>
+                    </div>
+                  
+                   
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <label for="voucher" class="col-span-2 text-sm font-medium">Voucher No</label>
+                      <input
+                        type="text"
+                        id="voucher"
+                        class="col-span-4 border rounded px-2 py-1 text-sm"
+                        formControlName="no"
+                        #no
+                        (keydown.enter)="onEnter('billpaid')"
+                      />
+                      
+                      <label for="billpaid" class="col-span-2 text-sm font-medium text-red-500">Bill Paid By</label>
+                      <div class="col-span-4 ">
+                        <select
+                          id="paid"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="billpaid"
+                          #billpaid
+                          (keydown.enter)="onEnter('type')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                       
+                      </div>
+                    </div>
+                    
+                      <!-- Voucher Type and Bill Paid Date -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="type" class="col-span-2 text-sm font-medium text-red-500
+                         whitespace-nowrap ">Voucher Type</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="type"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="type"
+                            #type
+                            (keydown.enter)="onEnter('voucher')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                    
+                        <label for="billpaid" class="col-span-2 text-sm font-medium whitespace-nowrap">Voucher Date</label>
+                        <div class="col-span-4">
+                          <input
+                            type="date"
+                            id="billpaid"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="voucher"
+                            #voucher
+                            (keydown.enter)="onEnter('paid')"
+                          />
+                        </div>
+                      </div>
+                    
+                      <!-- Bill Paid To and Printed Type -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="to" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Bill Paid To</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="to"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="paid"
+                            #paid
+                            (keydown.enter)="onEnter('print')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                    
+                        <label for="print" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Printed Type</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="print"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="print"
+                            #print
+                            (keydown.enter)="onEnter('amount')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                      </div>
+                    
+                      <!-- Bill Amount and Remarks -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="amount" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap">Bill Amount</label>
+                        <div class="col-span-4">
+                          <input
+                            type="text"
+                            id="amount"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="amount"
+                            #amount
+                            (keydown.enter)="onEnter('remarks')"
+                          />
+                        </div>
+                    
+                        <label for="remarks" class="col-span-2 text-sm font-medium whitespace-nowrap">Remarks</label>
+                        <div class="col-span-4">
+                          <input
+                            type="text"
+                            id="remarks"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="remarks"
+                            #remarks
+                            (keydown.enter)="onEnter('gst')"
+                          />
+                        </div>
+                      </div>
+                    
+                    
+                     
+                  
+                    
+                    <!-- Buttons Section -->
+                    <div class="flex justify-center space-x-3 mt-6">
+                      <button class="btn btn-success btn-sm  rounded" #update (keydown.enter)="onEnter('delete')">SAVE</button>
+                      <button class="btn btn-info btn-sm   rounded" #update (keydown.enter)="onEnter('delete')">UPDATE</button>
+                      <button class="btn btn-danger btn-sm     rounded" #delete (keydown.enter)="onEnter('refresh')">DELETE</button>
+                      <button class="btn btn-primary btn-sm    rounded" #refresh (keydown.enter)="onEnter('entry')">REFRESH</button>
+                     
+                    </div>
+  
+  
+                   
+  </div>
+                  
+          </form>
+        </div>
+      
+      
+        <!-- APPROVAL JOB -->
+        <div class="col-span-3 mb-4 animate-fade-in-right">
+          <div class="bg-white border border-gray-400 rounded">
+            <div class="p-2">
+              <h6 class="text-red-500 text-center font-bold mt-2">DOCUMENTATION JOB</h6>
+              <table class="table-auto w-full text-left mt-4">
+                <thead class="bg-gray-800">
+                  <tr>
+                    <th class="px-4 py-2">DESCRIPTION</th>
+                    <th class="px-4 py-2">AMOUNT</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="2" class="text-center text-gray-500 px-4 py-2">No Data Available</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-span-12 bg-white mt-2 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+        <h6 class="text-red-600 text-center font-bold mb-4">DOCUMENTATION BILLING DETAILS</h6>
+      <!-- Card Body -->
+      <div class="p-2">
+        <table class="w-full border-collapse border border-gray-300">
+            <thead class="bg-gray-800">
+            <tr>
+              <th class="border border-gray-300 px-2 py-1">Job No</th>
+              <th class="border border-gray-300 px-2 py-1">Paid by</th>
+              <th class="border border-gray-300 px-2 py-1">Paid To</th>
+              <th class="border border-gray-300 px-2 py-1">Paid Date</th>
+              <th class="border border-gray-300 px-2 py-1">PaymentType</th>
+              <th class="border border-gray-300 px-2 py-1">VoucherType</th>
+              <th class="border border-gray-300 px-2 py-1">PrintedType</th>
+              <th class="border border-gray-300 px-2 py-1">BillType</th>
+              <th class="border border-gray-300 px-2 py-1">BillName</th>
+              <th class="border border-gray-300 px-2 py-1">Amount</th>
+              <th class="border border-gray-300 px-2 py-1">Remarks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="10" class="text-center text-gray-400 py-4">No Data Available</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-span-12 bg-white mt-2 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+      <h6 class="text-red-600 text-center font-bold mb-4">JOB ENTRY DETAILS</h6>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+    
+        <div class="ml-5">
+          <div class="mb-4">
+            <label for="jobNo" class="block text-sm font-medium text-gray-700">Job No :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="mblNo" class="block text-sm font-medium text-gray-700">MAWB.No:</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerName" class="block text-sm font-medium text-gray-700">Importer Name :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerCode" class="block text-sm font-medium text-gray-700">Importer Code :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerState" class="block text-sm font-medium text-gray-700">Importer State :</label>
+           
+          </div>
+        </div>
+    
+        <!-- Column 2 -->
+        <div>
+          <div class="mb-4">
+            <label for="importerAddress" class="block text-sm font-medium text-gray-700">Importer Address :</label>
+          
+          </div>
+          <div class="mb-4">
+            <label for="transitType" class="block text-sm font-medium text-gray-700">Transit Type :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="shipmentCompany" class="block text-sm font-medium text-gray-700">AirLines Name :</label>
+            
+          </div>
+        </div>
+    
+        <!-- Column 3 -->
+        <div>
+          <div class="mb-4">
+            <label for="originCountry" class="block text-sm font-medium text-gray-700">Origin Country :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="originPort" class="block text-sm font-medium text-gray-700">Origin Port :</label>
+
+          </div>
+          <div class="mb-4">
+            <label for="clearancePort" class="block text-sm font-medium text-gray-700">Clearance Port :</label>
+            
+          </div>
+          <div class="mb-4">
+            <label for="arrivalDate" class="block text-sm font-medium text-gray-700">Arrival Date :</label>
+            
+          </div>
+          <div class="mb-4">
+            <label for="hblNo" class="block text-sm font-medium text-gray-700">HAWB.No :</label>
+           
+          </div>
+        </div>
+      </div>
+  </div>
+    </div>
+    <div *ngIf="currentPage === 'page10'">
+      <div class="grid grid-cols-12 gap-2 mt-2">
+        
+        <div class="col-span-3 mb-4 animate-fade-in-left">
+          <div class="bg-white border border-gray-400 rounded">
+            <div class="p-2">
+              <h6 class="text-red-500 text-center font-bold mt-2">NON AIRLINES JOB</h6>
+              <table class="table-auto w-full text-left mt-4">
+                <thead class="bg-gray-800">
+                  <tr>
+                    <th class="px-4 py-2">S.NO</th>
+                    <th class="px-4 py-2">JOB NO</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="2" class="text-center text-gray-500 px-4 py-2">No Data Available</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      
+        <!-- MAIN FORM SECTION -->
+        <div class="col-span-6 bg-white rounded-lg p-4 animate-fade-in-up border border-gray-400">
+          <form [formGroup]="Formshow">
+            <div class="space-y-4">
+                <!-- Row 1 -->
+                <h4 class="text-red-500 text-center font-bold mt-2">AIRLINES CHARGES</h4>
+                    <!-- First Row -->
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <!-- Importer Label -->
+                      <label for="importer" class="col-span-2 text-sm font-medium whitespace-nowrap">Importer</label>
+                      
+                      <!-- Importer Select Field -->
+                      <div class="col-span-3">
+                        <select
+                          id="fundStatus"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="importer"
+                          #importer
+                          (keydown.enter)="onEnter('jobno')"
+                        >
+                          <option value="" selected></option>
+                          <option>Option 1</option>
+                          <option>Option 2</option>
+                        </select>
+                      </div>
+                      
+                      <!-- Job Label -->
+                      <label for="job" class="col-span-1 text-sm font-medium whitespace-nowrap">Job</label>
+                      
+                      <!-- Job Input Field -->
+                      <input
+                        type="number"
+                        id="job"
+                        class="col-span-4 border rounded px-2 py-1 text-sm"
+                        formControlName="job"
+                        #job
+                        (keydown.enter)="onEnter('importer')"
+                      />
+                      
+                      <!-- Search Button -->
+                      <div class="col-span-2 flex justify-end">
+                        <button
+                          class="bg-blue-500 btn-sm text-white  font-bold rounded w-full "
+                          formControlName="search"
+                          #search
+                          (keydown.enter)="onEnter('sts')"
+                        >
+                          SEARCH
+                        </button>
+                      </div>
+                    </div>
+                    
+                  
+                    <!-- Second Row -->
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <label for="billname" class="col-span-2 text-sm font-medium text-red-500">Bill Name</label>
+                      <div class="col-span-4 ">
+                        <select
+                          id="bill"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="billname"
+                          #billname
+                          (keydown.enter)="onEnter('payment')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                     
+                      </div>
+                  
+                      <label for="payment" class="col-span-2 text-sm font-medium text-red-500">Payment Type</label>
+                      <div class="col-span-4 relative">
+                        <select
+                          id="payment"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="payment"
+                          #payment
+                          (keydown.enter)="onEnter('no')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                        
+                      </div>
+                    </div>
+                  
+                   
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <label for="voucher" class="col-span-2 text-sm font-medium">Voucher No</label>
+                      <input
+                        type="text"
+                        id="voucher"
+                        class="col-span-4 border rounded px-2 py-1 text-sm"
+                        formControlName="no"
+                        #no
+                        (keydown.enter)="onEnter('billpaid')"
+                      />
+                      
+                      <label for="billpaid" class="col-span-2 text-sm font-medium text-red-500">Bill Paid By</label>
+                      <div class="col-span-4 ">
+                        <select
+                          id="paid"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="billpaid"
+                          #billpaid
+                          (keydown.enter)="onEnter('type')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                       
+                      </div>
+                    </div>
+                    
+                      <!-- Voucher Type and Bill Paid Date -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="type" class="col-span-2 text-sm font-medium text-red-500
+                         whitespace-nowrap ">Voucher Type</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="type"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="type"
+                            #type
+                            (keydown.enter)="onEnter('voucher')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                    
+                        <label for="billpaid" class="col-span-2 text-sm font-medium whitespace-nowrap">Voucher Date</label>
+                        <div class="col-span-4">
+                          <input
+                            type="date"
+                            id="billpaid"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="voucher"
+                            #voucher
+                            (keydown.enter)="onEnter('paid')"
+                          />
+                        </div>
+                      </div>
+                    
+                      <!-- Bill Paid To and Printed Type -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="to" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Bill Paid To</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="to"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="paid"
+                            #paid
+                            (keydown.enter)="onEnter('print')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                    
+                        <label for="print" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Printed Type</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="print"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="print"
+                            #print
+                            (keydown.enter)="onEnter('amount')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                      </div>
+                    
+                      <!-- Bill Amount and Remarks -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="amount" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap">Bill Amount</label>
+                        <div class="col-span-4">
+                          <input
+                            type="text"
+                            id="amount"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="amount"
+                            #amount
+                            (keydown.enter)="onEnter('remarks')"
+                          />
+                        </div>
+                    
+                        <label for="remarks" class="col-span-2 text-sm font-medium whitespace-nowrap">Remarks</label>
+                        <div class="col-span-4">
+                          <input
+                            type="text"
+                            id="remarks"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="remarks"
+                            #remarks
+                            (keydown.enter)="onEnter('gst')"
+                          />
+                        </div>
+                      </div>
+                    
+                    
+                     
+                  
+                    
+                    <!-- Buttons Section -->
+                    <div class="flex justify-center space-x-3 mt-6">
+                      <button class="btn btn-success btn-sm  rounded" #update (keydown.enter)="onEnter('delete')">SAVE</button>
+                      <button class="btn btn-info btn-sm   rounded" #update (keydown.enter)="onEnter('delete')">UPDATE</button>
+                      <button class="btn btn-danger btn-sm     rounded" #delete (keydown.enter)="onEnter('refresh')">DELETE</button>
+                      <button class="btn btn-primary btn-sm    rounded" #refresh (keydown.enter)="onEnter('entry')">REFRESH</button>
+                     
+                    </div>
+  
+  
+                   
+  </div>
+                  
+          </form>
+        </div>
+      
+      
+        <!-- APPROVAL JOB -->
+        <div class="col-span-3 mb-4 animate-fade-in-right">
+          <div class="bg-white border border-gray-400 rounded">
+            <div class="p-2">
+              <h6 class="text-red-500 text-center font-bold mt-2">AIRLINES JOB</h6>
+              <table class="table-auto w-full text-left mt-4">
+                <thead class="bg-gray-800">
+                  <tr>
+                    <th class="px-4 py-2">DESCRIPTION</th>
+                    <th class="px-4 py-2">AMOUNT</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="2" class="text-center text-gray-500 px-4 py-2">No Data Available</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-span-12 bg-white mt-2 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+        <h6 class="text-red-600 text-center font-bold mb-4">AIRLINES BILLING DETAILS</h6>
+      <!-- Card Body -->
+      <div class="p-2">
+        <table class="w-full border-collapse border border-gray-300">
+            <thead class="bg-gray-800">
+            <tr>
+              <th class="border border-gray-300 px-2 py-1">Job No</th>
+              <th class="border border-gray-300 px-2 py-1">Paid by</th>
+              <th class="border border-gray-300 px-2 py-1">Paid To</th>
+              <th class="border border-gray-300 px-2 py-1">Paid Date</th>
+              <th class="border border-gray-300 px-2 py-1">PaymentType</th>
+              <th class="border border-gray-300 px-2 py-1">VoucherType</th>
+              <th class="border border-gray-300 px-2 py-1">PrintedType</th>
+              <th class="border border-gray-300 px-2 py-1">BillType</th>
+              <th class="border border-gray-300 px-2 py-1">BillName</th>
+              <th class="border border-gray-300 px-2 py-1">Amount</th>
+              <th class="border border-gray-300 px-2 py-1">Remarks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="10" class="text-center text-gray-400 py-4">No Data Available</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-span-12 bg-white mt-2 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+      <h6 class="text-red-600 text-center font-bold mb-4">JOB ENTRY DETAILS</h6>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+    
+        <div class="ml-5">
+          <div class="mb-4">
+            <label for="jobNo" class="block text-sm font-medium text-gray-700">Job No :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="mblNo" class="block text-sm font-medium text-gray-700">MAWB.No:</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerName" class="block text-sm font-medium text-gray-700">Importer Name :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerCode" class="block text-sm font-medium text-gray-700">Importer Code :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerState" class="block text-sm font-medium text-gray-700">Importer State :</label>
+           
+          </div>
+        </div>
+    
+        <!-- Column 2 -->
+        <div>
+          <div class="mb-4">
+            <label for="importerAddress" class="block text-sm font-medium text-gray-700">Importer Address :</label>
+          
+          </div>
+          <div class="mb-4">
+            <label for="transitType" class="block text-sm font-medium text-gray-700">Transit Type :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="shipmentCompany" class="block text-sm font-medium text-gray-700">AirLines Name :</label>
+            
+          </div>
+        </div>
+    
+        <!-- Column 3 -->
+        <div>
+          <div class="mb-4">
+            <label for="originCountry" class="block text-sm font-medium text-gray-700">Origin Country :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="originPort" class="block text-sm font-medium text-gray-700">Origin Port :</label>
+
+          </div>
+          <div class="mb-4">
+            <label for="clearancePort" class="block text-sm font-medium text-gray-700">Clearance Port :</label>
+            
+          </div>
+          <div class="mb-4">
+            <label for="arrivalDate" class="block text-sm font-medium text-gray-700">Arrival Date :</label>
+            
+          </div>
+          <div class="mb-4">
+            <label for="hblNo" class="block text-sm font-medium text-gray-700">HAWB.No :</label>
+           
+          </div>
+        </div>
+      </div>
+  </div>
+    </div>
+    <div *ngIf="currentPage === 'page11'">
+      <div class="grid grid-cols-12 gap-2 mt-2">
+        
+        <div class="col-span-3 mb-4 animate-fade-in-left">
+          <div class="bg-white border border-gray-400 rounded">
+            <div class="p-2">
+              <h6 class="text-red-500 text-center font-bold mt-2"> NON SHIPPINGLINE  JOB</h6>
+              <table class="table-auto w-full text-left mt-4">
+                <thead class="bg-gray-800">
+                  <tr>
+                    <th class="px-4 py-2">S.NO</th>
+                    <th class="px-4 py-2">JOB NO</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="2" class="text-center text-gray-500 px-4 py-2">No Data Available</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      
+        <!-- MAIN FORM SECTION -->
+        <div class="col-span-6 bg-white rounded-lg p-4 animate-fade-in-up border border-gray-400">
+          <form [formGroup]="Formshow">
+            <div class="space-y-4">
+                <!-- Row 1 -->
+                <h4 class="text-red-500 text-center font-bold mt-2">SHIPPING LINE CHARGES</h4>
+                    <!-- First Row -->
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <!-- Importer Label -->
+                      <label for="importer" class="col-span-2 text-sm font-medium whitespace-nowrap">Importer</label>
+                      
+                      <!-- Importer Select Field -->
+                      <div class="col-span-3">
+                        <select
+                          id="fundStatus"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="importer"
+                          #importer
+                          (keydown.enter)="onEnter('jobno')"
+                        >
+                          <option value="" selected></option>
+                          <option>Option 1</option>
+                          <option>Option 2</option>
+                        </select>
+                      </div>
+                      
+                      <!-- Job Label -->
+                      <label for="job" class="col-span-1 text-sm font-medium whitespace-nowrap">Job</label>
+                      
+                      <!-- Job Input Field -->
+                      <input
+                        type="number"
+                        id="job"
+                        class="col-span-4 border rounded px-2 py-1 text-sm"
+                        formControlName="job"
+                        #job
+                        (keydown.enter)="onEnter('importer')"
+                      />
+                      
+                      <!-- Search Button -->
+                      <div class="col-span-2 flex justify-end">
+                        <button
+                          class="bg-blue-500 btn-sm text-white  font-bold rounded w-full "
+                          formControlName="search"
+                          #search
+                          (keydown.enter)="onEnter('sts')"
+                        >
+                          SEARCH
+                        </button>
+                      </div>
+                    </div>
+                    
+                  
+                    <!-- Second Row -->
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <label for="billname" class="col-span-2 text-sm font-medium text-red-500">Bill Name</label>
+                      <div class="col-span-4 ">
+                        <select
+                          id="bill"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="billname"
+                          #billname
+                          (keydown.enter)="onEnter('payment')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                     
+                      </div>
+                  
+                      <label for="payment" class="col-span-2 text-sm font-medium text-red-500">Payment Type</label>
+                      <div class="col-span-4 relative">
+                        <select
+                          id="payment"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="payment"
+                          #payment
+                          (keydown.enter)="onEnter('no')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                        
+                      </div>
+                    </div>
+                  
+                   
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <label for="voucher" class="col-span-2 text-sm font-medium">Voucher No</label>
+                      <input
+                        type="text"
+                        id="voucher"
+                        class="col-span-4 border rounded px-2 py-1 text-sm"
+                        formControlName="no"
+                        #no
+                        (keydown.enter)="onEnter('billpaid')"
+                      />
+                      
+                      <label for="billpaid" class="col-span-2 text-sm font-medium text-red-500">Bill Paid By</label>
+                      <div class="col-span-4 ">
+                        <select
+                          id="paid"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="billpaid"
+                          #billpaid
+                          (keydown.enter)="onEnter('type')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                       
+                      </div>
+                    </div>
+                    
+                      <!-- Voucher Type and Bill Paid Date -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="type" class="col-span-2 text-sm font-medium text-red-500
+                         whitespace-nowrap ">Voucher Type</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="type"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="type"
+                            #type
+                            (keydown.enter)="onEnter('voucher')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                    
+                        <label for="billpaid" class="col-span-2 text-sm font-medium whitespace-nowrap">Voucher Date</label>
+                        <div class="col-span-4">
+                          <input
+                            type="date"
+                            id="billpaid"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="voucher"
+                            #voucher
+                            (keydown.enter)="onEnter('paid')"
+                          />
+                        </div>
+                      </div>
+                    
+                      <!-- Bill Paid To and Printed Type -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="to" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Bill Paid To</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="to"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="paid"
+                            #paid
+                            (keydown.enter)="onEnter('print')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                    
+                        <label for="print" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Printed Type</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="print"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="print"
+                            #print
+                            (keydown.enter)="onEnter('amount')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                      </div>
+                    
+                      <!-- Bill Amount and Remarks -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="amount" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap">Bill Amount</label>
+                        <div class="col-span-4">
+                          <input
+                            type="text"
+                            id="amount"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="amount"
+                            #amount
+                            (keydown.enter)="onEnter('remarks')"
+                          />
+                        </div>
+                    
+                        <label for="remarks" class="col-span-2 text-sm font-medium whitespace-nowrap">Remarks</label>
+                        <div class="col-span-4">
+                          <input
+                            type="text"
+                            id="remarks"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="remarks"
+                            #remarks
+                            (keydown.enter)="onEnter('gst')"
+                          />
+                        </div>
+                      </div>
+                    
+                    
+                     
+                  
+                    
+                    <!-- Buttons Section -->
+                    <div class="flex justify-center space-x-3 mt-6">
+                      <button class="btn btn-success btn-sm  rounded" #update (keydown.enter)="onEnter('delete')">SAVE</button>
+                      <button class="btn btn-info btn-sm   rounded" #update (keydown.enter)="onEnter('delete')">UPDATE</button>
+                      <button class="btn btn-danger btn-sm     rounded" #delete (keydown.enter)="onEnter('refresh')">DELETE</button>
+                      <button class="btn btn-primary btn-sm    rounded" #refresh (keydown.enter)="onEnter('entry')">REFRESH</button>
+                     
+                    </div>
+  
+  
+                   
+  </div>
+                  
+          </form>
+        </div>
+      
+      
+        <!-- APPROVAL JOB -->
+        <div class="col-span-3 mb-4 animate-fade-in-right">
+          <div class="bg-white border border-gray-400 rounded">
+            <div class="p-2">
+              <h6 class="text-red-500 text-center font-bold mt-2">SHIPPINGLINE  JOB</h6>
+              <table class="table-auto w-full text-left mt-4">
+                <thead class="bg-gray-800">
+                  <tr>
+                    <th class="px-4 py-2">DESCRIPTION</th>
+                    <th class="px-4 py-2">AMOUNT</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="2" class="text-center text-gray-500 px-4 py-2">No Data Available</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-span-12 bg-white mt-2 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+        <h6 class="text-red-600 text-center font-bold mb-4">SHIPPINGLINE BILLING DETAILS</h6>
+      <!-- Card Body -->
+      <div class="p-2">
+        <table class="w-full border-collapse border border-gray-300">
+            <thead class="bg-gray-800">
+            <tr>
+              <th class="border border-gray-300 px-2 py-1">Job No</th>
+              <th class="border border-gray-300 px-2 py-1">Paid by</th>
+              <th class="border border-gray-300 px-2 py-1">Paid To</th>
+              <th class="border border-gray-300 px-2 py-1">Paid Date</th>
+              <th class="border border-gray-300 px-2 py-1">PaymentType</th>
+              <th class="border border-gray-300 px-2 py-1">VoucherType</th>
+              <th class="border border-gray-300 px-2 py-1">PrintedType</th>
+              <th class="border border-gray-300 px-2 py-1">BillType</th>
+              <th class="border border-gray-300 px-2 py-1">BillName</th>
+              <th class="border border-gray-300 px-2 py-1">Amount</th>
+              <th class="border border-gray-300 px-2 py-1">Remarks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="10" class="text-center text-gray-400 py-4">No Data Available</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-span-12 bg-white mt-2 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+      <h6 class="text-red-600 text-center font-bold mb-4">JOB ENTRY DETAILS</h6>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+    
+        <div class="ml-5">
+          <div class="mb-4">
+            <label for="jobNo" class="block text-sm font-medium text-gray-700">Job No :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="mblNo" class="block text-sm font-medium text-gray-700">MAWB.No:</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerName" class="block text-sm font-medium text-gray-700">Importer Name :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerCode" class="block text-sm font-medium text-gray-700">Importer Code :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerState" class="block text-sm font-medium text-gray-700">Importer State :</label>
+           
+          </div>
+        </div>
+    
+        <!-- Column 2 -->
+        <div>
+          <div class="mb-4">
+            <label for="importerAddress" class="block text-sm font-medium text-gray-700">Importer Address :</label>
+          
+          </div>
+          <div class="mb-4">
+            <label for="transitType" class="block text-sm font-medium text-gray-700">Transit Type :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="shipmentCompany" class="block text-sm font-medium text-gray-700">AirLines Name :</label>
+            
+          </div>
+        </div>
+    
+        <!-- Column 3 -->
+        <div>
+          <div class="mb-4">
+            <label for="originCountry" class="block text-sm font-medium text-gray-700">Origin Country :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="originPort" class="block text-sm font-medium text-gray-700">Origin Port :</label>
+
+          </div>
+          <div class="mb-4">
+            <label for="clearancePort" class="block text-sm font-medium text-gray-700">Clearance Port :</label>
+            
+          </div>
+          <div class="mb-4">
+            <label for="arrivalDate" class="block text-sm font-medium text-gray-700">Arrival Date :</label>
+            
+          </div>
+          <div class="mb-4">
+            <label for="hblNo" class="block text-sm font-medium text-gray-700">HAWB.No :</label>
+           
+          </div>
+        </div>
+      </div>
+  </div>
+    </div>
+    <div *ngIf="currentPage === 'page12'">
+      <div class="grid grid-cols-12 gap-2 mt-2">
+        
+        <div class="col-span-3 mb-4 animate-fade-in-left">
+          <div class="bg-white border border-gray-400 rounded">
+            <div class="p-2">
+              <h6 class="text-red-500 text-center font-bold mt-2"> NON GOVT JOB</h6>
+              <table class="table-auto w-full text-left mt-4">
+                <thead class="bg-gray-800">
+                  <tr>
+                    <th class="px-4 py-2">S.NO</th>
+                    <th class="px-4 py-2">JOB NO</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="2" class="text-center text-gray-500 px-4 py-2">No Data Available</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      
+        <!-- MAIN FORM SECTION -->
+        <div class="col-span-6 bg-white rounded-lg p-4 animate-fade-in-up border border-gray-400">
+          <form [formGroup]="Formshow">
+            <div class="space-y-4">
+                <!-- Row 1 -->
+                <h4 class="text-red-500 text-center font-bold mt-2">GOVT CHARGES</h4>
+                    <!-- First Row -->
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <!-- Importer Label -->
+                      <label for="importer" class="col-span-2 text-sm font-medium whitespace-nowrap">Importer</label>
+                      
+                      <!-- Importer Select Field -->
+                      <div class="col-span-3">
+                        <select
+                          id="fundStatus"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="importer"
+                          #importer
+                          (keydown.enter)="onEnter('jobno')"
+                        >
+                          <option value="" selected></option>
+                          <option>Option 1</option>
+                          <option>Option 2</option>
+                        </select>
+                      </div>
+                      
+                      <!-- Job Label -->
+                      <label for="job" class="col-span-1 text-sm font-medium whitespace-nowrap">Job</label>
+                      
+                      <!-- Job Input Field -->
+                      <input
+                        type="number"
+                        id="job"
+                        class="col-span-4 border rounded px-2 py-1 text-sm"
+                        formControlName="job"
+                        #job
+                        (keydown.enter)="onEnter('importer')"
+                      />
+                      
+                      <!-- Search Button -->
+                      <div class="col-span-2 flex justify-end">
+                        <button
+                          class="bg-blue-500 btn-sm text-white  font-bold rounded w-full "
+                          formControlName="search"
+                          #search
+                          (keydown.enter)="onEnter('sts')"
+                        >
+                          SEARCH
+                        </button>
+                      </div>
+                    </div>
+                    
+                  
+                    <!-- Second Row -->
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <label for="billname" class="col-span-2 text-sm font-medium text-red-500">Bill Name</label>
+                      <div class="col-span-4 ">
+                        <select
+                          id="bill"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="billname"
+                          #billname
+                          (keydown.enter)="onEnter('payment')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                     
+                      </div>
+                  
+                      <label for="payment" class="col-span-2 text-sm font-medium text-red-500">Payment Type</label>
+                      <div class="col-span-4 relative">
+                        <select
+                          id="payment"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="payment"
+                          #payment
+                          (keydown.enter)="onEnter('no')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                        
+                      </div>
+                    </div>
+                  
+                   
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <label for="voucher" class="col-span-2 text-sm font-medium">Voucher No</label>
+                      <input
+                        type="text"
+                        id="voucher"
+                        class="col-span-4 border rounded px-2 py-1 text-sm"
+                        formControlName="no"
+                        #no
+                        (keydown.enter)="onEnter('billpaid')"
+                      />
+                      
+                      <label for="billpaid" class="col-span-2 text-sm font-medium text-red-500">Bill Paid By</label>
+                      <div class="col-span-4 ">
+                        <select
+                          id="paid"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="billpaid"
+                          #billpaid
+                          (keydown.enter)="onEnter('type')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                       
+                      </div>
+                    </div>
+                    
+                      <!-- Voucher Type and Bill Paid Date -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="type" class="col-span-2 text-sm font-medium text-red-500
+                         whitespace-nowrap ">Voucher Type</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="type"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="type"
+                            #type
+                            (keydown.enter)="onEnter('voucher')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                    
+                        <label for="billpaid" class="col-span-2 text-sm font-medium whitespace-nowrap">Voucher Date</label>
+                        <div class="col-span-4">
+                          <input
+                            type="date"
+                            id="billpaid"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="voucher"
+                            #voucher
+                            (keydown.enter)="onEnter('paid')"
+                          />
+                        </div>
+                      </div>
+                    
+                      <!-- Bill Paid To and Printed Type -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="to" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Bill Paid To</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="to"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="paid"
+                            #paid
+                            (keydown.enter)="onEnter('print')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                    
+                        <label for="print" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Printed Type</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="print"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="print"
+                            #print
+                            (keydown.enter)="onEnter('amount')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                      </div>
+                    
+                      <!-- Bill Amount and Remarks -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="amount" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap">Bill Amount</label>
+                        <div class="col-span-4">
+                          <input
+                            type="text"
+                            id="amount"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="amount"
+                            #amount
+                            (keydown.enter)="onEnter('remarks')"
+                          />
+                        </div>
+                    
+                        <label for="remarks" class="col-span-2 text-sm font-medium whitespace-nowrap">Remarks</label>
+                        <div class="col-span-4">
+                          <input
+                            type="text"
+                            id="remarks"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="remarks"
+                            #remarks
+                            (keydown.enter)="onEnter('gst')"
+                          />
+                        </div>
+                      </div>
+                    
+                    
+                     
+                  
+                    
+                    <!-- Buttons Section -->
+                    <div class="flex justify-center space-x-3 mt-6">
+                      <button class="btn btn-success btn-sm  rounded" #update (keydown.enter)="onEnter('delete')">SAVE</button>
+                      <button class="btn btn-info btn-sm   rounded" #update (keydown.enter)="onEnter('delete')">UPDATE</button>
+                      <button class="btn btn-danger btn-sm     rounded" #delete (keydown.enter)="onEnter('refresh')">DELETE</button>
+                      <button class="btn btn-primary btn-sm    rounded" #refresh (keydown.enter)="onEnter('entry')">REFRESH</button>
+                     
+                    </div>
+  
+  
+                   
+  </div>
+                  
+          </form>
+        </div>
+      
+      
+        <!-- APPROVAL JOB -->
+        <div class="col-span-3 mb-4 animate-fade-in-right">
+          <div class="bg-white border border-gray-400 rounded">
+            <div class="p-2">
+              <h6 class="text-red-500 text-center font-bold mt-2">GOVT JOB</h6>
+              <table class="table-auto w-full text-left mt-4">
+                <thead class="bg-gray-800">
+                  <tr>
+                    <th class="px-4 py-2">DESCRIPTION</th>
+                    <th class="px-4 py-2">AMOUNT</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="2" class="text-center text-gray-500 px-4 py-2">No Data Available</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-span-12 bg-white mt-2 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+        <h6 class="text-red-600 text-center font-bold mb-4">GOVT BILLING DETAILS</h6>
+      <!-- Card Body -->
+      <div class="p-2">
+        <table class="w-full border-collapse border border-gray-300">
+            <thead class="bg-gray-800">
+            <tr>
+              <th class="border border-gray-300 px-2 py-1">Job No</th>
+              <th class="border border-gray-300 px-2 py-1">Paid by</th>
+              <th class="border border-gray-300 px-2 py-1">Paid To</th>
+              <th class="border border-gray-300 px-2 py-1">Paid Date</th>
+              <th class="border border-gray-300 px-2 py-1">PaymentType</th>
+              <th class="border border-gray-300 px-2 py-1">VoucherType</th>
+              <th class="border border-gray-300 px-2 py-1">PrintedType</th>
+              <th class="border border-gray-300 px-2 py-1">BillType</th>
+              <th class="border border-gray-300 px-2 py-1">BillName</th>
+              <th class="border border-gray-300 px-2 py-1">Amount</th>
+              <th class="border border-gray-300 px-2 py-1">Remarks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="10" class="text-center text-gray-400 py-4">No Data Available</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-span-12 bg-white mt-2 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+      <h6 class="text-red-600 text-center font-bold mb-4">JOB ENTRY DETAILS</h6>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+    
+        <div class="ml-5">
+          <div class="mb-4">
+            <label for="jobNo" class="block text-sm font-medium text-gray-700">Job No :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="mblNo" class="block text-sm font-medium text-gray-700">MAWB.No:</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerName" class="block text-sm font-medium text-gray-700">Importer Name :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerCode" class="block text-sm font-medium text-gray-700">Importer Code :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerState" class="block text-sm font-medium text-gray-700">Importer State :</label>
+           
+          </div>
+        </div>
+    
+        <!-- Column 2 -->
+        <div>
+          <div class="mb-4">
+            <label for="importerAddress" class="block text-sm font-medium text-gray-700">Importer Address :</label>
+          
+          </div>
+          <div class="mb-4">
+            <label for="transitType" class="block text-sm font-medium text-gray-700">Transit Type :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="shipmentCompany" class="block text-sm font-medium text-gray-700">AirLines Name :</label>
+            
+          </div>
+        </div>
+    
+        <!-- Column 3 -->
+        <div>
+          <div class="mb-4">
+            <label for="originCountry" class="block text-sm font-medium text-gray-700">Origin Country :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="originPort" class="block text-sm font-medium text-gray-700">Origin Port :</label>
+
+          </div>
+          <div class="mb-4">
+            <label for="clearancePort" class="block text-sm font-medium text-gray-700">Clearance Port :</label>
+            
+          </div>
+          <div class="mb-4">
+            <label for="arrivalDate" class="block text-sm font-medium text-gray-700">Arrival Date :</label>
+            
+          </div>
+          <div class="mb-4">
+            <label for="hblNo" class="block text-sm font-medium text-gray-700">HAWB.No :</label>
+           
+          </div>
+        </div>
+      </div>
+  </div>
+    </div>
+    <div *ngIf="currentPage === 'page13'">
+      <div class="grid grid-cols-12 gap-2 mt-2">
+        
+        <div class="col-span-3 mb-4 animate-fade-in-left">
+          <div class="bg-white border border-gray-400 rounded">
+            <div class="p-2">
+              <h6 class="text-red-500 text-center font-bold mt-2">NON SERVICE PROVIDER JOB</h6>
+              <table class="table-auto w-full text-left mt-4">
+                <thead class="bg-gray-800">
+                  <tr>
+                    <th class="px-4 py-2">S.NO</th>
+                    <th class="px-4 py-2">JOB NO</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="2" class="text-center text-gray-500 px-4 py-2">No Data Available</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      
+        <!-- MAIN FORM SECTION -->
+        <div class="col-span-6 bg-white rounded-lg p-4 animate-fade-in-up border border-gray-400">
+          <form [formGroup]="Formshow">
+            <div class="space-y-4">
+                <!-- Row 1 -->
+                <h4 class="text-red-500 text-center font-bold mt-2">SERVICE PROVIDER CHARGES </h4>
+                    <!-- First Row -->
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <!-- Importer Label -->
+                      <label for="importer" class="col-span-2 text-sm font-medium whitespace-nowrap">Importer</label>
+                      
+                      <!-- Importer Select Field -->
+                      <div class="col-span-3">
+                        <select
+                          id="fundStatus"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="importer"
+                          #importer
+                          (keydown.enter)="onEnter('jobno')"
+                        >
+                          <option value="" selected></option>
+                          <option>Option 1</option>
+                          <option>Option 2</option>
+                        </select>
+                      </div>
+                      
+                      <!-- Job Label -->
+                      <label for="job" class="col-span-1 text-sm font-medium whitespace-nowrap">Job</label>
+                      
+                      <!-- Job Input Field -->
+                      <input
+                        type="number"
+                        id="job"
+                        class="col-span-4 border rounded px-2 py-1 text-sm"
+                        formControlName="job"
+                        #job
+                        (keydown.enter)="onEnter('importer')"
+                      />
+                      
+                      <!-- Search Button -->
+                      <div class="col-span-2 flex justify-end">
+                        <button
+                          class="bg-blue-500 btn-sm text-white  font-bold rounded w-full "
+                          formControlName="search"
+                          #search
+                          (keydown.enter)="onEnter('sts')"
+                        >
+                          SEARCH
+                        </button>
+                      </div>
+                    </div>
+                    
+                  
+                    <!-- Second Row -->
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <label for="billname" class="col-span-2 text-sm font-medium text-red-500">Bill Name</label>
+                      <div class="col-span-4 ">
+                        <select
+                          id="bill"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="billname"
+                          #billname
+                          (keydown.enter)="onEnter('payment')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                     
+                      </div>
+                  
+                      <label for="payment" class="col-span-2 text-sm font-medium text-red-500">Payment Type</label>
+                      <div class="col-span-4 relative">
+                        <select
+                          id="payment"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="payment"
+                          #payment
+                          (keydown.enter)="onEnter('no')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                        
+                      </div>
+                    </div>
+                  
+                   
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <label for="voucher" class="col-span-2 text-sm font-medium">Voucher No</label>
+                      <input
+                        type="text"
+                        id="voucher"
+                        class="col-span-4 border rounded px-2 py-1 text-sm"
+                        formControlName="no"
+                        #no
+                        (keydown.enter)="onEnter('billpaid')"
+                      />
+                      
+                      <label for="billpaid" class="col-span-2 text-sm font-medium text-red-500">Bill Paid By</label>
+                      <div class="col-span-4 ">
+                        <select
+                          id="paid"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="billpaid"
+                          #billpaid
+                          (keydown.enter)="onEnter('type')"
+                        >
+                          <option value="" selected></option>
+                          <option></option>
+                          <option></option>
+                        </select>
+                       
+                      </div>
+                    </div>
+                    
+                      <!-- Voucher Type and Bill Paid Date -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="type" class="col-span-2 text-sm font-medium text-red-500
+                         whitespace-nowrap ">Voucher Type</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="type"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="type"
+                            #type
+                            (keydown.enter)="onEnter('voucher')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                    
+                        <label for="billpaid" class="col-span-2 text-sm font-medium whitespace-nowrap">Voucher Date</label>
+                        <div class="col-span-4">
+                          <input
+                            type="date"
+                            id="billpaid"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="voucher"
+                            #voucher
+                            (keydown.enter)="onEnter('paid')"
+                          />
+                        </div>
+                      </div>
+                    
+                      <!-- Bill Paid To and Printed Type -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="to" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Bill Paid To</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="to"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="paid"
+                            #paid
+                            (keydown.enter)="onEnter('print')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                    
+                        <label for="print" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Printed Type</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="print"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="print"
+                            #print
+                            (keydown.enter)="onEnter('amount')"
+                          >
+                            <option value="" selected></option>
+                            <option></option>
+                            <option></option>
+                          </select>
+                         
+                        </div>
+                      </div>
+                    
+                      <!-- Bill Amount and Remarks -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="amount" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap">Bill Amount</label>
+                        <div class="col-span-4">
+                          <input
+                            type="text"
+                            id="amount"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="amount"
+                            #amount
+                            (keydown.enter)="onEnter('remarks')"
+                          />
+                        </div>
+                    
+                        <label for="remarks" class="col-span-2 text-sm font-medium whitespace-nowrap">Remarks</label>
+                        <div class="col-span-4">
+                          <input
+                            type="text"
+                            id="remarks"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="remarks"
+                            #remarks
+                            (keydown.enter)="onEnter('gst')"
+                          />
+                        </div>
+                      </div>
+                    
+                    
+                     
+                  
+                    
+                    <!-- Buttons Section -->
+                    <div class="flex justify-center space-x-3 mt-6">
+                      <button class="btn btn-success btn-sm  rounded" #update (keydown.enter)="onEnter('delete')">SAVE</button>
+                      <button class="btn btn-info btn-sm   rounded" #update (keydown.enter)="onEnter('delete')">UPDATE</button>
+                      <button class="btn btn-danger btn-sm     rounded" #delete (keydown.enter)="onEnter('refresh')">DELETE</button>
+                      <button class="btn btn-primary btn-sm    rounded" #refresh (keydown.enter)="onEnter('entry')">REFRESH</button>
+                     
+                    </div>
+  
+  
+                   
+  </div>
+                  
+          </form>
+        </div>
+      
+      
+        <!-- APPROVAL JOB -->
+        <div class="col-span-3 mb-4 animate-fade-in-right">
+          <div class="bg-white border border-gray-400 rounded">
+            <div class="p-2">
+              <h6 class="text-red-500 text-center font-bold mt-2">SERVICE PROVIDER JOB</h6>
+              <table class="table-auto w-full text-left mt-4">
+                <thead class="bg-gray-800">
+                  <tr>
+                    <th class="px-4 py-2">DESCRIPTION</th>
+                    <th class="px-4 py-2">AMOUNT</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="2" class="text-center text-gray-500 px-4 py-2">No Data Available</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-span-12 bg-white mt-2 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+        <h6 class="text-red-600 text-center font-bold mb-4">SERVICE PROVIDER BILLING DETAILS</h6>
+      <!-- Card Body -->
+      <div class="p-2">
+        <table class="w-full border-collapse border border-gray-300">
+            <thead class="bg-gray-800">
+            <tr>
+              <th class="border border-gray-300 px-2 py-1">Job No</th>
+              <th class="border border-gray-300 px-2 py-1">Paid by</th>
+              <th class="border border-gray-300 px-2 py-1">Paid To</th>
+              <th class="border border-gray-300 px-2 py-1">Paid Date</th>
+              <th class="border border-gray-300 px-2 py-1">PaymentType</th>
+              <th class="border border-gray-300 px-2 py-1">VoucherType</th>
+              <th class="border border-gray-300 px-2 py-1">PrintedType</th>
+              <th class="border border-gray-300 px-2 py-1">BillType</th>
+              <th class="border border-gray-300 px-2 py-1">BillName</th>
+              <th class="border border-gray-300 px-2 py-1">Amount</th>
+              <th class="border border-gray-300 px-2 py-1">Remarks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="10" class="text-center text-gray-400 py-4">No Data Available</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-span-12 bg-white mt-2 rounded-lg p-4 animate-fade-in-left border border-gray-400">
+      <h6 class="text-red-600 text-center font-bold mb-4">JOB ENTRY DETAILS</h6>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+    
+        <div class="ml-5">
+          <div class="mb-4">
+            <label for="jobNo" class="block text-sm font-medium text-gray-700">Job No :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="mblNo" class="block text-sm font-medium text-gray-700">MAWB.No:</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerName" class="block text-sm font-medium text-gray-700">Importer Name :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerCode" class="block text-sm font-medium text-gray-700">Importer Code :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="importerState" class="block text-sm font-medium text-gray-700">Importer State :</label>
+           
+          </div>
+        </div>
+    
+        <!-- Column 2 -->
+        <div>
+          <div class="mb-4">
+            <label for="importerAddress" class="block text-sm font-medium text-gray-700">Importer Address :</label>
+          
+          </div>
+          <div class="mb-4">
+            <label for="transitType" class="block text-sm font-medium text-gray-700">Transit Type :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="shipmentCompany" class="block text-sm font-medium text-gray-700">AirLines Name :</label>
+            
+          </div>
+        </div>
+    
+        <!-- Column 3 -->
+        <div>
+          <div class="mb-4">
+            <label for="originCountry" class="block text-sm font-medium text-gray-700">Origin Country :</label>
+           
+          </div>
+          <div class="mb-4">
+            <label for="originPort" class="block text-sm font-medium text-gray-700">Origin Port :</label>
+
+          </div>
+          <div class="mb-4">
+            <label for="clearancePort" class="block text-sm font-medium text-gray-700">Clearance Port :</label>
+            
+          </div>
+          <div class="mb-4">
+            <label for="arrivalDate" class="block text-sm font-medium text-gray-700">Arrival Date :</label>
+            
+          </div>
+          <div class="mb-4">
+            <label for="hblNo" class="block text-sm font-medium text-gray-700">HAWB.No :</label>
+           
+          </div>
+        </div>
+      </div>
+  </div>
+    </div>

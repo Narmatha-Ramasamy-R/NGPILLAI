@@ -1,0 +1,407 @@
+<style>
+    *{
+        font-family: 'Times New Roman', Times, serif;
+    }
+    td{
+       
+        padding: 1% 0%;
+    }
+    table{
+        width: 100%;
+    }
+    td,th{
+      padding-left: 10px;
+      padding-right: 10px;
+      padding-top:2px ;
+      padding-bottom: 2px;
+    }
+
+    button{
+        font-size: 10px;
+    }
+    /* td,th{
+       border: 1px solid grey;
+    } */
+    @media (max-width:2560px        ) and (min-width:1025px){
+
+    .check{
+        display: flex;
+        justify-content: center;
+    }
+} 
+    @media (max-width:1024px) and (min-width:769px){
+
+    .check{
+        display: flex;
+        justify-content: left;
+    }
+    
+    }
+    @media (max-width:768px) and (min-width:0px){
+
+/* .check{
+ margin-left: -20px;
+} */
+svg{
+    margin-left: -5px;
+}
+
+}
+</style>
+<form [formGroup]="valForm">
+<div class="flex ">
+    <div class="w-4/12">
+        <label for="" class="text-xs text-red-600">INVOICE NO</label>
+        <input type="text"  formControlName="invoice_no" class="form-input w-[40%] h-6" (keyup.enter)="insertData()" (change)="submitForm(valForm.value);"
+        (keydown.enter)="submitForm(valForm.value);">
+    </div>
+    <div class="w-4/12">
+        <label for=""  class="text-xs">STATUS</label>
+        <input type="text"  formControlName="Invoice_status" class="form-input w-[40%] h-6 " [readonly]="true">
+
+    </div>
+    <div class="w-4/12">
+        <label for=""  class="text-xs">DELIVERY AREA </label>
+        <input type="text" formControlName="Delivery_Area" class="form-input w-[40%] h-6" [readonly]="true">
+
+    </div>
+</div>
+<div class="flex mt-3">
+   <div class="w-8/12">
+    <div class="flex">
+        <div class="w-6/12 ">
+            <div class="flex pr-5">
+                <div class="w-full panel">
+                    <table>
+                        <tr>
+                            <td class="text-xs">Invoice No</td>
+                            <td class="text-red-600 text-xs">{{invoiceTracking.Invoice_no}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-xs">Invoice Date</td>
+                            <td class="text-xs text-red-600">{{invoiceTracking.Invoice_date}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-xs">Origin Country</td>
+                            <td class="text-xs text-red-600">{{invoiceTracking.Country}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-xs">Destination</td>
+                            <td class="text-xs text-red-600">{{invoiceTracking.Destination}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-xs">Total Corton</td>
+                            <td class="text-xs text-red-600">{{invoiceTracking.Total_Ctn}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-xs">Total Weight</td>
+                            <td class="text-xs text-red-600">{{invoiceTracking.Total_Wgt}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-xs">Mode</td>
+                            <td class="text-xs text-red-600">{{invoiceTracking.transit_type_name}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-xs">Airlines</td>
+                            <td class="text-xs text-red-600">{{ship_company_name}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-xs">ClearanceLoc</td>
+                            <td class="text-xs text-red-600">{{Clerance_Location}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-xs">Cm No</td>
+                            <td class="text-xs text-red-600">{{consignment_no}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-xs">Mawb</td>
+                            <td class="text-xs text-red-600">{{MAWB_No}}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="w-6/12 ">
+            <div class="flex mr-3">
+                <div class="w-full panel ">
+                    <table>
+                    <tr>
+                        <td class="text-xs">Sender Name</td>
+                        <td class="text-xs text-red-600">{{sender_name}}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-xs">Sender Mobile</td>
+                        <td class="text-xs text-red-600">{{sender_mobile}}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-xs">Receiver Name</td>
+                        <td class="text-xs text-red-600">{{receiver_name}}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-xs">Receiver Mobile</td>
+                        <td class="text-xs text-red-600">{{recevier_no}}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-xs">Receiver State </td>
+                        <td class="text-xs text-red-600">{{Delivery_State}}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-xs">Receiver Address</td>
+                       
+                    </tr>
+                   
+                   <tr >
+                       <td class="text-xs text-red-600">{{receiver_address}}</td>
+                   </tr>
+
+                   <!-- <p>{{receiver_address}}</p> -->
+                </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="flex  mt-3">
+        <div class="w-11/12 panel text-center">
+               <button class="border border-[#37bc9b] text-[#37bc9b] px-4 py-1 text-xs hover:text-primary hover:border-primary">COMPLAINTS</button>&nbsp;&nbsp;
+               <button class="border border-[#37bc9b] text-[#37bc9b] px-4 py-1 text-xs hover:text-primary hover:border-primary">CHAT</button>&nbsp;&nbsp;
+               <button class="border border-[#37bc9b] text-[#37bc9b] px-4 py-1 text-xs hover:text-primary hover:border-primary">HISTORY</button>&nbsp;&nbsp;
+               <button class="border border-[#37bc9b] text-[#37bc9b] px-4 py-1 text-xs hover:text-primary hover:border-primary">REMARKS</button>&nbsp;&nbsp;
+               <button class="border border-[#37bc9b] text-[#37bc9b] px-4 py-1 text-xs hover:text-primary hover:border-primary">ITEM VIEW</button>&nbsp;&nbsp;
+        </div>
+    </div>
+    <div class="flex mt-3">
+        <div class="w-4/12 max-w-[100%] overflow-auto max-h-[20vh] whitespace-nowrap">
+          <table class="">
+            <thead style="position: sticky;top: 0px;" class="py-0 font-semibold">
+               <tr class="bg-primary1 ">
+                <th class="border border-white text-xs">Ctn_No</th>
+                <th  class="border border-white  text-xs">Weight</th>
+                <th  class="border border-white  text-xs">Docket_No</th>
+                <th  class="border border-white  text-xs">Transit_Date</th>
+                <th  class="border border-white  text-xs">Scan_Time</th>
+                <th  class="border border-white  text-xs">Source_name</th>
+                <th  class="border border-white  text-xs">Destination</th>
+                <th  class="border border-white  text-xs">Crnt_Location</th>
+                <th  class="border border-white  text-xs">Status</th>
+               </tr>
+            </thead>
+            <tbody>
+                <tr  *ngFor="let ctnCrntStatusTracking of
+                ctnCrntStatusTracking, let i=index" (click)="carton_summary(ctnCrntStatusTracking.invoice_no,ctnCrntStatusTracking.Ctn_No)">
+                    <td class="text-xs">{{ctnCrntStatusTracking.Ctn_No}}</td>
+                    <td class="text-xs">{{ctnCrntStatusTracking.weight}}</td>
+                    <td class="text-xs">{{ctnCrntStatusTracking.docket_no}}</td>
+                    <td class="text-xs">{{ctnCrntStatusTracking.Transit_Date}}</td>
+                    <td class="text-xs">{{ctnCrntStatusTracking.Scan_Time}}</td>
+                    <td class="text-xs">{{ctnCrntStatusTracking.Origin}}</td>
+                    <td class="text-xs">{{ctnCrntStatusTracking.Origin}}</td>
+                    <td class="text-xs">{{ctnCrntStatusTracking.Current_Location}}</td>
+                    <td class="text-xs">{{ctnCrntStatusTracking.Ctn_Status}}</td>
+                </tr>
+
+                
+
+
+            </tbody>
+          </table>
+        </div>
+        <div class="w-8/12 mx-5">
+            <div class="flex">
+                <label class="w-2/12 mt-0 text-xs text-red-600 font-bold"></label>
+                <label class="w-2/12 mt-0 text-xs text-red-600 font-bold" style="margin-left: -4%;">Transit</label>
+                <label class="w-2/12 mt-0 text-xs text-red-600 font-bold" style="margin-left: 4%;">Received</label>
+                <label class="w-2/12 mt-0 text-xs text-red-600 font-bold" style="margin-left: 6%;">Booked</label>
+                <label class="w-3/12 mt-0 text-xs text-red-600 font-bold" >Delivered</label>
+              </div>
+              <div class="flex">
+                <label class="w-2/12 mt-2 text-xs  text-red-600 font-bold">Carton</label>
+                <input class="w-2/12 mt-2 border border-grey-600 text-black text-sm h-5"  formControlName="carton_transit" type="text" value=""  [readonly]="true" >
+                <input class="w-2/12 mt-2 border border-grey-600 text-black text-sm h-5" formControlName="carton_received" type="text" value=""  [readonly]="true" >
+                <input class="w-2/12 mt-2  border border-grey-600 text-black text-sm h-5" formControlName="carton_booked" type="text" value=""  [readonly]="true" >
+                <input class="w-2/12 mt-2  border border-grey-600 text-black text-sm h-5" formControlName="carton_delivered" type="text" value=""  [readonly]="true" >
+               
+              </div>
+              <div class="flex">
+                <label class="w-2/12 mt-2 text-xs  text-red-600 font-bold" >Weight</label>
+                <input class="w-2/12 mt-2 border border-grey-600 text-black text-sm h-5" formControlName="weight_transit"   type="text" value=""  [readonly]="true" >
+                <input class="w-2/12 mt-2 border border-grey-600 text-black text-sm h-5" formControlName="weight_received" type="text" value=""  [readonly]="true" >
+                <input class="w-2/12 mt-2 border border-grey-600 text-black text-sm h-5" formControlName="weight_booked" type="text" value=""  [readonly]="true" >
+                <input class="w-2/12 mt-2 border border-grey-600 text-black text-sm h-5" formControlName="weight_delivered" type="text" value=""  [readonly]="true" >
+               
+              </div>
+              <div class="flex">
+                <label class="w-2/12 mt-2 text-xs  text-red-600 font-bold">Date</label>
+                <input class="w-2/12 mt-2 border border-grey-600 text-black text-sm h-5" formControlName="date_transit" value=""  [readonly]="true" >
+                <input class="w-2/12 mt-2 border border-grey-600 text-black text-sm h-5"  formControlName="date_received" value=""  [readonly]="true" >
+                <input class="w-2/12 mt-2 border border-grey-600 text-black text-sm h-5" formControlName="date_booked" value=""  [readonly]="true" >
+                <input class="w-2/12 mt-2 border border-grey-600 text-black text-sm h-5" formControlName="date_delivered"  value=""  [readonly]="true" >
+              </div>
+        </div>
+    </div>
+    <div class="flex mt-3">
+        <div class="w-full max-w-[100%] overflow-auto max-h-[20vh] whitespace-nowrap">
+            <table class="">
+              <thead style="position: sticky;top: 0px;" class="py-0 font-semibold">
+                 <tr class="bg-primary1 ">
+                    <th  class="border border-white text-xs">Ctn_No</th>
+                    <th  class="border border-white text-xs">Source</th>
+                    <th  class="border border-white text-xs">Destination</th>
+                    <th  class="border border-white text-xs">Transit_Date</th>
+                    <th  class="border border-white text-xs">Scan_Time</th>
+                    <th  class="border border-white text-xs">Weight</th>
+                    <th  class="border border-white text-xs">Pkg_Condition</th>
+                    <th  class="border border-white text-xs">Scan_By</th>
+                    <th  class="border border-white text-xs">Manifest_No</th>
+                    <th  class="border border-white text-xs">Status</th>
+                 </tr>
+              </thead>
+              <tbody>
+                  <tr *ngFor="let cartonTracking of cartonTracking, let
+                  i=index">
+                      <td class="text-xs">{{cartonTracking.Origin}}</td>
+                      <td class="text-xs">{{cartonTracking.Destination}}</td>
+                      <td class="text-xs">{{cartonTracking.Transit_Date}}</td>
+                      <td class="text-xs">{{cartonTracking.ScanTime}}</td>
+                      <td class="text-xs">{{cartonTracking.carton_weight}}</td>
+                      <td class="text-xs">{{cartonTracking.packing_condition}}</td>
+                      <td class="text-xs">{{cartonTracking.Scan_By}}</td>
+                      <td class="text-xs">{{cartonTracking.ptp_mf_no}}</td>
+                      <td class="text-xs">{{cartonTracking.tracking_status}}</td>
+                  </tr>
+  
+                
+  
+  
+              </tbody>
+            </table>
+          </div>
+    </div>
+   </div>
+
+    <div class="w-4/12">
+        <div class="flex">
+            <!-- <h2 class="  text-xl font-bold" style="text-align: center!important;"><span>Tracking Details </span></h2> -->
+            <!-- <h2>Tracking Details </h2> -->
+          <div class="w-full ">
+             <h2 class=" bg-primary text-center text-white text-l font-bold ">Tracking Details </h2>
+          </div>
+        </div>
+        <div class="flex mt-3">
+            <div class="w-full panel">
+                 
+                 <!-- ajay -->
+                    <!-- <div class="container">
+                    <ng-container *ngFor="let item of data; let last = last" >
+                      <div class="flex flex-col lg:flex-row">
+                  
+                        <div class="lg:w-1/4 flex items-center justify-center">
+                          <span class="w-6 h-6 flex items-center justify-center rounded-full border-2 border-orange p-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"> <path d="M112 0C85.5 0 64 21.5 64 48V96H16c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 272c8.8 0 16 7.2 16 16s-7.2 16-16 16H64 48c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 240c8.8 0 16 7.2 16 16s-7.2 16-16 16H64 16c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 208c8.8 0 16 7.2 16 16s-7.2 16-16 16H64V416c0 53 43 96 96 96s96-43 96-96H384c0 53 43 96 96 96s96-43 96-96h32c17.7 0 32-14.3 32-32s-14.3-32-32-32V288 256 237.3c0-17-6.7-33.3-18.7-45.3L512 114.7c-12-12-28.3-18.7-45.3-18.7H416V48c0-26.5-21.5-48-48-48H112zM544 237.3V256H416V160h50.7L544 237.3zM160 368a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm272 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0z"/></svg>
+                          </span>
+                         
+                         
+                          <span class="h-12 w-0 border-l-2 border-solid border-blue-500 hidden lg:block mt-1"></span>
+
+                          
+                        </div>
+                      
+
+                  
+                        <div class="lg:w-3/4 mt-4 lg:mt-0 text-center lg:text-right">
+                             <div class="container">
+                                Invoice_Booking
+                             </div>
+
+                        </div>
+                      </div>
+                    </ng-container>
+                  </div>   -->
+
+                  <ng-container  *ngFor="let cartonTracking of cartonTracking;let last = last;let i=index" >
+                    <div class="flex flex-row">
+                      <!-- <div class="w-3/12 mt-1 text-center">{{ item.transit_date }}</div> -->
+                
+                      <div class="w-3/12">
+                        <div class="flex flex-col w-[100%] text-center items-center ">
+                          <span class="flex flex-row h-[2.5rem] w-[2.5rem] border-2 border-solid border-[#df2227] rounded-full items-center check" >
+                            <span class=" md:mx-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"  width="16" height="16"> <path d="M112 0C85.5 0 64 21.5 64 48V96H16c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 272c8.8 0 16 7.2 16 16s-7.2 16-16 16H64 48c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 240c8.8 0 16 7.2 16 16s-7.2 16-16 16H64 16c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 208c8.8 0 16 7.2 16 16s-7.2 16-16 16H64V416c0 53 43 96 96 96s96-43 96-96H384c0 53 43 96 96 96s96-43 96-96h32c17.7 0 32-14.3 32-32s-14.3-32-32-32V288 256 237.3c0-17-6.7-33.3-18.7-45.3L512 114.7c-12-12-28.3-18.7-45.3-18.7H416V48c0-26.5-21.5-48-48-48H112zM544 237.3V256H416V160h50.7L544 237.3zM160 368a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm272 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0z"/></svg>
+                          
+                            </span>
+                         
+                          </span>
+                         
+                          <span class="h-[5rem] w-[2px] border-l-2 border-dotted border-blue-500 inline-block mx-4" *ngIf="!last"></span>
+                        </div>
+                      </div>
+                
+                      <div class="w-9/12 mt-1 justify-end text-sm">
+                        <div class="shadow rounded">
+                            <p class="bg-secondary text-white text-center font-bold " style="font-size: 12px;" > {{cartonTracking.operation_name}}</p>
+                            <p style="font-size: 12px;" class="ml-3">{{cartonTracking.Origin}} -
+                                {{cartonTracking.Destination}}</p>
+                            <p style="font-size: 12px;" class="ml-3">Date :{{cartonTracking.Transit_Date}}
+                                {{cartonTracking.ScanTime}}</p>
+                                <p class="ml-3">
+                                    <span style="font-size: 12px;">CTN :</span > <span class="inline-block bg-gray-800 text-white text-xs  px-1 rounded-full " style="font-size: 10px;"> {{cartonTracking.carton_no}}</span>&nbsp;&nbsp;
+                                    <span style="font-size: 12px;" >Wt:</span> <span  class="inline-block bg-gray-800 text-white text-xs px-1 rounded-full " style="font-size: 10px;"> {{cartonTracking.carton_weight}}</span>
+                                </p>
+                           
+                        </div>
+                      </div>
+                
+                      
+                    </div>
+                  </ng-container>
+                
+                  <!-- <div class="flex flex-row">
+                    <div class="w-full">
+                      <div class="panel">
+                       
+      
+                        
+                          <ul [ngClass]="timelineAlt? 'timeline' : 'timeline-alt'">
+                            <li></li>
+                           
+      
+                            <li *ngFor="let cartonTracking of cartonTracking">
+                              <div class="timeline-badge primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"  width="16" height="16"> <path d="M112 0C85.5 0 64 21.5 64 48V96H16c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 272c8.8 0 16 7.2 16 16s-7.2 16-16 16H64 48c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 240c8.8 0 16 7.2 16 16s-7.2 16-16 16H64 16c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 208c8.8 0 16 7.2 16 16s-7.2 16-16 16H64V416c0 53 43 96 96 96s96-43 96-96H384c0 53 43 96 96 96s96-43 96-96h32c17.7 0 32-14.3 32-32s-14.3-32-32-32V288 256 237.3c0-17-6.7-33.3-18.7-45.3L512 114.7c-12-12-28.3-18.7-45.3-18.7H416V48c0-26.5-21.5-48-48-48H112zM544 237.3V256H416V160h50.7L544 237.3zM160 368a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm272 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0z"/></svg>
+                              </div>
+                              <div class="timeline-card">
+                                <div class="popover right">
+                                  <h4 class="popover-header" style="background-color:
+                                    #2c987c;color: white;">{{cartonTracking.operation_name}}</h4>
+                                 
+                                  <div class="popover-body">
+                                    <p> <small>{{cartonTracking.Origin}} -
+                                        {{cartonTracking.Destination}}</small>
+                                    </p>
+                                    <p> <small>Date </small><small>:
+                                        {{cartonTracking.Transit_Date}}
+                                        {{cartonTracking.ScanTime}}</small>
+                                      <p> <small>CTN </small> : <small class="badge badge-secondary">
+                                          {{cartonTracking.carton_no}} </small>
+                                         <small> Wt </small> : <small class="badge badge-secondary">
+                                            {{cartonTracking.carton_weight}}</small>
+                                        </p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </li>
+                              
+                              </ul>
+                             
+      
+                            
+                          </div>
+                        </div>
+                      </div> -->
+                  
+            </div>
+        </div>
+    </div>
+</div>
+</form>
+
+

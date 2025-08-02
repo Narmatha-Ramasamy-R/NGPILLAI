@@ -1,0 +1,1046 @@
+<div>
+   
+      
+      <div class="mb-4">
+        <div class="text-center">
+          <h5
+            class="bg-blue-700  rounded-lg p-2 font-bold animate-fade-in-down text-white"
+          >
+            FIRST LEVEL BILL VERIFICATION
+          </h5>
+        </div>
+      </div>
+  
+      <div class="grid grid-cols-12 gap-4">
+        <!-- Left Card -->
+        <div class="col-span-3 bg-white  rounded-lg p-4 animate-fade-in-left border border-gray-400">
+          <h6 class="text-red-600 text-center font-bold mb-4">NON VERIFICATION JOB</h6>
+          <div class="overflow-y-auto max-h-80">
+            <table class="w-full border-collapse border border-gray-300">
+              <thead class="bg-gray-800 sticky top-0 z-10">
+                <tr>
+                  <th class="border border-gray-300 px-2 py-1">S.NO</th>
+                  <th class="border border-gray-300 px-2 py-1">
+                    JOB NO
+                    <br />
+                    <input
+                    type="text"
+                    placeholder="Search"
+                    [(ngModel)]="searchText"
+                    (input)="filterTable()"
+                    class="mt-1 block w-full border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
+                  />
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let row of filteredData;" 
+                (click)="onRowClick(row)"
+                [class.bg-blue-200]="selectedRow === row.consignmentNumber"
+                class="cursor-pointer hover:bg-gray-200"
+                  >
+                  <td class="border border-gray-300 px-2 py-1">{{ row.serialNumber }}</td>
+                  <td class="border border-gray-300 px-2 py-1">{{ row.consignmentNumber }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      
+        <!-- Middle Card -->
+        <div class="col-span-6 bg-white rounded-lg p-4 animate-fade-in-up border border-gray-400">
+          <form [formGroup]="Formmodal">
+            <div class="space-y-4">
+                <!-- Row 1 -->
+                
+                    <!-- First Row -->
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <label for="job" class="col-span-1 text-sm font-medium">Job</label>
+                      <input
+                        type="number"
+                        id="job"
+                        [(ngModel)]="jobNumber"
+                        (input)="filterTable()"
+                        class="col-span-2 border rounded px-2 py-1 text-sm"
+                        formControlName="job"
+                        #job
+                        (keydown.enter)="onEnter('importer')"
+                      />
+                      
+                      <label for="importer" class="col-span-2 text-sm font-medium whitespace-nowrap">Importer</label>
+                      <div class="col-span-3 ">
+                        <select
+                          id="fundStatus"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="importer"
+                          #importer 
+                          (keydown.enter)="onEnter('consignmentId')"
+                        ><option value=""></option>
+                        
+                        <option *ngFor="let item of options" >{{ item.importer_name }}</option>
+                        </select>
+                       
+                      </div>
+                  
+                      <label for="jobno" class="col-span-1 text-sm font-medium whitespace-nowrap">JobNo</label>
+                      <input
+                        type="text"
+                        id="jobno"
+                        class="col-span-3 border rounded px-2 py-1 text-sm"
+                        formControlName="consignmentId"
+                        [readonly]="isJobnoReadOnly"
+                        #jobno
+                        (keydown.enter)="onEnter('billName')"
+                        
+                      />
+                    </div>
+                  
+                    <!-- Second Row -->
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <label for="billname" class="col-span-2 text-sm font-medium text-red-500">Bill Name</label>
+                      <div class="col-span-4 ">
+                        <select
+                          id="bill"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="billName"
+                          #billName
+                          (keydown.enter)="onEnter('paymentType')"
+                        >
+                        <option value=""></option>
+                        <option *ngFor="let method of billData">{{method.billName}}</option>
+                        </select>
+                     
+                      </div>
+                  
+                      <label for="payment" class="col-span-2 text-sm font-medium text-red-500">Payment Type</label>
+                      <div class="col-span-4 relative">
+                        <select
+                          id="payment"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="paymentType"
+                          #paymentType
+                          (keydown.enter)="onEnter('paymentVoucharNo')"
+                        >
+                        <option value=""></option>
+                        <option *ngFor="let bill of paymenttype">{{bill.paymentType}}</option>
+                        </select>
+                        
+                      </div>
+                    </div>
+                  
+                   
+                    <div class="grid grid-cols-12 gap-4 items-center mt-4">
+                      <label for="voucher" class="col-span-2 text-sm font-medium">Voucher No</label>
+                      <input
+                        type="text"
+                        id="voucher"
+                        class="col-span-4 border rounded px-2 py-1 text-sm"
+                        formControlName="paymentVoucharNo"
+                        #paymentVoucharNo
+                        (keydown.enter)="onEnter('billPaidBy')"
+                      />
+                      
+                      <label for="billpaid" class="col-span-2 text-sm font-medium text-red-500">Bill Paid By</label>
+                      <div class="col-span-4 ">
+                        <select
+                          id="paid"
+                          class="w-full border rounded px-2 py-1 text-sm form-select"
+                          formControlName="billPaidBy"
+                          #billPaidBy
+                          (keydown.enter)="onEnter('voucherType')"
+                        >
+                        <option value=""></option>
+                        <option *ngFor="let paid of paidtype">{{paid.billPaidBy}}</option>
+                        </select>
+                       
+                      </div>
+                    </div>
+                    
+                      <!-- Voucher Type and Bill Paid Date -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="type" class="col-span-2 text-sm font-medium text-red-500
+                         whitespace-nowrap ">Voucher Type</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="type"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="voucherType"
+                            #voucherType
+                            (keydown.enter)="onEnter('billPaidDate')"
+                          >
+                          <option value=""></option>
+                          <option *ngFor="let voucher of vouchertype">{{voucher.voucherType}}</option>
+                          </select>
+                         
+                        </div>
+                    
+                        <label for="billpaid" class="col-span-2 text-sm font-medium whitespace-nowrap">Bill Paid Date</label>
+                        <div class="col-span-4">
+                          <input
+                            type="date"
+                            id="billpaid"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="billPaidDate"
+                            #billPaidDate
+                            (keydown.enter)="onEnter('billPaidTo')"
+                          />
+                        </div>
+                      </div>
+                    
+                      <!-- Bill Paid To and Printed Type -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="to" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Bill Paid To</label>
+                        <div class="col-span-4 ">
+                          <input
+                            id="to"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="billPaidTo"
+                            #billPaidTo
+                            (keydown.enter)="onEnter('printedType')"
+                          >
+                           
+                         
+                        </div>
+                    
+                        <label for="print" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap ">Printed Type</label>
+                        <div class="col-span-4 ">
+                          <select
+                            id="print"
+                            class="w-full border rounded px-2 py-1 text-sm form-select"
+                            formControlName="printedType"
+                            #printedType
+                            (keydown.enter)="onEnter('billAmount')"
+                          >
+                          <option value=""></option>
+                          <option *ngFor="let datas of method">{{datas.printedType}}</option>
+                          </select>
+                         
+                        </div>
+                      </div>
+                    
+                      <!-- Bill Amount and Remarks -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="amount" class="col-span-2 text-sm font-medium text-red-500 whitespace-nowrap">Bill Amount</label>
+                        <div class="col-span-4">
+                          <input
+                            type="text"
+                            id="amount"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="billAmount"
+                            #billAmount
+                            (keydown.enter)="onEnter('remarks')"
+                          />
+                        </div>
+                    
+                        <label for="remarks" class="col-span-2 text-sm font-medium whitespace-nowrap">Remarks</label>
+                        <div class="col-span-4">
+                          <input
+                            type="text"
+                            id="remarks"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="remarks"
+                            #remarks
+                            (keydown.enter)="onEnter('gstprcnt')"
+                          />
+                        </div>
+                      </div>
+                    
+                      <!-- GST -->
+                      <div class="grid grid-cols-12 gap-4 items-center">
+                        <label for="gst" class="col-span-2 text-sm font-medium whitespace-nowrap">GST (%)</label>
+                        <div class="col-span-4">
+                          <input
+                            type="text"
+                            id="gst"
+                            class="w-full border rounded px-2 py-1 text-sm"
+                            formControlName="gstprcnt"
+                            #gstprcnt
+                            (keydown.enter)="onEnter('update')"
+                          />
+                        </div>
+                      </div>
+                  
+                    
+                    <!-- Buttons Section -->
+                    <div class="flex justify-center space-x-3 mt-6">
+                      <button class=" btn-sm text-white text-xs  rounded-md"
+                      [ngClass]="{
+                        'bg-blue-500 hover:bg-blue-700': !isButtonDisabled, 
+                        'bg-gray-400 cursor-not-allowed': isButtonDisabled
+                      }"   (click)="update()">UPDATE</button>
+                      <button class="btn-sm text-white text-xs  rounded-md" 
+                      [ngClass]="{
+                        'bg-blue-500 hover:bg-blue-700': !isButtonDisabled, 
+                        'bg-gray-400 cursor-not-allowed': isButtonDisabled
+                      }"  (click)="ondelete()">DELETE</button>
+                      <button class="btn btn-success btn-sm rounded" (click)="clearForm()">REFRESH</button>
+                      <button class="btn btn-info  btn-sm rounded" (click)="openModal()">VIEW_JOB</button>
+                      <button class="btn btn-primary btn-sm bg-blue-700  rounded" (click)="open()" >VIEW BILL DETAILS</button>
+                    </div>
+
+
+                    <div class="flex justify-center space-x-1 mt-3">
+                      <button class="btn btn-info btn-sm rounded" (click)="opendata()">BILLING_FROM_QUOTATION</button>
+                      <button class="btn btn-danger btn-sm rounded" (click)="openbill()">BILL_VERIFIED</button>
+                      <button class="btn btn-success btn-sm rounded" >UN_VERIFIED_PAYMENT_APPROVAL</button>
+                     
+                    </div>
+</div>
+                  
+          </form>
+        </div>
+      
+        <!-- Right Card -->
+        <div class="col-span-3 bg-white border border-gray-400 rounded-lg p-4 animate-fade-in-left">
+          <h6 class="text-red-600 text-center font-bold mb-4">SUMMARY DETAILS</h6>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse border border-gray-300">
+              <thead class="bg-gray-800 sticky top-0 z-10">
+                <tr>
+                  <th class="border border-gray-300 px-2 py-1">DESCRIPTION</th>
+                  <th class="border border-gray-300 px-2 py-1">
+                    AMOUNT                   
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let option of summarydata;" 
+               
+              
+                class="cursor-pointer hover:bg-gray-200"
+                  >
+                  <td class="border border-gray-300 px-2 py-1">{{ option.billType }}</td>
+                  <td class="border border-gray-300 px-2 py-1">{{ option.billAmount }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-3">
+        <!-- BILLING AMOUNT FROM QUOTATION -->
+        <div class="animate-fade-in-right  border border-gray-400 rounded-lg bg-white">
+          <h6 class="text-center text-red-600 font-bold mt-2">BILLING AMOUNT FROM QUOTATION</h6>
+          <div class="p-4">
+            <p class="font-medium">Billing Amount From Quotation:</p>
+            <table class="w-full border-collapse border border-gray-300">
+              <thead class="bg-gray-800 sticky top-0 z-10">
+                <tr>
+                  <th class="border border-gray-300 px-2 py-1">DESCRIPTION</th>
+                  <th class="border border-gray-300 px-2 py-1">
+                    AMOUNT                   
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let method of quotationdata;" 
+               
+                class="cursor-pointer hover:bg-gray-200"
+                  >
+                  <td class="border border-gray-300 px-2 py-1">{{ method.billName }}</td>
+                  <td class="border border-gray-300 px-2 py-1">{{ method.billAmount }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      
+        <!-- BILLING AMOUNT FROM EXPENSES -->
+        <div class="animate-fade-in-right border border-gray-400 rounded-lg bg-white">
+          <h6 class="text-center text-red-600 font-bold mt-2">BILLING AMOUNT FROM EXPENSES</h6>
+          <div class="p-4">
+            <p class="font-medium">
+              Billing Amount From Expenses: 
+              <span class="text-green-600 font-bold">{{ totalBillingAmount() | number:'1.2-2' }}</span>
+            </p>
+            <table class="w-full border-collapse border border-gray-300">
+              <thead class="bg-gray-800 sticky top-0 z-10">
+                <tr>
+                  <th class="border border-gray-300 px-2 py-1">DESCRIPTION</th>
+                  <th class="border border-gray-300 px-2 py-1">
+                    AMOUNT                   
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let datas of paymentData;" 
+               
+              
+                class="cursor-pointer hover:bg-gray-200"
+                (click)="populateForm(datas)"
+                  >
+                  <td class="border border-gray-300 px-2 py-1">{{ datas.billName }}</td>
+                  <td class="border border-gray-300 px-2 py-1">{{ datas.billAmount }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      
+        <!-- ACTUAL/EXPENSES AMOUNT -->
+        <div class="animate-fade-in-right border border-gray-400 rounded-lg bg-white">
+          <h6 class="text-center text-red-600 font-bold mt-2">ACTUAL/EXPENSES AMOUNT</h6>
+          <div class="p-4">
+            <p class="font-medium">Actual/Expenses Amount:</p>
+            <table class="w-full border-collapse border border-gray-300">
+              <thead class="bg-gray-800 sticky top-0 z-10" >
+                <tr>
+                  <th class="border border-gray-300 px-2 py-1">DESCRIPTION</th>
+                  <th class="border border-gray-300 px-2 py-1">
+                    AMOUNT                   
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Content goes here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      
+        <!-- REQUEST/ESTIMATION AMOUNT -->
+        <div class="animate-fade-in-right border border-gray-400 rounded-lg bg-white">
+          <h6 class="text-center text-red-600 font-bold mt-2">REQUEST/ESTIMATION AMOUNT</h6>
+          <div class="p-4">
+            <p class="font-medium">Request/Estimation Amount:</p>
+            <table class="w-full border-collapse border border-gray-300">
+              <thead class="bg-gray-800 sticky top-0 z-10">
+                <tr>
+                  <th class="border border-gray-300 px-2 py-1">DESCRIPTION</th>
+                  <th class="border border-gray-300 px-2 py-1">
+                    AMOUNT                   
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Content goes here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+      
+  </div>
+  
+
+
+
+
+
+
+<!--popup-->
+<div
+  *ngIf="isModalOpen"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+  aria-labelledby="exampleModalLabel"
+  aria-hidden="true"
+  (click)="closeModal()"
+>
+  <div
+    class="bg-white rounded-lg shadow-lg max-w-5xl w-full"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="flex justify-between items-center p-3 border-b bg-primary">
+      <h5 class="text-xs text-white font-bold">JOB ENTRY DETAILS</h5>
+    </div>
+    <div class="modal-body sr">
+      <form [formGroup]="Formdata">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 p-5">
+          <!-- Column 1 -->
+          <div>
+            <div class="mb-6 flex items-center">
+              <label for="jobNo" class="text-sm font-medium text-gray-700 w-1/3">Job No :</label>
+              <input
+                type="text"
+                id="jobNo"
+                formControlName="consignmentNumber"
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              />
+            </div>
+            <div class="mb-6 flex items-center">
+              <label for="mblNo" class="text-sm font-medium text-gray-700 w-1/3">MAWB.No:</label>
+              <input
+                type="text"
+                id="mblNo"
+                formControlName="wayBillNumber"
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              />
+            </div>
+            <div class="mb-6 flex items-center">
+              <label for="importerName" class="text-sm font-medium text-gray-700 w-1/3">Importer Name :</label>
+              <input
+                type="text"
+                id="importerName"
+                formControlName="importer_name"
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              />
+            </div>
+            <div class="mb-6 flex items-center">
+              <label for="importerCode" class="text-sm font-medium text-gray-700 w-1/3">Importer Code :</label>
+              <input
+                type="text"
+                id="importerCode"
+                formControlName="importer_iec_no"
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              />
+            </div>
+            <div class="mb-6 flex items-center">
+              <label for="importerState" class="text-sm font-medium text-gray-700 w-1/3">Importer State :</label>
+              <input
+                type="text"
+                id="importerState"
+                formControlName="deliveryStateName"
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              />
+            </div>
+          </div>
+
+          <!-- Column 2 -->
+          <div>
+            <div class="mb-6 flex items-center">
+              <label for="importerAddress" class="text-sm font-medium text-gray-700 w-1/3">Importer Address :</label>
+              <textarea
+                id="importerAddress"
+                formControlName="importerAddress"
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              ></textarea>
+            </div>
+            <div class="mb-6 flex items-center">
+              <label for="transitType" class="text-sm font-medium text-gray-700 w-1/3">Transit Type :</label>
+              <input
+                type="text"
+                id="transitType"
+                formControlName="transitTypeName"
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              />
+            </div>
+            <div class="mb-6 flex items-center">
+              <label for="shipmentCompany" class="text-sm font-medium text-gray-700 w-1/3">AirLines Name :</label>
+              <input
+                type="text"
+                id="shipmentCompany"
+                formControlName="shipmentCompanyName"
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              />
+            </div>
+          </div>
+
+          <!-- Column 3 -->
+          <div>
+            <div class="mb-6 flex items-center">
+              <label for="originCountry" class="text-sm font-medium text-gray-700 w-1/3">Origin Country :</label>
+              <input
+                type="text"
+                id="originCountry"
+                formControlName="countryName"
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              />
+            </div>
+            <div class="mb-6 flex items-center">
+              <label for="originPort" class="text-sm font-medium text-gray-700 w-1/3">Origin Port :</label>
+              <input
+                type="text"
+                id="originPort"
+                formControlName="origin_portName"
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              />
+            </div>
+            <div class="mb-6 flex items-center">
+              <label for="clearancePort" class="text-sm font-medium text-gray-700 w-1/3">Clearance Port :</label>
+              <input
+                type="text"
+                id="clearancePort"
+                formControlName="destinationName"
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              />
+            </div>
+            <div class="mb-6 flex items-center">
+              <label for="arrivalDate" class="text-sm font-medium text-gray-700 w-1/3">Arrival Date :</label>
+              <input
+                type="text"
+                id="arrivalDate"
+                formControlName="expectedArrivalDateTime"
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              />
+            </div>
+            <div class="mb-6 flex items-center">
+              <label for="hblNo" class="text-sm font-medium text-gray-700 w-1/3">HAWB.No :</label>
+              <input
+                type="text"
+                id="hblNo"
+                formControlName="hawb_no"
+                class="w-2/3 bg-gray-100 rounded-md text-gray-800 px-3 py-2 focus:ring-0 focus:outline-none"
+                readonly
+              />
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!--popup-->
+<div 
+  *ngIf="isModal" 
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+  aria-labelledby="exampleModal"
+  aria-hidden="true"
+  (click)="closeModal()" 
+>
+<div class="bg-white rounded-lg shadow-lg max-w-5xl w-full mx-auto mt-5 mb-5 h-[200px] flex flex-col">
+  <!-- Popup Header -->
+  <div class="flex justify-between items-center p-3 border-b bg-blue-600">
+    <h5 class="text-xs text-white font-bold">OVERALL BILL DETAILS</h5>
+  </div>
+
+  <!-- Popup Body -->
+  <div class="modal-body sr p-4 flex-1 overflow-y-auto">
+    
+    <div class="overflow-x-auto">
+
+      <table class="w-full border-collapse border border-gray-300">
+        <thead class="bg-gray-800 ">
+          <tr>
+            <th class="border border-gray-300 px-2 py-1">SI.NO</th>
+            <th class="border border-gray-300 px-2 py-1">Description</th>
+            <th class="border border-gray-300 px-2 py-1">Amount</th>
+            <th class="border border-gray-300 px-2 py-1">Bill Paid Date</th>
+            <th class="border border-gray-300 px-2 py-1">PaymentType</th>
+            <th class="border border-gray-300 px-2 py-1">VoucherType</th>
+            <th class="border border-gray-300 px-2 py-1">PrintedType</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of paymentData"
+              
+                class="cursor-pointer hover:bg-gray-100">
+          <td class="border border-gray-300 px-2 py-1">{{ data.serialNumber}}</td>
+          <td class="border border-gray-300 px-2 py-1">{{ data.billName }}</td>
+          <td class="border border-gray-300 px-2 py-1">{{ data.billAmount }}</td>
+          <td class="border border-gray-300 px-2 py-1">{{ data.billPaidDate }}</td>
+          <td class="border border-gray-300 px-2 py-1">{{ data.paymentType }}</td>
+          <td class="border border-gray-300 px-2 py-1">{{ data.voucherType }}</td>
+          <td class="border border-gray-300 px-2 py-1">{{ data.printedType }}</td>
+         
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!--popup-->
+<div 
+  *ngIf="isModaldata" 
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+  aria-labelledby="exampleModal"
+  aria-hidden="true"
+  (click)="closeModal()" 
+>
+<div class="bg-white rounded-lg shadow-lg max-w-5xl w-full mx-auto mt-3 mb-5 h-auto flex flex-col"
+(click)="preventClose($event)">
+  <!-- Modal Header -->
+  <div class="flex justify-between items-center p-3 border-b bg-blue-600">
+    <h5 class="text-sm text-white font-bold">BILLING FROM QUOTATION PART</h5>
+  </div>
+
+  <!-- Modal Body -->
+  <div class="p-2">
+    <form [formGroup]="Forms">
+    <div class="grid grid-cols-1 gap-4">
+      <!-- Row 1 -->
+      <div class="grid grid-cols-12 gap-2 items-center">
+        <div class="col-span-3">
+          <label for="commercialInvoiceNo" class="text-sm font-medium text-gray-700">Commercial Invoice No</label>
+        </div>
+        <div class="col-span-3">
+          <input
+            class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500"
+            id="commercialInvoiceNo"
+            formControlName="invoiceNumber"
+            (keydown.enter)="onEnter('MAWBNo')">
+        </div>
+        <div class="col-span-3">
+          <label for="mawbNo" class="text-sm font-medium text-gray-700">MAWB No</label>
+        </div>
+        <div class="col-span-3">
+          <input
+            class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500"
+            id="mawbNo"
+            formControlName="MAWBNo"
+            (keydown.enter)="onEnter('item_description')">
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="grid grid-cols-12 gap-2 items-center">
+        <div class="col-span-3">
+          <label for="generalDescription" class="text-sm font-medium text-gray-700">General Description</label>
+        </div>
+        <div class="col-span-3">
+          <input
+            class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500"
+            id="generalDescription"
+            formControlName="item_description"
+            (keydown.enter)="onEnter('mawb_date')">
+        </div>
+        <div class="col-span-3">
+          <label for="mawbDate" class="text-sm font-medium text-gray-700">MAWB Date</label>
+        </div>
+        <div class="col-span-3">
+          <input
+            class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500"
+            id="mawbDate"
+            type="date"
+            formControlName="mawb_date"
+            (keydown.enter)="onEnter('noofPkg')">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 gap-2 items-center">
+        <div class="col-span-3">
+          <label for="generalDescription" class="text-sm font-medium text-gray-700">No of Pkgs</label>
+        </div>
+        <div class="col-span-3">
+          <input
+            class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500"
+            id="No of Pkgs"
+            formControlName="noofPkg"
+            (keydown.enter)="onEnter('hawb_no')">
+        </div>
+        <div class="col-span-3">
+          <label for="HAWB No" class="text-sm font-medium text-gray-700">HAWB No</label>
+        </div>
+        <div class="col-span-3">
+          <input
+            class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500"
+            id="HAWB No"
+            type="text"
+            formControlName="hawb_no"
+            (keydown.enter)="onEnter('containorNo')">
+        </div>
+      </div>
+      <div class="grid grid-cols-12 gap-2 items-center">
+        <div class="col-span-3">
+          <label for="Container No" class="text-sm font-medium text-gray-700">Container No</label>
+        </div>
+        <div class="col-span-3">
+          <input
+            class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500"
+            id="Container No"
+            formControlName="containorNo"
+            (keydown.enter)="onEnter('hawbDate')">
+        </div>
+        <div class="col-span-3">
+          <label for="HAWB Date" class="text-sm font-medium text-gray-700">HAWB Date</label>
+        </div>
+        <div class="col-span-3">
+          <input
+            class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500"
+            id="HAWB Date"
+            type="date"
+            formControlName="hawbDate"
+            (keydown.enter)="onEnter('boe_no')">
+        </div>
+      </div>
+      <div class="grid grid-cols-12 gap-2 items-center">
+        <div class="col-span-3">
+          <label for="BE/SB No" class="text-sm font-medium text-gray-700">BE/SB No</label>
+        </div>
+        <div class="col-span-3">
+          <input
+            class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500"
+            id="BE/SB No"
+            formControlName="boe_no"
+            (keydown.enter)="onEnter('accessableValue')">
+        </div>
+        <div class="col-span-3">
+          <label for="Assessable Value" class="text-sm font-medium text-gray-700">Assessable Value</label>
+        </div>
+        <div class="col-span-3">
+          <input
+            class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500"
+            id="Assessable Value"
+            type="text"
+            formControlName="accessableValue"
+            (keydown.enter)="onEnter('boe_date')">
+        </div>
+      </div>
+      <div class="grid grid-cols-12 gap-2 items-center">
+        <div class="col-span-3">
+          <label for="BE/SB Date" class="text-sm font-medium text-gray-700">BE/SB Date</label>
+        </div>
+        <div class="col-span-3">
+          <input
+            class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500"
+            id="BE/SB Date"
+            type="date"
+            formControlName="boe_date"
+            (keydown.enter)="onEnter('gross_wt')">
+        </div>
+        <div class="col-span-3">
+          <label for="Gross Weight" class="text-sm font-medium text-gray-700">Gross Weight</label>
+        </div>
+        <div class="col-span-3">
+          <input
+            class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500"
+            id="Gross Weight"
+            type="text"
+            formControlName="gross_wt"
+            (keydown.enter)="onEnter('branchName')">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 gap-2 items-center">
+        <div class="col-span-6">
+        
+        </div>
+        <div class="col-span-3">
+          <label for="Branch" class="text-sm font-medium text-gray-700">Branch</label>
+        </div>
+        <div class="col-span-3">
+          <input
+            class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500"
+            id="Branch"
+            type="text"
+            formControlName="branchName"
+            (keydown.enter)="onEnter('no')">
+        </div>
+      </div>
+
+      <div class="flex justify-center gap-4 mt-3">
+        <button 
+          class="btn-sm bg-blue-500 text-white rounded-md text-sm hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+        (click)="onupdate()" >
+          UPDATE
+        </button>
+        <button 
+          class="btn-sm bg-blue-500 text-white rounded-md text-sm hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+          (click)="openmethod();">
+          PREVIEW VERIFIED
+        </button>
+      </div>
+    </div>
+    </form>
+  </div>
+</div>
+
+
+
+</div>
+<!--popup-->
+<div 
+  *ngIf="isModalMethod" 
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+  aria-labelledby="exampleModal"
+  aria-hidden="true"
+  (click)="close()"
+>
+  <div class="bg-white rounded-lg shadow-xl w-11/12 max-w-5xl"  (click)="preventClose($event)">
+    <div class="border-b p-4 bg-blue-500">
+      <h5 class="text-lg font-bold text-white" id="billquatationModalLabel">Billing From Quotation Part</h5>
+    </div>
+    <form [formGroup]="Formdetails">
+    <div class="p-2">
+      <div class="grid grid-cols-12 gap-4">
+        <!-- Importer Name -->
+        <div class="col-span-2">
+          <label for="customer" class="block text-sm font-medium">Importer Name</label>
+        </div>
+        <div class="col-span-4">
+          <input class="w-full px-2 py-1 border rounded" id="fundStatus" formControlName="importer_name" #billname (keydown.enter)="onEnter('payment')" />
+        </div>
+
+        <!-- Importer IecNo -->
+        <div class="col-span-2">
+          <label for="jobNo" class="block text-sm font-medium">Importer IecNo</label>
+        </div>
+        <div class="col-span-4">
+          <input class="w-full px-2 py-1 border rounded" id="payment" formControlName="importer_iec_no" #payment (keydown.enter)="onEnter('no')" />
+        </div>
+
+        <!-- Forwarder Name -->
+        <div class="col-span-2 ">
+          <label for="forwarderName" class="block text-sm font-medium">Forwarder Name</label>
+        </div>
+        <div class="col-span-4 ">
+          <input class="w-full px-2 py-1 border rounded" id="forwarderName" formControlName="forwarder_name" />
+        </div>
+
+        <!-- Forwarder IecNo -->
+        <div class="col-span-2 ">
+          <label for="forwarderIecNo" class="block text-sm font-medium">Forwarder IecNo</label>
+        </div>
+        <div class="col-span-4 ">
+          <input class="w-full px-2 py-1 border rounded" id="forwarderIecNo" formControlName="forwarder_iecNo" />
+        </div>
+
+        <!-- Service Type -->
+        <div class="col-span-2">
+          <label for="serviceType" class="block text-sm font-medium">Service Type</label>
+        </div>
+        <div class="col-span-4">
+          <input class="w-full px-2 py-1 border rounded" id="serviceType" formControlName="operationType" />
+        </div>
+
+        <!-- Gateway Port -->
+        <div class="col-span-2 ">
+          <label for="gatewayPort" class="block text-sm font-medium">Gateway Port</label>
+        </div>
+        <div class="col-span-4 ">
+          <input class="w-full px-2 py-1 border rounded" id="gatewayPort" formControlName="customHouseCode" />
+        </div>
+      </div>
+
+      <div class="mt-3 p-4 border rounded">
+        <div class="flex items-center gap-4">
+          <h5 class="font-bold text-sm">Select Billing Customer</h5>
+          <div class="flex gap-4">
+            <!-- Radio Buttons -->
+            <label class="inline-flex items-center">
+              <input
+                type="radio"
+                name="section"
+                [value]="'importer'"
+                [checked]="selectedSection === 'importer'"
+                (ngModelChange)="setSelectedSection($event)"
+                [(ngModel)]="selectedSection"
+              />
+              <span class="ml-2">Importer/Exporter</span>
+            </label>
+            <label class="inline-flex items-center">
+              <input
+                type="radio"
+                name="section"
+                [value]="'forwarder'"
+                [checked]="selectedSection === 'forwarder'"
+                (ngModelChange)="setSelectedSection($event)"
+                [(ngModel)]="selectedSection"
+              />
+              <span class="ml-2">Forwarder</span>
+            </label>
+          </div>
+          <div class="ml-auto flex gap-2">
+            <button
+              class="btn-sm font-medium text-white bg-blue-500 rounded hover:bg-blue-600"
+              type="button "
+              (click)="getQuotationBasedOnCustomerType()"
+              
+            >
+              SEARCH
+            </button>
+            <button
+              class="btn-sm font-medium text-white bg-blue-500 rounded hover:bg-blue-600"
+              type="button"
+              (click)="goToBilling()"
+            >
+              GO TO BILLING
+            </button>
+          </div>
+        </div>
+        
+
+        <div class="mt-4 border rounded">
+          <div class="overflow-x-auto">
+            <table class="min-w-full table-auto">
+              <thead class="bg-gray-800  sticky top-0">
+                <tr>
+                  <th class="px-4 py-2"><input type="checkbox" [(ngModel)]="selectAll" (change)="toggleSelectAll()" /></th>
+                  <th class="px-4 py-2">Sl</th>
+                  <th class="px-4 py-2">Charges_Name</th>
+                  <th class="px-4 py-2">UOM</th>
+                  <th class="px-4 py-2">Minimum_Amount</th>
+                  <th class="px-4 py-2">Max_Amount</th>
+                  <th class="px-4 py-2">Assessable_Value</th>
+                  <th class="px-4 py-2">Customer_Name</th>
+                  <th class="px-4 py-2">GateWay_Port</th>
+                  <th class="px-4 py-2">GateWay_Code</th>
+                  <th class="px-4 py-2">Transit_Type</th>
+                  <th class="px-4 py-2">IEC_Code</th>
+                  <th class="px-4 py-2">Service_Type</th>
+                </tr>
+              </thead>
+              <tbody>
+                <ng-container *ngIf="customerdata.length > 0;">
+                  <tr *ngFor="let data of customerdata; let i = index" class="hover:bg-gray-100">
+                    <td class="px-4 py-2"><input type="checkbox" [(ngModel)]="data.selected" (change)="updateHeaderCheckbox()" /></td>
+                    <td class="px-4 py-2">{{data.serialNumber }}</td>
+                    <td class="px-4 py-2">{{ data.chargeName }}</td>
+                    <td class="px-4 py-2">{{ data.unitCode }}</td>
+                    <td class="px-4 py-2">{{ data.minimumCharge }}</td>
+                    <td class="px-4 py-2">{{ data.amtPerUnit }}</td>
+                    <td class="px-4 py-2">{{ data.amountPerMaxUnit }}</td>
+                    <td class="px-4 py-2">{{ data.importerName }}</td>
+                    <td class="px-4 py-2">{{ data.gatewayPortCode }}</td>
+                    <td class="px-4 py-2">{{ data.gatewayPortName }}</td>
+                    <td class="px-4 py-2">{{ data.transitTypeName }}</td>
+                    <td class="px-4 py-2">{{ data.iecNo }}</td>
+                    <td class="px-4 py-2">{{ data.serviceType }}</td>
+                  </tr>
+                </ng-container>
+               
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    </form>
+  </div>
+</div>
+<!--popup-->
+<div 
+  *ngIf="isModalbill" 
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+  aria-labelledby="exampleModalLabel"
+  aria-hidden="true"
+  (click)="closeModal()" 
+>
+<form [formGroup]="Formweight">
+  <div class="bg-white rounded-lg shadow-lg w-80" (click)="preventClose($event)">
+    <div class="bg-blue-500 text-white text-center py-2 rounded-t-lg">
+      <h5 class="text-lg font-bold" id="exampleModalLabel">CHARGABLE WEIGHT UPDATION</h5>
+    </div>
+    <div class="p-4">
+      <div class="relative">
+        <input type="text" id="floating_outlined" formControlName="weightIdString"
+         class="block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border border-gray-600 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " />
+        <label for="floating_outlined" class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-white dark:bg-gray-900 px-2 peer-focus:px-2 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">Gross Weight</label>
+    </div><br>
+      
+      
+      
+    <div class="relative">
+      <input type="text" id="floating_outlined" formControlName="chargeableWeight"
+      class="block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border border-gray-600 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " />
+      <label for="floating_outlined" class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-white dark:bg-gray-900 px-2 peer-focus:px-2 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">Chargable Weight</label>
+  </div>
+      <div class="flex justify-center gap-4 mt-4">
+        <button 
+          type="button" 
+          class="btn-sm bg-blue-500 text-white text-sm font-medium rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+          BILL_VERIFIED
+        </button>
+        
+      </div>
+    </div>
+  </div>
+  </form>
+</div>
